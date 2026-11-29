@@ -358,3 +358,50 @@
 #caminoInicio > button,.caminoReturn button {display:block;min-height:44px;background:transparent;color:#334a36;border:0;text-align:left;font:600 1rem/1.4 Georgia,serif;padding:.6rem 0;cursor:pointer}
 #caminoInicio > button {text-decoration:underline;text-underline-offset:4px}
 #caminoResumen p {white-space:pre-line;font:1.18rem/1.65 Georgia,serif;color:#342f27}
+
+/* El umbral y las cuatro puertas del Camino */
+.ramakCaminoScreen[data-camino-view="inicio"] {background:linear-gradient(#202d21 0 8rem,#eee4cf 21rem,#faf6ea 100%)}
+#caminoInicio {width:min(100%,47rem);padding:0 clamp(16px,4vw,32px) 2.5rem}
+#caminoInicio .inicioEscena {
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:clamp(13rem,30vh,17rem);box-sizing:border-box;
+  margin:0 calc(-1 * clamp(16px,4vw,32px));padding:4.5rem clamp(20px,5vw,40px) 1.35rem;
+  background:linear-gradient(0deg,rgba(15,28,19,.97),rgba(17,30,20,.72) 39%,rgba(18,26,16,.09) 90%),url('assets/home-courtyard-library-v3.webp') center 53% / cover;
+  border-bottom:2px solid #b49761;
+}
+#caminoInicio .inicioEscena small {color:#efdaaf;font:700 .76rem/1.55 system-ui,sans-serif;letter-spacing:.1em}
+#caminoInicio .inicioEscena h1 {max-width:22ch;margin:.42rem 0 0;color:#fff8e5;font:400 clamp(1.95rem,6.8vw,3rem)/1.07 Georgia,serif;text-wrap:balance;text-shadow:0 1px 7px #19281c}
+#caminoInicio > p {margin:1.25rem 0 .85rem;color:#3f513b;font:italic clamp(1.02rem,3.8vw,1.25rem)/1.4 Georgia,serif}
+#caminoInicio nav {gap:.55rem}
+#caminoInicio nav button {
+  --door-art:url('assets/mi-camino-garden-v21.webp');
+  display:grid;grid-template-columns:clamp(2.8rem,13vw,4.3rem) minmax(0,1fr) .6rem;
+  grid-template-rows:auto auto;column-gap:clamp(.6rem,2.6vw,1rem);row-gap:.22rem;
+  align-content:center;align-items:center;padding:.55rem .85rem .55rem .6rem;
+  min-height:4.65rem;background:#fff9ed;border:1px solid #cabc9e;border-radius:14px;
+  box-shadow:0 2px 7px rgba(68,52,28,.07)
+}
+#caminoInicio nav button::before {
+  content:"";grid-column:1;grid-row:1/3;align-self:stretch;min-height:3.05rem;
+  border-radius:2.3rem 2.3rem .35rem .35rem;border:1px solid #ad9363;
+  background:#475443 var(--door-art) center / cover
+}
+#caminoInicio nav button[data-camino-go="resumen"] {--door-art:url('assets/home-courtyard-library-v3.webp');background:#f8efdc}
+#caminoInicio nav button[data-camino-go="oracion"] {--door-art:url('assets/shabat-evening-v21.webp');background:#fff3de}
+#caminoInicio nav button[data-camino-go="profundizar"] {--door-art:url('assets/camino/bereshit/bereshit-d04-meorot.webp');background:#edf0e5}
+#caminoInicio nav button b {grid-column:2;grid-row:1;align-self:end;font:400 clamp(1.16rem,4.8vw,1.5rem)/1.16 Georgia,serif;color:#293e30}
+#caminoInicio nav button span {grid-column:2;grid-row:2;align-self:start;color:#504d3e;font:.87rem/1.35 system-ui,sans-serif}
+#caminoInicio nav button::after {position:static;grid-column:3;grid-row:1/3;transform:none;color:#796031}
+#caminoInicio > button {
+  width:100%;padding:.8rem .12rem;border-top:1px solid #d7ccb3;
+  color:#40523c;text-decoration:none;font:400 1.05rem/1.35 Georgia,serif
+}
+#caminoInicio nav + button {margin-top:1rem}
+#caminoInicio button:focus-visible {outline:3px solid #806231;outline-offset:3px}
+@media(max-width:620px){
+  #caminoInicio nav,#caminoInicio > button {margin-right:1.3rem}
+  #caminoInicio > button {width:calc(100% - 1.3rem)}
+}
+@media(min-width:740px){
+  #caminoInicio nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
