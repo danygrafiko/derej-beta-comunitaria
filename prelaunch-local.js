@@ -4239,7 +4239,7 @@ function prepareCaminoShell(){
     <section id="caminoInicio" aria-labelledby="inicioTitulo">
       <header class="inicioEscena">
         <small>Parashá de la semana</small>
-        <button id="inicioSemana" type="button" data-camino-go="semana"><strong id="inicioNombreParasha"></strong><span>Leer la parashá ›</span></button>
+        <div id="inicioNombreParasha"></div>
         <small id="inicioMeta"></small>
         <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
       </header>
@@ -4249,10 +4249,10 @@ function prepareCaminoShell(){
         <button type="button" data-camino-go="resumen"><b>Resumen de hoy</b><span id="inicioAliya">La aliyá del día</span></button>
         <button type="button" data-camino-go="oracion"><b>Oración del día</b><span>Un momento para hablar con el Creador</span></button>
         <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>El pasaje y las voces de los sabios</span></button>
+        <button type="button" data-camino-go="semana"><b>Leer la parashá</b><span>La lectura completa de la semana</span></button>
+        <a id="devocionalActual" href="devocionales.html"><b>Devocionales</b><span>Siete jornadas para cada una de las 54 parashot</span></a>
+        <button type="button" data-route="personal"><b>Mi Camino</b><span>Mis huellas y recuerdos</span></button>
       </nav>
-      
-      <p><a id="devocionalActual" href="devocionales.html">Devocionales · Las 54 parashot →</a></p>
-      <button type="button" data-route="personal">Mi Camino · Mis huellas y recuerdos ›</button>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
     <article id="caminoResumen"><small id="resumenMeta"></small><h2>Resumen de hoy</h2><p id="resumenTexto"></p></article>

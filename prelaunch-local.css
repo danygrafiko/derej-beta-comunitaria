@@ -348,11 +348,11 @@
 #inicioTitulo,#caminoResumen h2 {font:400 clamp(2rem,7vw,3rem)/1.1 Georgia,serif;color:#304235;margin:.7rem 0 1rem}
 #caminoInicio p {font:italic 1.14rem/1.5 Georgia,serif;color:#384b39}
 #caminoInicio nav {display:grid;gap:.58rem}
-#caminoInicio nav button {position:relative;display:grid;gap:.3rem;text-align:left;border:1px solid #cbbf9f;border-radius:15px;background:#e6eddf;color:#303929;padding:.85rem 2.6rem .85rem 1rem;cursor:pointer}
-#caminoInicio nav button:nth-child(2){background:#f0eada}
-#caminoInicio nav button:nth-child(3){background:#f5e6cd}
-#caminoInicio nav button:nth-child(4){background:#e3ece5}
-#caminoInicio nav button::after {content:'›';position:absolute;right:1rem;top:50%;transform:translateY(-50%);font:1.5rem Georgia,serif}
+#caminoInicio nav :is(button,a) {position:relative;display:grid;gap:.3rem;text-align:left;border:1px solid #cbbf9f;border-radius:15px;background:#e6eddf;color:#303929;padding:.85rem 2.6rem .85rem 1rem;cursor:pointer}
+#caminoInicio nav :is(button,a):nth-child(2){background:#f0eada}
+#caminoInicio nav :is(button,a):nth-child(3){background:#f5e6cd}
+#caminoInicio nav :is(button,a):nth-child(4){background:#e3ece5}
+#caminoInicio nav :is(button,a)::after {content:'›';position:absolute;right:1rem;top:50%;transform:translateY(-50%);font:1.5rem Georgia,serif}
 #caminoInicio nav b {font:400 1.32rem/1.15 Georgia,serif}
 #caminoInicio nav span {font:.88rem/1.4 system-ui,sans-serif}
 #caminoInicio > button,.caminoReturn button {display:block;min-height:44px;background:transparent;color:#334a36;border:0;text-align:left;font:600 1rem/1.4 Georgia,serif;padding:.6rem 0;cursor:pointer}
@@ -373,7 +373,7 @@
 #caminoInicio .inicioEscena h1 {max-width:22ch;margin:.42rem 0 0;color:#fff8e5;font:400 clamp(1.95rem,6.8vw,3rem)/1.07 Georgia,serif;text-wrap:balance;text-shadow:0 1px 7px #19281c}
 #caminoInicio > p {margin:1.25rem 0 .85rem;color:#3f513b;font:italic clamp(1.02rem,3.8vw,1.25rem)/1.4 Georgia,serif}
 #caminoInicio nav {gap:.55rem}
-#caminoInicio nav button {
+#caminoInicio nav :is(button,a) {
   --door-art:url('assets/mi-camino-garden-v21.webp');
   display:grid;grid-template-columns:clamp(2.8rem,13vw,4.3rem) minmax(0,1fr) .6rem;
   grid-template-rows:auto auto;column-gap:clamp(.6rem,2.6vw,1rem);row-gap:.22rem;
@@ -381,23 +381,27 @@
   min-height:4.65rem;background:#fff9ed;border:1px solid #cabc9e;border-radius:14px;
   box-shadow:0 2px 7px rgba(68,52,28,.07)
 }
-#caminoInicio nav button::before {
+#caminoInicio nav :is(button,a)::before {
   content:"";grid-column:1;grid-row:1/3;align-self:stretch;min-height:3.05rem;
   border-radius:2.3rem 2.3rem .35rem .35rem;border:1px solid #ad9363;
   background:#475443 var(--door-art) center / cover
 }
-#caminoInicio nav button[data-camino-go="resumen"] {--door-art:url('assets/home-courtyard-library-v3.webp');background:#f8efdc}
-#caminoInicio nav button[data-camino-go="oracion"] {--door-art:url('assets/shabat-evening-v21.webp');background:#fff3de}
-#caminoInicio nav button[data-camino-go="profundizar"] {--door-art:url('assets/camino/bereshit/bereshit-d04-meorot.webp');background:#edf0e5}
-#caminoInicio nav button b {grid-column:2;grid-row:1;align-self:end;font:400 clamp(1.16rem,4.8vw,1.5rem)/1.16 Georgia,serif;color:#293e30}
-#caminoInicio nav button span {grid-column:2;grid-row:2;align-self:start;color:#504d3e;font:.87rem/1.35 system-ui,sans-serif}
-#caminoInicio nav button::after {position:static;grid-column:3;grid-row:1/3;transform:none;color:#796031}
+#caminoInicio nav :is(button,a)[data-camino-go="resumen"] {--door-art:url('assets/home-courtyard-library-v3.webp');background:#f8efdc}
+#caminoInicio nav :is(button,a)[data-camino-go="oracion"] {--door-art:url('assets/shabat-evening-v21.webp');background:#fff3de}
+#caminoInicio nav :is(button,a)[data-camino-go="profundizar"] {--door-art:url('assets/camino/bereshit/bereshit-d04-meorot.webp');background:#edf0e5}
+#caminoInicio nav a {text-decoration:none}
+#caminoInicio nav [data-camino-go="semana"] {--door-art:url('assets/home-courtyard-library-v3.webp')}
+#caminoInicio nav #devocionalActual {--door-art:url('assets/camino/bereshit/bereshit-d01-or.webp');background:#f8efdc}
+#caminoInicio nav [data-route="personal"] {--door-art:url('assets/mi-camino-garden-v21.webp');background:#edf0e5}
+#caminoInicio nav :is(button,a) b {grid-column:2;grid-row:1;align-self:end;font:400 clamp(1.16rem,4.8vw,1.5rem)/1.16 Georgia,serif;color:#293e30}
+#caminoInicio nav :is(button,a) span {grid-column:2;grid-row:2;align-self:start;color:#504d3e;font:.87rem/1.35 system-ui,sans-serif}
+#caminoInicio nav :is(button,a)::after {position:static;grid-column:3;grid-row:1/3;transform:none;color:#796031}
 #caminoInicio > button {
   width:100%;padding:.8rem .12rem;border-top:1px solid #d7ccb3;
   color:#40523c;text-decoration:none;font:400 1.05rem/1.35 Georgia,serif
 }
 #caminoInicio nav + button {margin-top:1rem}
-#caminoInicio button:focus-visible {outline:3px solid #806231;outline-offset:3px}
+#caminoInicio :is(button,a):focus-visible {outline:3px solid #806231;outline-offset:3px}
 @media(max-width:620px){
   #caminoInicio nav,#caminoInicio > button {margin-right:1.3rem}
   #caminoInicio > button {width:calc(100% - 1.3rem)}
