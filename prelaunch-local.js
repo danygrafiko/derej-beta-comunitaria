@@ -7838,12 +7838,13 @@ document.addEventListener('click',e=>{
   }
   if(e.target.closest('#ramakCatalog [data-ramak-parasha]'))$('ramakCatalog').open=false;
 });
+const RAMAK_WEEKDAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Shabat"];
 function renderDayStrip(p,c){
   const host=$('ramakDayStrip');
   host.innerHTML=Array.from({length:7},(_,i)=>{
     const day=i+1, found=p.caminos.find(x=>Number(x.dia)===day);
     return `<button type="button" class="ramakDay${found&&day===Number(c.dia)?' on':''}${found?'':' missing'}"
-      data-ramak-day="${day}" aria-pressed="${day===Number(c.dia)}" ${found?'':'disabled'} aria-label="${found?`Día ${day}: ${esc(found.titulo)}`:`Día ${day}: no disponible`}"><span>${["Dom","Lun","Mar","Mié","Jue","Vie","Shabat"][i]}</span><b>${day}</b></button>`;
+      data-ramak-day="${day}" aria-pressed="${day===Number(c.dia)}" ${found?'':'disabled'} aria-label="${found?`${RAMAK_WEEKDAYS[i]}, día ${day}: ${esc(found.titulo)}`:`Día ${day}: no disponible`}"><span>${["Dom","Lun","Mar","Mié","Jue","Vie","Shabat"][i]}</span><b>${day}</b></button>`;
   }).join('');
 }
 
@@ -39527,7 +39528,18 @@ loadRamak();
       btn.classList.toggle('done',done);
       btn.classList.toggle('pending',off<=now&&!done);
       btn.classList.toggle('future',off>now);
-      btn.innerHTML=`D${day}${done?'<small>✓</small>':(off<=now?'<small>•</small>':'')}`;
+      const marker = done ? '✓' : off <= now ? '•' : '';
+      let status = btn.querySelector('small');
+      if (marker) {
+        if (!status) {
+          status = document.createElement('small');
+          status.setAttribute('aria-hidden', 'true');
+          btn.append(status);
+        }
+        status.textContent = marker;
+      } else {
+        status?.remove();
+      }
       btn.title=done?'Realizado':(off<=now?'Pendiente':'Próximo');
     });
   }
