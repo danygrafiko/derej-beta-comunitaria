@@ -332,26 +332,24 @@
 }
 
 /* Puertas de entrada al Camino */
-#caminoInicio,#caminoResumen,.caminoReturn {display:none}
+#caminoInicio,#caminoResumen,#caminoDevocional,.caminoReturn {display:none}
 .ramakCaminoScreen[data-camino-view] {background:#f7f0e1;min-height:90vh}
 .ramakCaminoScreen[data-camino-view] > :where(.ramakHero,.ramakChooser,#ramakPrayer,.ramakThresholdRail,.ramakPanels) {display:none!important}
 .ramakCaminoScreen[data-camino-view="inicio"] #caminoInicio,
 .ramakCaminoScreen[data-camino-view="resumen"] #caminoResumen,
+.ramakCaminoScreen[data-camino-view="devocional"] #caminoDevocional,
 .ramakCaminoScreen[data-camino-view]:not([data-camino-view="inicio"]) .caminoReturn,
 .ramakCaminoScreen[data-camino-view="semana"] > .ramakChooser,
 .ramakCaminoScreen[data-camino-view="oracion"] > #ramakPrayer,
 .ramakCaminoScreen[data-camino-view="estudio"] > .ramakPanels {display:block!important}
 .ramakCaminoScreen[data-camino-view="estudio"] > .ramakThresholdRail {display:grid!important}
-#caminoInicio,#caminoResumen,.caminoReturn {box-sizing:border-box;width:min(100%,40rem);margin:auto;padding:1rem clamp(18px,5vw,36px)}
+#caminoInicio,#caminoResumen,#caminoDevocional,.caminoReturn {box-sizing:border-box;width:min(100%,40rem);margin:auto;padding:1rem clamp(18px,5vw,36px)}
 #caminoInicio,.caminoReturn {padding-top:4rem}
 #caminoInicio small,#caminoResumen small {font:700 .77rem/1.5 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#715735}
 #inicioTitulo,#caminoResumen h2 {font:400 clamp(2rem,7vw,3rem)/1.1 Georgia,serif;color:#304235;margin:.7rem 0 1rem}
 #caminoInicio p {font:italic 1.14rem/1.5 Georgia,serif;color:#384b39}
 #caminoInicio nav {display:grid;gap:.58rem}
 #caminoInicio nav button {position:relative;display:grid;gap:.3rem;text-align:left;border:1px solid #cbbf9f;border-radius:15px;background:#e6eddf;color:#303929;padding:.85rem 2.6rem .85rem 1rem;cursor:pointer}
-#caminoInicio nav button:nth-child(2){background:#f0eada}
-#caminoInicio nav button:nth-child(3){background:#f5e6cd}
-#caminoInicio nav button:nth-child(4){background:#e3ece5}
 #caminoInicio nav button::after {content:'›';position:absolute;right:1rem;top:50%;transform:translateY(-50%);font:1.5rem Georgia,serif}
 #caminoInicio nav b {font:400 1.32rem/1.15 Georgia,serif}
 #caminoInicio nav span {font:.88rem/1.4 system-ui,sans-serif}
@@ -359,7 +357,7 @@
 #caminoInicio > button {text-decoration:underline;text-underline-offset:4px}
 #caminoResumen p {white-space:pre-line;font:1.18rem/1.65 Georgia,serif;color:#342f27}
 
-/* El umbral y las cuatro puertas del Camino */
+/* El umbral y las puertas del Camino */
 .ramakCaminoScreen[data-camino-view="inicio"] {background:linear-gradient(#202d21 0 8rem,#eee4cf 21rem,#faf6ea 100%)}
 #caminoInicio {width:min(100%,47rem);padding:0 clamp(16px,4vw,32px) 2.5rem}
 #caminoInicio .inicioEscena {
@@ -405,3 +403,18 @@
 @media(min-width:740px){
   #caminoInicio nav {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+#caminoInicio .inicioEscena button {
+  align-self:flex-start;min-height:44px;margin-top:.4rem;padding:.35rem .7rem;
+  background:#243328;color:#fff4dc;border:1px solid #b49761;border-radius:.65rem;
+  font:500 .95rem/1.35 Georgia,serif;cursor:pointer
+}
+#caminoInicio nav button:disabled {cursor:default}
+#caminoInicio nav button:disabled::after {content:none}
+#caminoInicio nav button[data-camino-go="devocional"] {--door-art:url('assets/home-courtyard-library-v3.webp');background:#f7eddf}
+#caminoDevocional {font:1.14rem/1.65 Georgia,serif;color:#342f27;padding-bottom:3rem}
+#caminoDevocional h2 {font:400 clamp(1.95rem,7vw,3rem)/1.12 Georgia,serif;color:#304235;margin:.6rem 0}
+#caminoDevocional h3 {margin:1.8em 0 .5em;color:#304235;line-height:1.25}
+#caminoDevocional h4 {font-size:1.1em;line-height:1.3}
+#caminoDevocional blockquote {margin:1rem 0;padding:.2rem 1rem;border-inline-start:3px solid #a48b55}
+#caminoDevocional [lang="he"] {font-size:1.5em}
