@@ -4246,12 +4246,14 @@ function prepareCaminoShell(){
         <button type="button" data-camino-go="encuentro"><b>Reflexión de hoy</b><span>Una pregunta para tu vida cotidiana</span></button>
         <button type="button" data-camino-go="resumen"><b>Resumen de hoy</b><span id="inicioAliya">La aliyá del día</span></button>
         <button type="button" data-camino-go="oracion"><b>Oración del día</b><span>Un momento para hablar con el Creador</span></button>
+        <button type="button" id="inicioDevocional" data-camino-go="devocional" hidden><b>Devocional de hoy</b><span id="inicioDevocionalTitulo"></span></button>
         <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>El pasaje y las voces de los sabios</span></button>
       </nav>
       <button type="button" data-camino-go="semana">La parashá de la semana ›</button>
       <button type="button" data-route="personal">Mi Camino · Mis huellas y recuerdos ›</button>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
+    <article id="caminoDevocional" aria-label="Devocional de hoy"></article>
     <article id="caminoResumen"><small id="resumenMeta"></small><h2>Resumen de hoy</h2><p id="resumenTexto"></p></article>
     <section class="caminoPortalHero ramakHero">
       <div class="heroScrim"></div>
@@ -11549,6 +11551,13 @@ function renderRamak(scrollToChooser=false){
   $('inicioTitulo').textContent = c.titulo;
   $('inicioMeta').textContent = [p.parasha, 'Día ' + c.dia, c.sefira].join(' · ');
   $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
+  const lectura = document.getElementById('devocional-' + p.parasha + '-' + c.dia);
+  $('inicioDevocional').hidden = !lectura;
+  $('inicioDevocionalTitulo').textContent = lectura?.content.querySelector('h2')?.textContent || '';
+  const devocional = $('caminoDevocional');
+  devocional.replaceChildren();
+  if (lectura) devocional.append(lectura.content.cloneNode(true));
+  else if (caminoScreen.dataset.caminoView === 'devocional') setCaminoView('inicio', false);
   $('resumenMeta').textContent = p.parasha + ' · Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
   $('resumenTexto').textContent = resumenesPorAliya[c.aliyaRange] || 'El resumen de esta lectura está en preparación.';
   renderWeeklySummary(p);
