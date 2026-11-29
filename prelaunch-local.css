@@ -262,3 +262,11 @@
 .ramakCaminoScreen .ramakChooser{min-width:0;max-width:100%}
 .ramakCaminoScreen .ramakChooserHead h2{font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 .ramakCaminoScreen .ramakChooserHead p,.ramakCaminoScreen .ramakChooserHead span{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+#ramakPrayer {margin-inline:clamp(12px,3vw,24px)}
+.derejPrayerBody details {margin-top:.8rem;border-top:1px solid #cdbd9f}
+.derejPrayerBody details summary {padding:12px 0}
+.derejPrayerBody label {display:block;margin:.7rem 0;font-weight:600}
+.derejPrayerBody textarea,.derejPrayerBody input {display:block;width:100%;box-sizing:border-box;margin:.4rem 0;padding:.7rem;border:1px solid #84765f;border-radius:8px;background:#fffdfa;color:#302b24;font:1rem/1.5 Georgia,serif}
+.derejPrayerBody button {padding:.65rem .9rem;background:#354532;color:white;border:0;border-radius:8px;cursor:pointer}
+.derejPrayerBody a {color:#354532;text-decoration:underline}

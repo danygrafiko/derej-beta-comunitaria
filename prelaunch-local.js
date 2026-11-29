@@ -6343,6 +6343,7 @@ function prepareCaminoShell(){
 
 
 
+    <div id="ramakPrayer"></div>
     <nav class="ramakThresholdRail" aria-label="Recorrido del Camino">
       <button class="ramakThreshold on" type="button" data-ramak-step="encuentro"><span>01</span><b>Encuentro</b></button>
       <button class="ramakThreshold" type="button" data-ramak-step="raiz"><span>02</span><b>Raíz</b></button>
@@ -11515,6 +11516,7 @@ function renderRamak(scrollToChooser=false){
   const pi=RAMAK_DATA.parashot.findIndex(x=>x.parasha===p.parasha);
   $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} DE ${RAMAK_DATA.parashot.length}`;
   renderWeeklySummary(p);
+  window.renderDerejPrayer?.($('ramakPrayer'), p, c);
   $('ramakParashaTitle').textContent=p.parasha;
   $('ramakPrinciple').textContent=p.principio||'Encuentros Diarios';
   $('ramakTorahRef').textContent=p.ref?`Torá · ${biblicalRefEs(p.ref)}`:'';
