@@ -74,26 +74,13 @@
     document.head.appendChild(st);
   }
 
-  function focusEncounter(){
-    selectedRamakStep='encuentro';
-    if(typeof activateRamakStep==='function') activateRamakStep('encuentro',false);
-
-    requestAnimationFrame(()=>{
-      requestAnimationFrame(()=>{
-        if(caminoScreen?.hidden)return;
-        const rail=caminoScreen?.querySelector('.ramakThresholdRail');
-        rail?.scrollIntoView({behavior:'smooth',block:'start'});
-      });
-    });
-  }
-
   function selectDayDirect(btn){
     if(!btn || btn.disabled || typeof RAMAK_DATA==='undefined' || !RAMAK_DATA) return;
     try{ if(typeof saveRamakDraft==='function') saveRamakDraft(); }catch{}
     selectedDay=Number(btn.dataset.ramakDay);
     selectedRamakStep='encuentro';
     renderRamak(false);
-    focusEncounter();
+    setCaminoView('inicio');
   }
 
   function selectParashaDirect(btn){
@@ -107,7 +94,7 @@
 
     selectedRamakStep='encuentro';
     renderRamak(false);
-    focusEncounter();
+    setCaminoView('inicio');
   }
 
   /*
@@ -134,13 +121,5 @@
 
   addStyles();
 
-  /* Refuerza el comportamiento al entrar desde la portada: hoy → Encuentro */
-  const previousRoute=route;
-  route=function(name){
-    previousRoute(name);
-    if(!window.DEREJ_INTRO_RESUMING && name==='camino' && typeof RAMAK_DATA!=='undefined' && RAMAK_DATA){
-      focusEncounter();
-    }
-  };
-})();
 
+})();
