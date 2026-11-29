@@ -4251,6 +4251,7 @@ function prepareCaminoShell(){
         <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>El pasaje y las voces de los sabios</span></button>
       </nav>
       
+      <p><a id="devocionalActual" href="devocionales.html">Devocionales · Las 54 parashot →</a></p>
       <button type="button" data-route="personal">Mi Camino · Mis huellas y recuerdos ›</button>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
@@ -9575,6 +9576,7 @@ function renderPanels(p,c){
     <div class="ramakBody">
       <span class="ramakBodyEyebrow">${esc(p.parasha)} · ${esc(c.sefira)}${colorName}</span>
       <div class="ramakReflection"><small>PARA REFLEXIONAR HOY</small><p>${esc(c.reflexion)}</p>${renderHelp('encuentro')}</div>
+      <p><a href="devocionales.html#${RAMAK_DATA.parashot.indexOf(p)+1}-${Number(c.dia)}">Leer el devocional de esta aliyá →</a></p>
       ${navButtons('encuentro')}
     </div>`;
 
@@ -11551,6 +11553,8 @@ function renderRamak(scrollToChooser=false){
   $('inicioTitulo').textContent = c.titulo;
   $('inicioNombreParasha').textContent = p.parasha;
   $('inicioMeta').textContent = ['Día ' + c.dia, c.sefira].join(' · ');
+  const numeroParasha = RAMAK_DATA.parashot.indexOf(p) + 1;
+  $('devocionalActual').href = 'devocionales.html#' + numeroParasha + '-' + Number(c.dia);
   $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
   $('resumenMeta').textContent = p.parasha + ' · Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
   $('resumenTexto').textContent = resumenesPorAliya[c.aliyaRange] || 'El resumen de esta lectura está en preparación.';

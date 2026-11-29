@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244c40">
+<title>Devocionales de la Torá · Dérej</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#302f28;font:1.15rem/1.55 Georgia,serif}main{width:min(100%,46rem);margin:auto;padding:1.6rem clamp(1rem,5vw,3rem) 4rem}a{color:#245140;text-underline-offset:.2em}header{border-bottom:1px solid #bcb6a4;padding:1.5rem 0 .8rem}h1,h2{line-height:1.13;font-weight:normal;color:#244c40}h1{font-size:clamp(2.2rem,7vw,3.4rem);margin:.3rem 0 1rem}h2{font-size:1.9rem;margin:.6rem 0}h3,label,.meta,nav{font:600 .94rem/1.4 system-ui,sans-serif}h3{color:#74472e;margin:1.5rem 0 .3rem}p{margin:.45rem 0 1rem}select{font:inherit;padding:.55rem;width:100%;background:white;color:#302f28;border:1px solid #928c78;border-radius:.3rem}.pick{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin:1.3rem 0 1.8rem}label{display:grid;gap:.3rem}.meta{color:#645d4f}footer{border-top:1px solid #bcb6a4;padding-top:1.3rem;margin-top:2rem}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}aside{border-left:3px solid #a98b52;padding-left:1rem}[hidden]{display:none}
+</style>
+<script src="devocionales.js" defer></script>
+</head>
+<body><main>
+<a href="./?puerta=camino">← Volver al Camino</a>
+<header><h1>Devocionales de la Torá</h1><p>54 parashot · Siete jornadas por parashá</p></header>
+<p id="status" role="status">Cargando las lecturas…</p>
+<div id="reader" hidden>
+<div class="pick"><label>Parashá<select id="week"></select></label><label>Jornada<select id="day"></select></label></div>
+<article aria-labelledby="title"><div class="meta" id="meta"></div><h2 id="title" tabindex="-1"></h2><a id="source" target="_blank" rel="noopener noreferrer"></a>
+<h3>Encuentro</h3><p id="encuentro"></p><h3>Práctica</h3><p id="practica"></p><h3>Llevar</h3><p id="llevar"></p>
+<aside id="closing" hidden><h3>Oración al cerrar la parashá</h3><p id="prayer"></p></aside></article>
+<footer><nav aria-label="Jornadas"><a id="prev">← Jornada anterior</a><a id="next">Jornada siguiente →</a></nav></footer>
+</div></main></body></html>
