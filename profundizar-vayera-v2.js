@@ -117,9 +117,8 @@
   if(typeof currentParasha!=='function'||currentParasha()?.parasha!=='Vayera'||document.querySelector('[data-screen="camino"]')?.hidden)return;
   write(RESUME,{parasha:'Vayera',day:Number(selectedDay),step:STEPS.includes(selectedRamakStep)?selectedRamakStep:'encuentro',updatedAt:new Date().toISOString()});
  }
- function urlForDay(n){return 'https://parashot.com.ar/?section=parashot&parasha=vayera&aliya='+Number(n);}
  function verse(c){return `<section class="prVerse"><p class="prEyebrow">PASAJE · ${esc(ref(c.pasuk.ref))}</p><p lang="he" dir="rtl" class="prHebrew">${esc(normalizeHebrewText(c.pasuk.hebreo))}</p><p>${esc(c.pasuk.es)}</p><small>Paráfrasis Dérej · redacción propia en español. No es una traducción literal.</small></section>`;}
- function context(c){return `${verse(c)}<section><p class="prEyebrow">CONTEXTO · SÍNTESIS DÉREJ</p><h3>Volver a la escena</h3><p>${esc(c.rootNote)}</p><a class="prPrimary" href="${urlForDay(c.dia)}" target="_blank" rel="noopener noreferrer" hreflang="es">Leer la ${c.dia}ª aliyá completa ↗</a><p class="prSmall">Lectura en español en Parashot.com.ar. Se abre aparte para conservar tu lugar y la música.</p></section>`;}
+ function context(c){return `${verse(c)}<section><p class="prEyebrow">CONTEXTO · SÍNTESIS DÉREJ</p><h3>Volver a la escena</h3><p>${esc(c.rootNote)}</p>${lecturaAliya({parasha:'Vayera'},c)}</section>`;}
  function voices(c){return `<p class="prIntro">Estas fuentes ofrecen un marco de estudio. La conexión con el pasaje y su aplicación cotidiana son elaboraciones de Dérej.</p>${Object.entries(c.voces).map(([key,v])=>`<article class="prVoice"><p class="prEyebrow">${esc(names[key]||key)}</p><h3>${esc(v.fuente)}</h3><p class="prSmall">APLICACIÓN DÉREJ</p><p>${esc(v.texto)}</p>${v.base?`<details><summary>Consultar el marco de la fuente</summary><p>${esc(v.base)}</p>${v.atribucion?`<p class="prSmall">${esc(v.atribucion)}</p>`:''}</details>`:''}</article>`).join('')}<p class="prSmall">Las referencias permiten contrastar estas síntesis con tu edición de las obras. No se reproducen aquí traducciones de terceros.</p>${c.voces.baalshemtov?.url?`<a href="${esc(c.voces.baalshemtov.url)}" target="_blank" rel="noopener noreferrer" hreflang="es">Consultar la exposición de Gal Einai en español ↗</a>`:''}`;}
  function people(c){
   const api=document.getElementById('derej-raices-v2')?.genealogy;
@@ -149,7 +148,7 @@ function deepStudy(c){
    + '<section class="prDeepSection"><small>03 · CONEXIONES Y MATICES</small><h3>'+esc(t.connection)+'</h3><p>'+esc(t.meaning)+'</p></section>'
    + '<section class="prDeepSection prDeepQuestion"><small>04 · PREGUNTA PARA EL ESTUDIO</small><h3>'+esc(t.question)+'</h3>'
    + '<p>Para pensar y conversar. Las acciones personales corresponden a la etapa Práctica.</p></section>'
-   + aliyahReadingLinks({parasha:'Vayera'},c,urlForDay(c.dia))
+   + lecturaAliya({parasha:'Vayera'},c)
    + '<div class="prDeepTools">'
    + '<button type="button" data-pr-people>Conocer personajes →</button>'
    + '<button type="button" data-pr-save aria-pressed="'+saved+'">'+(saved?'✓ Lectura guardada · Quitar':'Guardar esta lectura')+'</button></div>'

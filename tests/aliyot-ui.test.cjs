@@ -17,7 +17,7 @@ w.HTMLMediaElement.prototype.pause=function(){};
 w.setInterval=()=>0;
 w.fetch=async url=>({ok:true,json:async()=>String(url).includes('caminos-ramak')?JSON.parse(JSON.stringify(data)):JSON.parse(fs.readFileSync(path.join(root,'radio.json'),'utf8'))});
 (async()=>{
- for(const f of ['voces-content.js','encuentros-v21.js','editorial-references.js','prelaunch-local.js','mobile-v234.js','navigation-v235.js','cleanup-v236.js','navigation-v241.js'])evaluate(fs.readFileSync(path.join(root,f),'utf8'));
+ for(const f of ['content/resumenes-aliya.js','content/tora-lecturas.js','voces-content.js','encuentros-v21.js','editorial-references.js','prelaunch-local.js','mobile-v234.js','navigation-v235.js','cleanup-v236.js','navigation-v241.js'])evaluate(fs.readFileSync(path.join(root,f),'utf8'));
  await pause();
  assert.equal(evaluate("normalizeHebrewText('א&thinsp;ב&nbsp;ג&#x5d3;&#1492;')"),'א ב גדה');
  assert.equal(evaluate("normalizeHebrewText('&amp;thinsp;א')"),'א');
@@ -38,8 +38,11 @@ w.fetch=async url=>({ok:true,json:async()=>String(url).includes('caminos-ramak')
    const day=w.document.querySelector(`#ramakDayStrip [data-ramak-day="${c.dia}"]`);assert(day);day.click();await pause();
    const card=w.document.querySelector('.v241AliyahCard');assert(card);
    assert.equal(card.querySelector('.v241AliyahHead b').textContent,`${c.dia}ª Aliyá`);
-   const url=new URL(card.querySelector('a').href);assert.equal(url.searchParams.get('aliya'),String(c.dia));
-   assert(card.textContent.includes(c.aliyaRange));
+   const lectura=card.querySelector('details.textoAliya');
+   const versos=evaluate('toraPorAliya['+JSON.stringify(c.aliyaRange)+']');
+   assert.equal(lectura.querySelectorAll('p').length,versos.length);
+   assert(lectura.textContent.includes(versos[0][2]));
+   assert(card.textContent.includes(evaluate('biblicalRefEs('+JSON.stringify(c.aliyaRange)+')')));
    const rootPanel=w.document.querySelector('[data-ramak-panel="raiz"]');assert(rootPanel.textContent.includes(c.pasuk.es));
    const hebrew=rootPanel.querySelector('.ramakHebrew');
    assert.equal(hebrew.lang,'he');assert.equal(hebrew.dir,'rtl');
@@ -57,7 +60,6 @@ w.fetch=async url=>({ok:true,json:async()=>String(url).includes('caminos-ramak')
    if(p.parasha!=='Noaj')assert(!/Teivá|entrada de Noaj al arca/.test(w.document.querySelector('.ramakVoices').textContent),p.parasha+'/'+c.dia);
    if(data.parashot.indexOf(p)>=3)for(const voice of Object.values(c.voces)){assert(voice.base);assert(voice.atribucion);}
    assert.equal(w.document.querySelectorAll('.ramakVoices a[href*="sefaria.org"]').length,0);
-   assert.equal(url.hostname,'parashot.com.ar');
   }
  }
  // El camino seleccionado conserva datos locales de visitas previas.
@@ -79,6 +81,6 @@ w.fetch=async url=>({ok:true,json:async()=>String(url).includes('caminos-ramak')
   assert.equal(w.document.querySelectorAll('#derejWelcome a[href*="sefaria.org"]').length,0);
   if(i<4)w.document.querySelector('[data-welcome="next"]').click();
  }
- console.log('PASS: selector y voces contextualizadas en 140 jornadas, tarjeta de aliyá y rango, número del enlace externo, progreso local conservado y rechazo visible de una edición incompleta.');
+ console.log('PASS: selector y voces contextualizadas en 140 jornadas, tarjeta de aliyá y rango, lectura integrada, progreso local conservado y rechazo visible de una edición incompleta.');
  dom.window.close();
 })().catch(e=>{console.error(e);dom.window.close();process.exit(1);});

@@ -1,52 +1,9 @@
-/* DÉREJ v2.5.3 · lectura externa sin interrumpir Radio
-   Sustituye navigation-v241.js conservando el mismo nombre de archivo.
-*/
 (()=>{
   const STYLE_ID='derej-v241-parashot-aliyah';
 
 
-  const SLUGS={
-    'Bereshit':'bereshit',
-    'Noaj':'noach',
-    'Lej Lejá':'lech-lecha',
-    'Vayera':'vayera',
-    'Jaye Sara':'chayei-sara',
-    'Toldot':'toledot',
-    'Vayetze':'vayetzei',
-    'Vayishlaj':'vayishlach',
-    'Vayeshev':'vayeshev',
-    'Miketz':'miketz',
-    'Vayigash':'vayigash',
-    'Vayechi':'vayechi',
-    'Shemot':'shemot',
-    'Vaera':'vaera',
-    'Bo':'bo',
-    'Beshalaj':'beshalach',
-    'Yitro':'yitro',
-    'Mishpatim':'mishpatim',
-    'Teruma':'terumah',
-    'Tetzave':'tetzaveh'
-  };
-
-
   const ORDINAL={1:'1ª Aliyá',2:'2ª Aliyá',3:'3ª Aliyá',4:'4ª Aliyá',5:'5ª Aliyá',6:'6ª Aliyá',7:'7ª Aliyá'};
   const HEBREW_DAY={1:'Rishón',2:'Shení',3:'Shelishí',4:"Revi'í",5:'Jamishí',6:'Shishí',7:"Shevi'í"};
-
-
-  function slugFor(parasha){
-    return SLUGS[parasha]||String(parasha||'').toLowerCase();
-  }
-
-
-  function parashotUrl(parasha,aliya='all'){
-    const slug=slugFor(parasha);
-    return `https://parashot.com.ar/?section=parashot&parasha=${encodeURIComponent(slug)}&aliya=${encodeURIComponent(aliya)}`;
-  }
-
-
-  function parashaLandingUrl(parasha){
-    return `https://parashot.com.ar/parashot/${encodeURIComponent(slugFor(parasha))}/`;
-  }
 
 
   function addStyles(){
@@ -113,34 +70,6 @@
   }
 
 
-  function restoreWeeklyReading(p){
-    const card=document.getElementById('ramakReadingCard');
-    if(!card||!p) return;
-    const signature=`${p.parasha}|${p.ref||''}`;
-    if(card.dataset.v242Signature===signature) return;
-
-
-    card.dataset.v242Signature=signature;
-    card.hidden=false;
-    card.href=parashaLandingUrl(p.parasha);
-    card.target='_blank';
-    card.rel='noopener noreferrer';
-
-
-    const title=document.getElementById('ramakReadingTitle');
-    const ref=document.getElementById('ramakReadingRef');
-    const detail=card.querySelector('.ramakReadingCopy>span');
-
-
-    if(title) title.textContent=`Leer ${p.parasha}`;
-    if(ref){
-      const full=typeof biblicalRefEs==='function'?biblicalRefEs(p.ref||''):(p.ref||'');
-      ref.textContent=full||p.parasha;
-    }
-    if(detail) detail.textContent='Parashá completa · siete Aliyot · Haftará';
-  }
-
-
   function ensureDailyAliyah(p,c){
     const panel=caminoScreen?.querySelector('[data-ramak-panel="profundizar"]');
     const body=panel?.querySelector('.ramakBody');
@@ -167,7 +96,7 @@
 
     const aliyah=ORDINAL[day]||`${day}ª Aliyá`;
     const heb=HEBREW_DAY[day]||`Día ${day}`;
-    const url=parashotUrl(p.parasha,day);
+
     const range=c.aliyaRange
       ? biblicalRefEs(c.aliyaRange)
       : `Lectura de Torá correspondiente al Día ${day} de este Camino.`;
@@ -181,8 +110,8 @@
       <div class="v241AliyahBody">
         <h3>${p.parasha} · ${heb}</h3>
         <p>${range}</p>
-        ${aliyahReadingLinks(p,c,url)}
-        <small class="v242AliyahFallback">Las fuentes se abren en otra pestaña.</small>
+        ${lecturaAliya(p,c)}
+
       </div>
     `;
   }
@@ -193,7 +122,7 @@
     const p=typeof currentParasha==='function'?currentParasha():null;
     const c=typeof currentCamino==='function'?currentCamino():null;
     ensureParashotAccess();
-    restoreWeeklyReading(p);
+
     ensureDailyAliyah(p,c);
   }
 

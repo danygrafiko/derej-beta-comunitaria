@@ -80,7 +80,8 @@
     selectedDay=Number(btn.dataset.ramakDay);
     selectedRamakStep='encuentro';
     renderRamak(false);
-    setCaminoView('inicio');
+    if(caminoScreen.dataset.caminoView !== 'semana') setCaminoView('inicio');
+    else document.querySelector('#ramakDayStrip .ramakDay.on')?.focus({preventScroll:true});
   }
 
   function selectParashaDirect(btn){
@@ -94,7 +95,11 @@
 
     selectedRamakStep='encuentro';
     renderRamak(false);
-    setCaminoView('inicio');
+    if(caminoScreen.dataset.caminoView !== 'semana') setCaminoView('inicio');
+    else {
+      document.getElementById('ramakWeeklySummary').open = true;
+      document.querySelector('#ramakParashaRail [aria-selected="true"]')?.focus({preventScroll:true});
+    }
   }
 
   /*

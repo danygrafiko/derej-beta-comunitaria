@@ -1865,15 +1865,7 @@ function biblicalRefEs(value=''){
 
 
 
-function weeklyReadingMeta(parasha=''){
-  const map={
-    'Bereshit':{
-      url:'https://parashot.com.ar/?section=parashot&parasha=bereshit&aliya=all',
-      label:'Bereshit · Génesis 1:1–6:8'
-    }
-  };
-  return map[String(parasha||'')]||null;
-}
+
 
 
 
@@ -5317,16 +5309,16 @@ function prepareCaminoShell(){
           <p id="ramakSummaryReflection"></p>
         </div>
       </details>
-      <a class="ramakReadingCard" id="ramakReadingCard" href="#" target="_blank" rel="noopener noreferrer">
+      <button type="button" class="ramakReadingCard" id="ramakReadingCard" aria-controls="semanaAliya">
         <span class="ramakReadingIcon" aria-hidden="true">📜</span>
         <span class="ramakReadingCopy">
           <small>LECTURA SEMANAL</small>
           <b id="ramakReadingTitle">Leer la Parashá</b>
           <em id="ramakReadingRef">Bereshit · Génesis 1:1–6:8</em>
-          <span>Texto completo en español · se abre en Torat Emet</span>
+          <span>Texto y resumen de cada aliyá</span>
         </span>
-        <strong aria-hidden="true">→</strong>
-      </a>
+        <strong aria-hidden="true">↓</strong>
+      </button>
 
 
 
@@ -6105,6 +6097,11 @@ function prepareCaminoShell(){
         </div>
         <button type="button" data-ramak-step="encuentro">Entrar →</button>
       </div>
+      <article id="semanaAliya" aria-labelledby="semanaAliyaRef">
+        <h3 id="semanaAliyaRef" tabindex="-1"></h3>
+        <h4>Resumen Dérej</h4><p id="semanaAliyaTexto"></p>
+        <details id="semanaTextoCompleto"><summary>Leer el texto bíblico</summary><div id="semanaVersiculos"></div></details>
+      </article>
     </section>
 
 
@@ -9195,14 +9192,21 @@ function renderVoiceCard(raw,label,p,c){
     +(voice.atribucion?'<small>'+esc(voice.atribucion)+'</small>':'')+'</details></article>';
 }
 
-function aliyahReadingLinks(p,c,primaryUrl){
-  const day=Number(c.dia);
-  const reading=parashaStudies[p.parasha]?.reading;
-  const sefardiUrl=reading && 'https://sefardi.com/parasha/'+reading+'/#aliya-'+day;
-  const dailyTitle='Leer la '+day+'ª aliyá';
+function textoAliya(c){
+  const rows = toraPorAliya[c.aliyaRange];
+  if (!rows) return '<p>Lectura pendiente.</p>';
+  let chapter;
+  const paragraphs = rows.map(([ch, verse, text]) => {
+    const heading = chapter === ch ? '' : '<h4>Capítulo ' + ch + '</h4>';
+    chapter = ch;
+    return heading + '<p><sup>' + verse + '</sup> ' + esc(text) + '</p>';
+  });
+  return '<small>Reina-Valera 1909 · Numeración de la Torá</small>' + paragraphs.join('');
+}
+
+function lecturaAliya(p,c){
   const sources=[];
   if(p.parasha==='Vayishlaj'){
-    sources.push([dailyTitle,'Sefardí.com',sefardiUrl]);
     const range=/^Bereshit (\d+):(\d+)-(\d+):(\d+)$/.exec(c.aliyaRange);
     if(range){
       const [,first,start,last,end]=range;
@@ -9211,16 +9215,12 @@ function aliyahReadingLinks(p,c,primaryUrl){
       sources.push(['Estudiar con el comentario','Masuah · Mordejai Edery · '+guide,chapterUrl(first)]);
       if(first!==last)sources.push(['Continuar el comentario','Masuah · Génesis '+last+':1–'+end,chapterUrl(last)]);
     }
-    const weeklyUrl=new URL(primaryUrl);
-    weeklyUrl.searchParams.set('aliya','all');
-    sources.push(['Leer la parashá completa','Parashot.com.ar · '+p.parasha,weeklyUrl.href]);
-  }else{
-    sources.push([dailyTitle,'Parashot.com.ar',primaryUrl]);
-    if(sefardiUrl)sources.push([dailyTitle,'Sefardí.com',sefardiUrl]);
   }
-  return '<div class="aliyahDestinations">'+sources.map(([title,detail,url])=>
-    '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" hreflang="es"><span class="readingSourceCopy"><strong>'+esc(title)+'</strong><small>'+esc(detail)+'</small></span><span class="readingSourceArrow" aria-hidden="true">↗</span></a>'
-  ).join('')+'</div>';
+  const notes = sources.map(([title,detail,url]) =>
+    '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' · '+esc(detail)+'</a>'
+  ).join(' ');
+  return '<details class="textoAliya"><summary>Leer la '+Number(c.dia)+'ª aliyá en Dérej</summary>'
+    +textoAliya(c)+'</details>'+notes;
 }
 
 
@@ -11560,25 +11560,18 @@ function renderRamak(scrollToChooser=false){
   else if (caminoScreen.dataset.caminoView === 'devocional') setCaminoView('inicio', false);
   $('resumenMeta').textContent = p.parasha + ' · Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
   $('resumenTexto').textContent = resumenesPorAliya[c.aliyaRange] || 'El resumen de esta lectura está en preparación.';
+  $('semanaAliyaRef').textContent = 'Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
+  $('semanaAliyaTexto').textContent = $('resumenTexto').textContent;
   renderWeeklySummary(p);
   window.renderDerejPrayer?.($('ramakPrayer'), p, c);
   $('ramakParashaTitle').textContent=p.parasha;
   $('ramakPrinciple').textContent=p.principio||'Encuentros Diarios';
   $('ramakTorahRef').textContent=p.ref?`Torá · ${biblicalRefEs(p.ref)}`:'';
   $('ramakHaftarahRef').textContent=p.haftarah?`Haftará · ${biblicalRefEs(p.haftarah)}`:'';
-  const reading=weeklyReadingMeta(p.parasha);
-  const readingCard=$('ramakReadingCard');
-  if(readingCard){
-    if(reading){
-      readingCard.hidden=false;
-      readingCard.href=reading.url;
-      $('ramakReadingTitle').textContent='Leer la Parashá';
-      $('ramakReadingRef').textContent=reading.label;
-    }else{
-      readingCard.hidden=true;
-      readingCard.removeAttribute('href');
-    }
-  }
+  $('ramakReadingTitle').textContent = 'Leer ' + p.parasha;
+  $('ramakReadingRef').textContent = biblicalRefEs(p.ref);
+  $('semanaVersiculos').innerHTML = textoAliya(c);
+
 
 
 
@@ -13678,6 +13671,12 @@ async function loadRamak(){
 
 
 document.addEventListener('click',e=>{
+  if(e.target.closest('#ramakReadingCard')){
+    $('semanaTextoCompleto').open=true;
+    $('semanaAliyaRef').focus({preventScroll:true});
+    $('semanaAliya').scrollIntoView({block:'start'});
+    return;
+  }
   const door=e.target.closest('[data-camino-go]');
   if(door){setCaminoView(door.dataset.caminoGo);return;}
   const retry=e.target.closest('[data-study-retry]');
