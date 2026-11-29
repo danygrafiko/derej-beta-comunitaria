@@ -4229,43 +4229,53 @@ function prepareCaminoShell(){
 
 
     <section id="caminoInicio" aria-labelledby="caminoPortadaTitulo">
-
-      <section class="inicioSeleccion" aria-label="Elegir parashá y día">
-        <header class="ramakChooserHead">
-          <span id="ramakContentCount"></span>
-          <h1 id="caminoPortadaTitulo" tabindex="-1">Caminos Diarios</h1>
-          <p>Elige una parashá y un día para comenzar tu lectura.</p>
-        </header>
-        <div class="ramakParashaRail" id="ramakParashaRail" role="tablist" aria-label="Elegir Parashá"></div>
-      <article class="ramakWeekCard">
-        <div>
-          <small id="ramakWeekIndex">PARASHÁ 01 DE 20</small>
-          <h3 id="ramakParashaTitle">Bereshit</h3>
+      <header class="ramakPortada">
+        <div class="ramakPortadaInner">
+          <small>DÉREJ · EL CAMINO · EDICIÓN RAMAK</small>
+          <h1 id="caminoPortadaTitulo" tabindex="-1">La parashá del Camino</h1>
+          <span id="ramakWeekStatus" class="ramakWeekStatus"></span>
+          <span id="ramakParashaHeb" class="ramakParashaHeb" lang="he" dir="rtl"></span>
+          <h2 id="ramakParashaTitle"></h2>
           <p id="ramakPrinciple"></p>
+          <div class="ramakRefs"><span id="ramakTorahRef"></span><span id="ramakHaftarahRef"></span></div>
+          <small id="ramakWeekIndex"></small>
+          <button type="button" id="ramakTodayReturn" hidden>Volver a la parashá de esta semana</button>
         </div>
-        <div class="ramakRefs">
-          <span id="ramakTorahRef"></span>
-          <span id="ramakHaftarahRef"></span>
-        </div>
-        <button type="button" data-camino-go="semana">Leer el resumen semanal ›</button>
-      </article>
-        <h2>Elige el día</h2>
+      </header>
+      <section class="inicioSeleccion" aria-label="Elegir parashá y día">
+        <h2 class="ramakSectionLabel">Los siete días del Camino</h2>
         <div class="ramakDayStrip" id="ramakDayStrip" aria-label="Elegir día"></div>
         <div class="ramakIncomplete" id="ramakIncomplete" hidden></div>
+        <details id="ramakCatalog" class="ramakCatalog">
+          <summary>Explorar todas las parashot <span aria-hidden="true">⌄</span></summary>
+          <p id="ramakContentCount"></p>
+          <label for="ramakCatalogSearch">Buscar por nombre</label>
+          <input id="ramakCatalogSearch" type="search" placeholder="Ej. Vayeshev" autocomplete="off">
+          <div id="ramakParashaRail" aria-label="Parashot por libro"></div>
+        </details>
       </section>
+      <h2 class="ramakSectionLabel">La parashá</h2>
+      <nav class="ramakDoorGrid" aria-label="Lectura y resumen semanal">
+        <button type="button" data-camino-go="lectura"><b>Lectura completa</b><span>Las siete aliyot dentro de Dérej</span></button>
+        <button type="button" data-camino-go="semana"><b>Resumen de la parashá</b><span>Comprender la semana</span></button>
+      </nav>
       <header class="inicioEscena">
         <small id="inicioMeta"></small>
         <h2 id="inicioTitulo" tabindex="-1">Camino de hoy</h2>
       </header>
-      <p>¿Por dónde quieres comenzar hoy?</p>
-      <nav aria-label="Opciones del Camino">
-        <button type="button" data-camino-go="resumen"><b>Resumen de hoy</b><span id="inicioAliya">La aliyá del día</span></button>
-        <button type="button" data-camino-go="encuentro"><b>Reflexión de hoy</b><span>Una pregunta para tu vida cotidiana</span></button>
-        <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>El pasaje y las voces de los sabios</span></button>
-        <button type="button" id="inicioDevocional" data-camino-go="devocional" disabled><b>Devocional de hoy</b><span id="inicioDevocionalTitulo">Lectura pendiente</span></button>
-        <button type="button" data-camino-go="oracion"><b>Oración del día</b><span>Un momento para hablar con el Creador</span></button>
+      <h2 class="ramakSectionLabel">El Camino diario</h2>
+      <nav class="ramakDoorGrid" aria-label="Opciones del día">
+        <button type="button" data-camino-go="resumen"><b>Resumen del día</b><span id="inicioAliya">La aliyá del día</span></button>
+        <button type="button" id="inicioDevocional" data-camino-go="devocional" disabled><b>Devocional</b><span id="inicioDevocionalTitulo">Lectura pendiente</span></button>
+        <button type="button" data-camino-go="encuentro"><b>Reflexión</b><span>Encuentro, práctica y llevar</span></button>
+        <button type="button" data-camino-go="oracion"><b>Oración</b><span>Hablar con el Creador de todo</span></button>
       </nav>
-      <button type="button" data-route="personal">Mi Camino · Mis huellas y recuerdos ›</button>
+      <h2 class="ramakSectionLabel">Ir más allá</h2>
+      <nav class="ramakDoorGrid ramakBeyond" aria-label="Estudio y camino personal">
+        <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>Raíces, fuentes y voces de los sabios</span></button>
+        <button type="button" data-route="personal"><b>Mi Camino</b><span>Mis huellas, prácticas y recuerdos</span></button>
+      </nav>
+      <p class="ramakClosing">Cada paso tiene valor. Recorre el Camino a tu ritmo.</p>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
     <article id="caminoDevocional" aria-label="Devocional de hoy"></article>
@@ -7785,285 +7795,55 @@ function prepareCaminoShell(){
 
 
 
+const RAMAK_ANNUAL_CATALOG=[
+  ['Bereshit · Génesis',['Bereshit','Noaj','Lej Lejá','Vayera','Jaye Sara','Toldot','Vayetze','Vayishlaj','Vayeshev','Miketz','Vayigash','Vayechi']],
+  ['Shemot · Éxodo',['Shemot','Vaera','Bo','Beshalaj','Yitro','Mishpatim','Teruma','Tetzave','Ki Tisa','Vayakhel','Pekudei']],
+  ['Vayikra · Levítico',['Vayikra','Tzav','Shemini','Tazria','Metzora','Ajarei Mot','Kedoshim','Emor','Behar','Bejukotai']],
+  ['Bamidbar · Números',['Bamidbar','Naso','Behaaloteja','Shelaj','Koraj','Jukat','Balak','Pinjas','Matot','Masei']],
+  ['Devarim · Deuteronomio',['Devarim','Vaetjanan','Ekev','Ree','Shoftim','Ki Tetze','Ki Tavo','Nitzavim','Vayelej','Haazinu','Vezot Haberaja']]
+];
+const RAMAK_HEBREW=['בראשית','נח','לך לך','וירא','חיי שרה','תולדות','ויצא','וישלח','וישב','מקץ','ויגש','ויחי','שמות','וארא','בא','בשלח','יתרו','משפטים','תרומה','תצוה'];
+function ramakCalendarToday(){
+  const now=new Date();
+  const elapsed=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,9,4))/86400000);
+  if(elapsed<0)return null;
+  const p=RAMAK_DATA?.parashot[Math.floor(elapsed/7)];
+  return p?{parasha:p.parasha,day:elapsed%7+1}:null;
+}
 function renderParashaRail(){
   const host=$('ramakParashaRail');
-  if(!host||!RAMAK_DATA) return;
-  host.innerHTML=RAMAK_DATA.parashot.map((p,i)=>`
-    <button type="button" role="tab" class="ramakParashaTab${p.parasha===selectedParasha?' on':''}"
-      data-ramak-parasha="${esc(p.parasha)}" aria-selected="${p.parasha===selectedParasha}">
-      <small>${String(i+1).padStart(2,'0')}</small><b>${esc(p.parasha)}</b>
-    </button>
-  `).join('');
-  requestAnimationFrame(()=>{
-    const selected=host.querySelector('[aria-selected="true"]');
-    if(!selected || !host.clientWidth) return;
-    const rail=host.getBoundingClientRect();
-    const tab=selected.getBoundingClientRect();
-    if(tab.left<rail.left || tab.right>rail.right) host.scrollLeft+=tab.left-rail.left;
-  });
+  if(!host||!RAMAK_DATA)return;
+  const available=new Set(RAMAK_DATA.parashot.map(p=>p.parasha));
+  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const query=normalize($('ramakCatalogSearch')?.value||'');
+  host.innerHTML=RAMAK_ANNUAL_CATALOG.map(([book,names])=>{
+    const filtered=names.filter(name=>normalize(name).includes(query));
+    if(!filtered.length)return '';
+    return '<section class="ramakCatalogBook"><h3>'+esc(book)+'</h3><div>'+filtered.map(name=>{
+      const ready=available.has(name), active=name===selectedParasha;
+      return '<button type="button" class="ramakCatalogItem'+(active?' on':'')+'" '+(ready?'data-ramak-parasha="'+esc(name)+'" aria-pressed="'+active+'"':'disabled')+'><b>'+esc(name)+'</b><small>'+(ready?'Disponible':'En preparación')+'</small></button>';
+    }).join('')+'</div></section>';
+  }).join('')||'<p>No se encontraron parashot.</p>';
+  const count=$('ramakContentCount');if(count)count.textContent=available.size+' de 54 parashot desarrolladas · '+RAMAK_DATA.parashot.reduce((n,p)=>n+p.caminos.length,0)+' caminos diarios';
+  const p=currentParasha(),today=ramakCalendarToday();
+  $('ramakParashaHeb').textContent=RAMAK_HEBREW[RAMAK_DATA.parashot.indexOf(p)]||'';
+  $('ramakWeekStatus').textContent=today?.parasha===p.parasha?'Parashá de la semana':'Parashá seleccionada';
+  $('ramakTodayReturn').hidden=!today||(today.parasha===p.parasha&&today.day===Number(selectedDay));
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+document.addEventListener('input',e=>{if(e.target.id==='ramakCatalogSearch')renderParashaRail();});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#ramakTodayReturn')){
+    const today=ramakCalendarToday();if(!today)return;
+    saveRamakDraft();selectedParasha=today.parasha;selectedDay=today.day;selectedRamakStep='encuentro';renderRamak(false);
+  }
+  if(e.target.closest('#ramakCatalog [data-ramak-parasha]'))$('ramakCatalog').open=false;
+});
 function renderDayStrip(p,c){
   const host=$('ramakDayStrip');
   host.innerHTML=Array.from({length:7},(_,i)=>{
     const day=i+1, found=p.caminos.find(x=>Number(x.dia)===day);
     return `<button type="button" class="ramakDay${found&&day===Number(c.dia)?' on':''}${found?'':' missing'}"
-      data-ramak-day="${day}" aria-pressed="${day===Number(c.dia)}" ${found?'':'disabled'} aria-label="${found?`Día ${day}: ${esc(found.titulo)}`:`Día ${day}: no disponible`}">D${day}</button>`;
+      data-ramak-day="${day}" aria-pressed="${day===Number(c.dia)}" ${found?'':'disabled'} aria-label="${found?`Día ${day}: ${esc(found.titulo)}`:`Día ${day}: no disponible`}"><span>${["Dom","Lun","Mar","Mié","Jue","Vie","Shabat"][i]}</span><b>${day}</b></button>`;
   }).join('');
 }
 
@@ -8322,10 +8102,18 @@ function renderDayStrip(p,c){
 
 
 
+function renderRamakWeeklyReading(){
+  const p=currentParasha(),host=$('semanaVersiculos');if(!p||!host)return;
+  const complete=p.caminos.length===7&&p.caminos.every(c=>Array.isArray(toraPorAliya[c.aliyaRange])&&toraPorAliya[c.aliyaRange].length);
+  host.innerHTML='<p class="ramakReadingNotice">'+(complete?'Siete aliyot · Reina-Valera 1909 · numeración hebrea.':'Lectura en preparación: aún no están disponibles las siete aliyot.')+'</p>'+p.caminos.map(c=>'<section><h3>Aliyá '+esc(c.aliya)+' · '+esc(biblicalRefEs(c.aliyaRange))+'</h3>'+textoAliya(c)+'</section>').join('');
+}
 function setCaminoView(view,focus=true){
   const study = view==='encuentro' || view==='profundizar';
   caminoScreen.dataset.caminoView = study ? 'estudio' : view;
   if(study) activateRamakStep(view,false);
+  if(view==='lectura'){
+    const panel=$('semanaLectura');if(panel){panel.open=true;renderRamakWeeklyReading();}
+  }
   if(view==='oracion' || view==='semana'){
     const details = view==='oracion' ? $('ramakPrayer')?.querySelector('details') : $('ramakWeeklySummary');
     if(details) details.open = true;
@@ -11541,7 +11329,7 @@ function renderRamak(scrollToChooser=false){
 
   const pi=RAMAK_DATA.parashot.findIndex(x=>x.parasha===p.parasha);
   $('ramakContentCount').textContent = RAMAK_DATA.parashot.length + ' PARASHOT · ' + RAMAK_DATA.parashot.reduce((count, item) => count + item.caminos.length, 0) + ' CAMINOS';
-  $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} DE ${RAMAK_DATA.parashot.length}`;
+  $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} · CICLO ANUAL`;
   $('inicioTitulo').textContent = c.titulo;
   $('inicioMeta').textContent = [p.parasha, 'Día ' + c.dia, c.sefira].join(' · ');
   $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
@@ -12860,7 +12648,8 @@ function renderRamak(scrollToChooser=false){
 
 
 
-  if(scrollToChooser) $('ramakChooser')?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(scrollToChooser && caminoScreen.dataset.caminoView!=='inicio') $('ramakChooser')?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(caminoScreen.dataset.caminoView==='lectura')renderRamakWeeklyReading();
 }
 
 
