@@ -72,13 +72,13 @@ window.DerejOraciones = {
     "7": "Hay nombres de otras familias que apenas conozco. Despierta en mí el deseo de escuchar una historia que nunca me contaron."
   },
   "Vayeshev": {
-    "1": "En casa estamos viviendo cambios. Ayúdanos a encontrar un rato para sentarnos juntos y escuchar cómo está cada uno.",
-    "2": "Alguien me confió un encargo. Recuérdame avisarle cómo va antes de que tenga que salir a buscarme.",
-    "3": "Estamos por tomar una decisión que afecta a otra persona. Ayúdanos a escuchar qué necesita antes de decidir por ella.",
-    "4": "Dejé que otros cargaran con la culpa de algo que también hice yo. Dame valor para decir delante de ellos cuál fue mi parte.",
-    "5": "Gracias por la confianza que alguien puso en mí. Enséñame a cuidar hasta el detalle que esa persona nunca verá.",
-    "6": "Me insisten para que acepte algo que me hace mal. Dame valor para decir «no quiero» y acercarme a alguien de confianza.",
-    "7": "Creí que se acordarían de mí. Hoy duele esa espera. Acompáñame mientras encuentro a quién volver a pedir ayuda."
+    "1": "Gracias por lo que he recibido. Cuando me descubra comparándome con alguien, ayúdame a recordar mi propio valor y a alegrarme por el bien de esa persona. Que mis dones se conviertan en servicio y no en motivo de superioridad.",
+    "2": "Quiero responder con generosidad cuando alguien necesita mi ayuda. Dame claridad para preguntar lo necesario y libertad para reconocer mis límites. Cuida también a quienes hoy reciben tareas difíciles.",
+    "3": "Que la prisa y mi conveniencia no me hagan olvidar a quien vivirá las consecuencias de mis decisiones. Ayúdame a escuchar con respeto y a reconocer la dignidad de cada persona. Acompaña a quienes hoy no pueden hacerse oír.",
+    "4": "Dame humildad para reconocer mis errores sin trasladar la culpa. Que mis palabras ayuden a reparar el daño que causé, sin exigir perdón ni una respuesta inmediata. Ayúdame a respetar los tiempos de quien fue afectado.",
+    "5": "Gracias por las responsabilidades que puedo asumir y por quienes confían en mí. Enséñame a cumplir lo acordado con humildad, también cuando nadie está mirando. Que nunca confunda el servicio con aceptar un trato injusto.",
+    "6": "Acompaña a quienes viven presiones o amenazas. Dame claridad para reconocer lo que me hace daño y libertad para buscar apoyo. Que pueda respetar los límites ajenos y encontrar personas que respeten los míos.",
+    "7": "Tú conoces la respuesta que espero y el cansancio que a veces me deja. Acompáñame en la incertidumbre; ayúdame a pedir apoyo y a reconocer lo que todavía puedo hacer. Que pueda descansar hoy sin perder la esperanza."
   },
   "Miketz": {
     "1": "He esperado tanto esta noticia que apenas sé cómo recibirla. Dame tiempo para respirar antes de responder.",

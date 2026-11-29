@@ -970,121 +970,121 @@ window.DEREJ_AYUDAS = {
   "Vayeshev": {
     "1": [
       {
-        "pregunta": "¿Qué rutina todavía disfrutas?",
-        "situacion": "Mi paseo diario ya parece una obligación",
-        "gesto": "Conservo el paseo y cambio el recorrido"
+        "pregunta": "¿Qué buena noticia recibió alguien cercano?",
+        "situacion": "Un amigo consiguió algo que yo también deseaba",
+        "gesto": "Lo felicito sin hablar de mis resultados"
       },
       {
-        "pregunta": "¿En qué horario te resulta más fácil?",
-        "situacion": "Siempre estudio a la misma hora aunque llego agotado",
-        "gesto": "Pruebo leer después de desayunar"
+        "pregunta": "¿A quién has dejado de reconocer?",
+        "situacion": "Una persona de mi casa hizo un esfuerzo",
+        "gesto": "Le agradezco ese esfuerzo sin compararla con nadie"
       },
       {
-        "pregunta": "¿Qué hábito te ocupa más de lo que quisieras?",
-        "situacion": "Ordenar toda la casa me impide salir",
-        "gesto": "Ordeno una habitación y salgo a tiempo"
+        "pregunta": "¿Qué don propio puedes agradecer?",
+        "situacion": "Me preocupa no destacar como otros",
+        "gesto": "Nombro una capacidad que puedo usar para servir"
       }
     ],
     "2": [
       {
-        "pregunta": "¿Para cuántas personas es la tarea?",
-        "situacion": "Me invitan a coordinar una salida",
-        "gesto": "Pregunto cuántas personas irán"
+        "pregunta": "¿Qué te han pedido exactamente?",
+        "situacion": "Me ofrecen una tarea que no conozco",
+        "gesto": "Pregunto qué esperan que haga"
       },
       {
-        "pregunta": "¿Qué te están pidiendo llevar?",
-        "situacion": "Me piden llevar materiales",
-        "gesto": "Confirmo qué hace falta y cuánto puedo llevar"
+        "pregunta": "¿Qué apoyo necesitas?",
+        "situacion": "Me piden resolver algo que me supera",
+        "gesto": "Confirmo quién puede ayudarme"
       },
       {
-        "pregunta": "¿Con quién podrás contar?",
-        "situacion": "Me ofrecen un turno nuevo",
-        "gesto": "Consulto quién estará disponible para ayudar"
+        "pregunta": "¿Qué límite necesitas expresar?",
+        "situacion": "Me piden asumir una tarea cuando estoy agotado",
+        "gesto": "Explico qué puedo hacer y qué no"
       }
     ],
     "3": [
       {
-        "pregunta": "¿Quién hará el viaje?",
-        "situacion": "Elegí una hora sin consultar",
-        "gesto": "Pregunto a quien tendrá que viajar"
+        "pregunta": "¿Quién tendrá que adaptarse?",
+        "situacion": "Estoy organizando una visita familiar",
+        "gesto": "Consulto antes de fijar el horario"
       },
       {
-        "pregunta": "¿Quién usará ese espacio?",
-        "situacion": "Organicé la pieza de otra persona",
-        "gesto": "Le pregunto dónde quiere sus cosas"
+        "pregunta": "¿Qué espacio compartes?",
+        "situacion": "Quiero cambiar el orden de una habitación común",
+        "gesto": "Pregunto a quien también la usa"
       },
       {
-        "pregunta": "¿Quién debería elegir si participa?",
-        "situacion": "Voy a inscribir a la familia en una actividad",
-        "gesto": "Escucho primero a quienes participarían"
+        "pregunta": "¿Quién debe dar su consentimiento?",
+        "situacion": "Quiero inscribir a alguien en una actividad",
+        "gesto": "Le ofrezco decidir si desea participar"
       }
     ],
     "4": [
       {
-        "pregunta": "¿Qué parte del atraso te corresponde?",
-        "situacion": "Atribuí un atraso a otra persona",
-        "gesto": "Aclaro ante el grupo qué parte dependía de mí"
+        "pregunta": "¿Qué parte del problema dependió de ti?",
+        "situacion": "Culpé a otro por un retraso",
+        "gesto": "Reconozco mi parte ante quien lo escuchó"
       },
       {
-        "pregunta": "¿Qué dijiste sin comprobar?",
-        "situacion": "Repetí un rumor",
-        "gesto": "Rectifico ante quienes me escucharon"
+        "pregunta": "¿Qué afirmación necesita corregirse?",
+        "situacion": "Repetí algo sin comprobarlo",
+        "gesto": "Rectifico ante las personas a quienes se lo conté"
       },
       {
-        "pregunta": "¿Qué aporte pasaste por alto?",
-        "situacion": "Dije que nadie había ayudado",
-        "gesto": "Reconozco el aporte concreto que pasé por alto"
+        "pregunta": "¿Qué reparación sería bienvenida?",
+        "situacion": "Incumplí una promesa",
+        "gesto": "Pregunto si puedo reparar algo y respeto la respuesta"
       }
     ],
     "5": [
       {
         "pregunta": "¿Qué te prestaron?",
-        "situacion": "Me prestaron una herramienta",
-        "gesto": "La limpio y la devuelvo a la hora acordada"
+        "situacion": "Tengo un objeto de un vecino",
+        "gesto": "Lo devuelvo en buen estado"
       },
       {
-        "pregunta": "¿Qué información te confiaron?",
-        "situacion": "Me confiaron una lista",
-        "gesto": "La guardo donde corresponde"
+        "pregunta": "¿Qué información debes cuidar?",
+        "situacion": "Me contaron algo privado",
+        "gesto": "No lo comparto sin permiso"
       },
       {
-        "pregunta": "¿Qué prometiste terminar?",
-        "situacion": "Prometí terminar un encargo",
-        "gesto": "Aviso con precisión qué está listo"
+        "pregunta": "¿Qué encargo necesita seguimiento?",
+        "situacion": "Prometí terminar una tarea",
+        "gesto": "Informo con claridad qué falta"
       }
     ],
     "6": [
       {
-        "pregunta": "¿Qué necesitas conservar para ti?",
+        "pregunta": "¿Qué petición no deseas aceptar?",
         "situacion": "Me insisten para prestar algo que necesito",
-        "gesto": "Digo «hoy necesito conservarlo»"
+        "gesto": "Expreso que no está disponible"
       },
       {
-        "pregunta": "¿Qué prefieres mantener privado?",
-        "situacion": "Me presionan para compartir una foto",
-        "gesto": "Respondo que prefiero guardarla"
+        "pregunta": "¿Qué información quieres reservar?",
+        "situacion": "Me presionan para compartir algo personal",
+        "gesto": "Digo que prefiero conservarlo en privado"
       },
       {
-        "pregunta": "¿Con quién te sientes a salvo?",
-        "situacion": "Me siento intimidado en una reunión",
-        "gesto": "Me retiro a un lugar seguro y busco compañía"
+        "pregunta": "¿Dónde puedes encontrar apoyo?",
+        "situacion": "Me intimidan en una conversación",
+        "gesto": "Busco un lugar seguro y una persona de confianza"
       }
     ],
     "7": [
       {
-        "pregunta": "¿Qué otra puerta puedes tocar?",
-        "situacion": "Esperaba una recomendación",
-        "gesto": "Preparo otra solicitud"
+        "pregunta": "¿A quién puedes pedir apoyo?",
+        "situacion": "No recibo noticias de una solicitud",
+        "gesto": "Consulto por otra vía sin culparme"
       },
       {
-        "pregunta": "¿Qué parte sí puedes adelantar?",
-        "situacion": "Un compañero aún no confirma su parte",
-        "gesto": "Consulto una vez y avanzo en la mía"
+        "pregunta": "¿Qué sí puedes adelantar?",
+        "situacion": "Espero la confirmación de un proyecto",
+        "gesto": "Ordeno lo que depende de mí"
       },
       {
-        "pregunta": "¿Qué opción queda abierta?",
-        "situacion": "El taller que quería está lleno",
-        "gesto": "Pregunto cuándo abre otra fecha"
+        "pregunta": "¿Qué descanso necesitas?",
+        "situacion": "Estoy agotado de esperar una respuesta",
+        "gesto": "Me concedo un momento de descanso"
       }
     ]
   },

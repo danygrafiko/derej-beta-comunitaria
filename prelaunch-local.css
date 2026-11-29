@@ -490,3 +490,10 @@
 #semanaVersiculos>section:last-child {border-bottom:0}
 #semanaVersiculos h3 {color:#354c38}
 @media(max-width:380px){#caminoInicio .ramakDoorGrid button {padding:.5rem}#caminoInicio .ramakDay span {font-size:.57rem}}
+
+/* Lectura accesible: control local, sin alterar el texto bíblico */
+#semanaVersiculos .ramakReaderTools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.55rem 0;color:#314c38;font:600 .88rem system-ui,sans-serif}
+#semanaVersiculos .ramakReaderTools button{min-width:44px;min-height:44px;background:#f8f1e1;border:1px solid #9e8a62;border-radius:9px;color:#304536;cursor:pointer}
+#semanaVersiculos .ramakReaderTools button[aria-pressed="true"]{background:#364e3a;color:#fff}
+#semanaVersiculos[data-reader-size="large"]>section p{font-size:1.28rem;line-height:1.7}
+#semanaVersiculos[data-reader-size="extra"]>section p{font-size:1.52rem;line-height:1.75}

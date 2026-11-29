@@ -1,7 +1,7 @@
 /* DÉREJ v2.5.2 · UX móvil · Caminos Diarios */
 const screens=[...document.querySelectorAll('[data-screen]')];
 const $=id=>document.getElementById(id);
-const RAMAK_URL='content/caminos-ramak-v25.json?v=camino-diario-editorial-1';
+const RAMAK_URL='content/caminos-ramak-v25.json?v=vayeshev-modelo-1';
 const BIBLICAL_BOOK_ES={
   'Bereshit':'Génesis',
   'Shemot':'Éxodo',
@@ -8105,8 +8105,14 @@ function renderDayStrip(p,c){
 function renderRamakWeeklyReading(){
   const p=currentParasha(),host=$('semanaVersiculos');if(!p||!host)return;
   const complete=p.caminos.length===7&&p.caminos.every(c=>Array.isArray(toraPorAliya[c.aliyaRange])&&toraPorAliya[c.aliyaRange].length);
-  host.innerHTML='<p class="ramakReadingNotice">'+(complete?'Siete aliyot · Reina-Valera 1909 · numeración hebrea.':'Lectura en preparación: aún no están disponibles las siete aliyot.')+'</p>'+p.caminos.map(c=>'<section><h3>Aliyá '+esc(c.aliya)+' · '+esc(biblicalRefEs(c.aliyaRange))+'</h3>'+textoAliya(c)+'</section>').join('');
+  host.innerHTML='<div class="ramakReaderTools" aria-label="Tamaño del texto"><span>Letra</span><button type="button" data-reader-size="normal" aria-pressed="true">A</button><button type="button" data-reader-size="large" aria-pressed="false">A+</button><button type="button" data-reader-size="extra" aria-pressed="false">A++</button></div><p class="ramakReadingNotice">'+(complete?'Siete aliyot · Reina-Valera 1909 · numeración hebrea.':'Lectura en preparación: aún no están disponibles las siete aliyot.')+'</p>'+p.caminos.map(c=>'<section><h3>Aliyá '+esc(c.aliya)+' · '+esc(biblicalRefEs(c.aliyaRange))+'</h3>'+textoAliya(c)+'</section>').join('');
 }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-reader-size]');if(!b)return;
+  const host=$('semanaVersiculos');if(!host)return;
+  host.dataset.readerSize=b.dataset.readerSize;
+  host.querySelectorAll('[data-reader-size]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
 function setCaminoView(view,focus=true){
   const study = view==='encuentro' || view==='profundizar';
   caminoScreen.dataset.caminoView = study ? 'estudio' : view;
@@ -9910,6 +9916,7 @@ function renderPanels(p,c){
         ${bstVoice?.url?`<p class="ramakSourceNote"><a href="${esc(bstVoice.url)}" target="_blank" rel="noopener noreferrer">Consultar la fuente de esta lectura del Baal Shem Tov ↗</a></p>`:''}
       </div>
       ${window.DEREJ_EDITORIAL.reference('Las voces son síntesis editoriales de Dérej, con referencias identificadas. Las conexiones con el pasaje diario son aplicaciones de Dérej. Cuando una enseñanza se transmite en una exposición posterior, se identifica esa fuente; no se presenta como cita literal del maestro.')}
+      ${p.parasha==='Vayeshev'?`<section class="ramakCard"><h3>Estudiar esta aliyá con Rashi</h3><p>Comentario tradicional, distinto de las aplicaciones de Dérej. Selección de la aliyá ${Number(c.dia)}.</p><a href="https://es.chabad.org/parshah/torahreading.asp?aid=868174&amp;p=${Number(c.dia)}&amp;showrashi=true" target="_blank" rel="noopener noreferrer">Jabad en español · Torá con Rashi ↗</a><p><a href="https://masuah.org/Jumash/capitulos_tabla.htm" target="_blank" rel="noopener noreferrer">Masuah · Jumash y comentarios ↗</a></p></section>`:''}
       ${renderParashaStudies(p,c)}
       ${navButtons('profundizar')}
     </div>`;
@@ -10738,10 +10745,7 @@ const weeklyEditorialSummaries = {
     "Jacob vuelve a la tierra de su familia y se entera de que Esaú viene a su encuentro con cuatrocientos hombres. Tiene miedo. Divide el campamento, pide protección al Creador de todo y envía regalos a su hermano. Esa noche lucha con un desconocido hasta el amanecer. Recibe el nombre de Israel y queda cojeando. Al día siguiente, Esaú corre a abrazarlo y los dos lloran. Más adelante, Siquem viola a Dina y dos de sus hermanos matan a los varones de la ciudad. Jacob regresa a Betel. Raquel muere al dar a luz a Benjamín. Jacob y Esaú vuelven a reunirse para sepultar a Isaac. La parashá cierra con los descendientes de Esaú.",
     "Jacob había hecho planes para sobrevivir al encuentro. Ninguno de esos planes incluía que su hermano corriera a abrazarlo. Los dos siguen luego por caminos distintos, pero han podido verse y llorar juntos."
   ],
-  "Vayeshev": [
-    "José cuenta sueños en los que su familia se inclina ante él. Sus hermanos, heridos por el favoritismo de Jacob, lo arrojan a un pozo. José acaba vendido y llevado a Egipto. Mientras Jacob está de duelo, la historia se detiene en Tamar, que consigue que Judá reconozca su responsabilidad hacia ella. En Egipto, una acusación falsa lleva a José a prisión. Allí interpreta los sueños de dos funcionarios. El copero recupera la libertad y se olvida de él.",
-    "En la cárcel, José nota que sus compañeros tienen mala cara y les pregunta qué les pasa. Todavía espera que alguien se acuerde de él y, aun así, alcanza a mirar a quienes tiene al lado."
-  ],
+  "Vayeshev": ["Yaakov se establece en Canaán. Su preferencia por Yosef y los sueños del joven agravan la hostilidad de sus hermanos. Ellos lo arrojan a un pozo y Yosef es vendido y llevado a Egipto; Yaakov cree que ha muerto. En medio de la historia aparece Tamar, ante quien Yehudá reconoce su responsabilidad. En Egipto, Yosef recibe encargos en casa de Potifar, rechaza la presión de su esposa y termina en prisión tras una acusación falsa. Allí interpreta los sueños del copero y del panadero. El copero recupera su puesto, pero olvida a Yosef. La parashá termina con una espera sin resolver.","Vayeshev invita a cuidar la dignidad propia y ajena en siete escenas: celebrar el bien del otro, responder con prudencia, escuchar antes de decidir, reconocer un error, cuidar la confianza, respetar los límites y sostener la esperanza en la incertidumbre. Esta es una lectura editorial Dérej–Ramak, no una explicación de por qué ocurre el sufrimiento."],
   "Miketz": [
     "Dos años después, el copero recuerda a José cuando el faraón sueña con vacas y espigas. José interpreta que vendrán siete años de abundancia y siete de hambre. El faraón le confía la administración de las reservas. El hambre lleva a sus hermanos a Egipto en busca de grano. José los reconoce y les exige volver con Benjamín. En el segundo viaje, hace colocar su copa en el saco del menor. Cuando los alcanzan en el camino, todos regresan con él.",
     "Años atrás, los hermanos volvieron a casa dejando atrás a José. Esta vez podrían salvarse dejando a Benjamín, pero dan la vuelta juntos. El cambio empieza a verse antes de que sepan explicarlo."

@@ -3445,53 +3445,55 @@
           "ramak_color": {
             "hex": "#E8EAED"
           },
-          "titulo": "Cambiar sin perder lo que nos cuida",
+          "titulo": "Alegrarnos por el bien de los demás",
           "pasuk": {
-            "hebreo": "וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו",
-            "trans": "Vayeshev Yaakov be'eretz megurei aviv",
-            "ref": "Bereshit 37:1",
-            "es": "Yaakov se asentó en la tierra donde había residido su padre."
+            "hebreo": "וַיְקַנְאוּ־בוֹ אֶחָיו וְאָבִיו שָׁמַר אֶת־הַדָּבָר",
+            "trans": "Vayekanú vo ejav, veaviv shamar et hadavar",
+            "ref": "Bereshit 37:11",
+            "es": "Sus hermanos sintieron celos de él, pero su padre guardó el asunto en su memoria.",
+            "es_tipo": "PARÁFRASIS DÉREJ"
           },
           "voces": {
             "rambam": {
               "fuente": "Mishné Torá · Hiljot Deot 1:7",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Asentarse puede ser bueno; el problema comienza cuando estabilidad se convierte en inmovilidad y dejamos de practicar aquello que nos hizo crecer.",
-              "atribucion": "El vínculo entre esta fuente y la escena diaria es una elaboración de Dérej. No es una cita literal ni un comentario directo del maestro sobre este pasaje.",
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "La gratitud nos permite reconocer los propios dones sin convertirlos en una medida del valor ajeno.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá.",
               "base": "Rambam enseña que el carácter se forma por acciones repetidas."
             },
             "ramak": {
               "fuente": "Tomer Devorah 1:1",
-              "tipo": "SÍNTESIS DÉREJ",
-              "texto": "En clave de Chesed, DÉREJ no opone descanso y crecimiento. Pregunta si el lugar donde te instalaste todavía permite que el bien circule.",
-              "atribucion": "El vínculo entre esta fuente y la escena diaria es una elaboración de Dérej. No es una cita literal ni un comentario directo del maestro sobre este pasaje.",
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Desde Chesed, la generosidad puede expresarse celebrando el bien de otro sin compararnos.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá.",
               "base": "Tomer Devorah comienza situando la semejanza con el Creador en la conducta y propone imitar cualidades de misericordia. La asociación de esta jornada con una sefirá es una elaboración de Dérej."
             },
             "ramjal": {
               "fuente": "Mesilat Yesharim 1",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "La tranquilidad deja de ser descanso cuando empieza a sustituir esa pregunta.",
-              "atribucion": "El vínculo entre esta fuente y la escena diaria es una elaboración de Dérej. No es una cita literal ni un comentario directo del maestro sobre este pasaje.",
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Antes de buscar reconocimiento, pregúntate qué bien concreto puedes ofrecer.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá.",
               "base": "Ramjal abre su obra recordando que una persona debe aclarar cuál es su tarea."
             },
             "rabiNajman": {
               "fuente": "Likutei Moharan II:48",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Rabí Najman insiste en continuar el camino aun cuando aparezcan interrupciones. DÉREJ no romantiza la crisis: sólo recuerda que una vida viva sigue teniendo próximos pasos.",
-              "atribucion": "El vínculo entre esta fuente y la escena diaria es una elaboración de Dérej. No es una cita literal ni un comentario directo del maestro sobre este pasaje.",
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Cuando aparezca la comparación, lleva esa emoción a una conversación sincera con el Creador.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá.",
               "base": "Rabí Najman anima a perseverar en el acercamiento al Creador sin despreciar los pequeños movimientos del camino."
             }
           },
-          "reflexion": "¿Qué parte de tu rutina todavía te hace bien y cuál haces por pura costumbre?",
+          "reflexion": "¿Qué logro de otra persona podrías celebrar hoy sin compararlo con los tuyos?",
           "paraLlevar": {
-            "avoda": "Cambia un detalle de una rutina y observa cómo te resulta.",
-            "kavana": "Vayeshev — Puedo elegir de nuevo una costumbre.",
-            "hitbodedut": "¿Qué parte escogerías conservar mañana?"
+            "avoda": "Reconoce con palabras sinceras un logro o una cualidad de alguien, sin compararlo con tus propios resultados.",
+            "kavana": "El bien que otro recibe no disminuye mi dignidad.",
+            "hitbodedut": "Cuéntale al Creador qué comparación te cuesta soltar."
           },
           "aliya": 1,
           "aliyaRange": "Bereshit 37:1-37:11",
           "revision_editorial": "Revisión de coherencia · aliyá, voces y atribuciones · 2026-10-26",
-          "tituloTranslit": "VAYESHEV"
+          "revision_modelo_vayeshev": "2026-11-29 · borrador para validación editorial",
+          "rootNote": "La primera aliyá contrasta los celos de los hermanos con la actitud de Yaakov, que guarda las palabras de Yosef. El favoritismo familiar y el daño posterior no se justifican. El texto español es una paráfrasis de Dérej."
         },
         {
           "dia": 2,
@@ -3499,7 +3501,7 @@
           "ramak_color": {
             "hex": "#B85C38"
           },
-          "titulo": "Responder a un encargo",
+          "titulo": "Responder con disposición y cuidado",
           "pasuk": {
             "hebreo": "וַיֹּאמֶר יִשְׂרָאֵל אֶל־יוֹסֵף הֲלוֹא אַחֶיךָ רֹעִים בִּשְׁכֶם לְכָה וְאֶשְׁלָחֲךָ אֲלֵיהֶם וַיֹּאמֶר לוֹ הִנֵּֽנִי׃",
             "trans": "",
@@ -3511,48 +3513,45 @@
           "voces": {
             "rambam": {
               "fuente": "Mishné Torá · Hiljot Deot 1:6",
-              "url": "https://www.sefaria.org/Mishneh_Torah%2C_Human_Dispositions.1.6",
               "base": "Rambam presenta la misericordia y otras cualidades como orientaciones para la conducta humana.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "La disposición necesita información suficiente.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "La disposición a ayudar puede convivir con una evaluación prudente de lo que se nos pide.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramak": {
               "fuente": "Tomer Devorah 1:1",
-              "url": "https://www.sefaria.org/Tomer_Devorah.1.1",
               "base": "Ramak sitúa la semejanza con el Creador en los actos y desarrolla cualidades de misericordia.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Cuidar a quien recibe un encargo incluye no exponerlo innecesariamente.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Cuidar a quien recibe un encargo significa no exponerlo innecesariamente.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramjal": {
               "fuente": "Mesilat Yesharim 3",
-              "url": "https://www.sefaria.org/Mesillat_Yesharim.3",
               "base": "Ramjal invita a examinar las acciones, antes de realizarlas y al revisar lo que ya hicimos.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "No confundas obediencia con ausencia de criterio.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Antes de aceptar un compromiso, reconoce qué sabes y qué necesitas aclarar.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "rabiNajman": {
               "fuente": "Likutei Moharan II:25:1",
-              "url": "https://www.sefaria.org/Likutei_Moharan%2C_Part_II.25.1",
               "base": "Rabí Najman describe la conversación personal con el Creador en la lengua habitual de quien habla.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Habla de lo que puedes asumir y de lo que necesitas preguntar.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Habla con sencillez de tu deseo de ayudar y de los límites que necesitas.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             }
           },
-          "reflexion": "¿Cuándo aceptaste una tarea y después descubriste que te pedían algo distinto?",
+          "reflexion": "¿Qué necesitas aclarar antes de aceptar un encargo que te preocupa?",
           "paraLlevar": {
-            "avoda": "Antes de comprometerte, pregunta cómo sería el trabajo terminado.",
-            "kavana": "Pedir detalles me ayuda a comprometerme de verdad.",
-            "hitbodedut": "¿Qué pregunta a tiempo te habría evitado un malentendido?"
+            "avoda": "Antes de asumir un encargo, confirma qué se espera de ti y qué apoyo necesitarías para realizarlo con seguridad.",
+            "kavana": "Estar dispuesto a ayudar también incluye cuidarme.",
+            "hitbodedut": "Háblale al Creador de una responsabilidad que te inquieta."
           },
           "aliya": 2,
           "rootNote": "La segunda aliyá narra el encargo, la búsqueda y la conspiración de los hermanos. Su disponibilidad no lo hace responsable de la violencia que sufrirá. El texto español es una paráfrasis de Dérej. Las cuatro voces ofrecen marcos de lectura; sus aplicaciones a esta escena son nuestras y no comentarios directos de los maestros a este versículo.",
           "revision_editorial": "Revisión de coherencia · aliyá, voces y atribuciones · 2026-10-26",
           "aliyaRange": "Bereshit 37:12-37:22",
-          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09"
+          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09",
+          "revision_modelo_vayeshev": "2026-11-29 · borrador para validación editorial"
         },
         {
           "dia": 3,
@@ -3560,7 +3559,7 @@
           "ramak_color": {
             "hex": "#FFFBEB"
           },
-          "titulo": "Escuchar a quien será afectado por una decisión",
+          "titulo": "Escuchar antes de decidir por otros",
           "pasuk": {
             "hebreo": "וַיַּֽעַבְרוּ אֲנָשִׁים מִדְיָנִים סֹֽחֲרִים וַֽיִּמְשְׁכוּ וַיַּֽעֲלוּ אֶת־יוֹסֵף מִן־הַבּוֹר וַיִּמְכְּרוּ אֶת־יוֹסֵף לַיִּשְׁמְעֵאלִים בְּעֶשְׂרִים כָּסֶף וַיָּבִיאוּ אֶת־יוֹסֵף מִצְרָֽיְמָה׃",
             "trans": "",
@@ -3572,48 +3571,45 @@
           "voces": {
             "rambam": {
               "fuente": "Mishné Torá · Hiljot Deot 1:6",
-              "url": "https://www.sefaria.org/Mishneh_Torah%2C_Human_Dispositions.1.6",
               "base": "Rambam presenta la misericordia y otras cualidades como orientaciones para la conducta humana.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "El fin buscado no borra el valor de la persona afectada.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Una decisión no pierde sus consecuencias humanas por ser conveniente para un grupo.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramak": {
               "fuente": "Tomer Devorah 1:1",
-              "url": "https://www.sefaria.org/Tomer_Devorah.1.1",
               "base": "Ramak sitúa la semejanza con el Creador en los actos y desarrolla cualidades de misericordia.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Nadie se reduce a su utilidad para un grupo.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "La misericordia invita a reconocer la dignidad de quien tiene menos poder.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramjal": {
               "fuente": "Mesilat Yesharim 3",
-              "url": "https://www.sefaria.org/Mesillat_Yesharim.3",
               "base": "Ramjal invita a examinar las acciones, antes de realizarlas y al revisar lo que ya hicimos.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Revisa quién tiene voz y quién solo recibe las consecuencias.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Examina a quién afecta tu decisión y qué voces aún no has escuchado.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "rabiNajman": {
               "fuente": "Likutei Moharan II:25:1",
-              "url": "https://www.sefaria.org/Likutei_Moharan%2C_Part_II.25.1",
               "base": "Rabí Najman describe la conversación personal con el Creador en la lengua habitual de quien habla.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Nombra una ocasión en que necesitas reconocer más libertad al otro.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Nombra ante el Creador a alguien cuya libertad deseas respetar mejor.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             }
           },
-          "reflexion": "¿En qué decisión reciente habría sido bueno escuchar primero a la persona más afectada?",
+          "reflexion": "¿A quién necesitas escuchar antes de tomar una decisión que afectará su vida?",
           "paraLlevar": {
-            "avoda": "Antes de elegir por alguien, pregúntale qué preferiría hacer.",
-            "kavana": "Quiero escuchar a quien vivirá esta decisión.",
-            "hitbodedut": "¿Qué opción apareció al escuchar su respuesta?"
+            "avoda": "En una decisión cotidiana que afecte a otra persona, pregúntale qué necesita y deja espacio real para su respuesta.",
+            "kavana": "La dignidad de una persona vale más que mi conveniencia.",
+            "hitbodedut": "Habla con el Creador de alguien cuya voz deseas escuchar mejor."
           },
           "aliya": 3,
           "rootNote": "La tercera aliyá reúne despojo, venta y el dolor de Yaakov. El relato no convierte la venta de una persona en una etapa deseable de crecimiento. El texto español es una paráfrasis de Dérej. Las cuatro voces ofrecen marcos de lectura; sus aplicaciones a esta escena son nuestras y no comentarios directos de los maestros a este versículo.",
           "revision_editorial": "Revisión de coherencia · aliyá, voces y atribuciones · 2026-10-26",
           "aliyaRange": "Bereshit 37:23-37:36",
-          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09"
+          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09",
+          "revision_modelo_vayeshev": "2026-11-29 · borrador para validación editorial"
         },
         {
           "dia": 4,
@@ -3621,7 +3617,7 @@
           "ramak_color": {
             "hex": "#F9C6D0"
           },
-          "titulo": "Reconocer un error sin culpar a otros",
+          "titulo": "Reconocer un error y reparar",
           "pasuk": {
             "hebreo": "וַיַּכֵּר יְהוּדָה וַיֹּאמֶר צָֽדְקָה מִמֶּנִּי כִּֽי־עַל־כֵּן לֹא־נְתַתִּיהָ לְשֵׁלָה בְנִי וְלֹֽא־יָסַף עוֹד לְדַעְתָּֽהּ׃",
             "trans": "",
@@ -3633,48 +3629,45 @@
           "voces": {
             "rambam": {
               "fuente": "Mishné Torá · Hiljot Deot 1:6",
-              "url": "https://www.sefaria.org/Mishneh_Torah%2C_Human_Dispositions.1.6",
               "base": "Rambam presenta la misericordia y otras cualidades como orientaciones para la conducta humana.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Asumir responsabilidad comienza por una afirmación precisa.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Reconocer un error es distinto de justificarlo: permite empezar a reparar.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramak": {
               "fuente": "Tomer Devorah 1:1",
-              "url": "https://www.sefaria.org/Tomer_Devorah.1.1",
               "base": "Ramak sitúa la semejanza con el Creador en los actos y desarrolla cualidades de misericordia.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Reconocer puede devolver dignidad a quien fue acusado.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Una conducta misericordiosa no deja que otra persona cargue con nuestra culpa.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramjal": {
               "fuente": "Mesilat Yesharim 3",
-              "url": "https://www.sefaria.org/Mesillat_Yesharim.3",
               "base": "Ramjal invita a examinar las acciones, antes de realizarlas y al revisar lo que ya hicimos.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Comprueba qué parte del conflicto depende de tus propias decisiones.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Examina qué ocurrió y qué parte depende de tus decisiones.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "rabiNajman": {
               "fuente": "Likutei Moharan II:25:1",
-              "url": "https://www.sefaria.org/Likutei_Moharan%2C_Part_II.25.1",
               "base": "Rabí Najman describe la conversación personal con el Creador en la lengua habitual de quien habla.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Exprésate sin excusas y piensa qué reparación es posible.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Puedes hablar con el Creador de aquello que te cuesta admitir sin adornar tus palabras.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             }
           },
-          "reflexion": "¿Alguna vez contaste una situación de una manera que dejó a otra persona mal parada?",
+          "reflexion": "¿Qué error propio podrías reconocer para reparar una injusticia hacia alguien?",
           "paraLlevar": {
-            "avoda": "Si corresponde, aclara ante quienes te oyeron qué parte de tu relato fue injusta.",
-            "kavana": "Puedo corregir lo que dije delante de quienes lo oyeron.",
-            "hitbodedut": "¿Qué te habría gustado que hicieran si hubieras sido tú quien quedó mal?"
+            "avoda": "Si recuerdas una situación concreta, reconoce tu parte sin excusas y pregunta qué reparación sería posible y bienvenida.",
+            "kavana": "Reconocer mi error puede abrir un espacio de reparación.",
+            "hitbodedut": "Cuéntale al Creador qué te cuesta admitir y qué deseas reparar."
           },
           "aliya": 4,
           "rootNote": "La cuarta aliyá contiene la historia de Tamar, su situación vulnerable y el reconocimiento de Yehudá. La lectura exige atender las relaciones de poder. El texto español es una paráfrasis de Dérej. Las cuatro voces ofrecen marcos de lectura; sus aplicaciones a esta escena son nuestras y no comentarios directos de los maestros a este versículo.",
           "revision_editorial": "Revisión de coherencia · aliyá, voces y atribuciones · 2026-10-26",
           "aliyaRange": "Bereshit 38:1-38:30",
-          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09"
+          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09",
+          "revision_modelo_vayeshev": "2026-11-29 · borrador para validación editorial"
         },
         {
           "dia": 5,
@@ -3682,7 +3675,7 @@
           "ramak_color": {
             "hex": "#D46A8C"
           },
-          "titulo": "Confianza y responsabilidad",
+          "titulo": "Cuidar lo que nos confían",
           "pasuk": {
             "hebreo": "וַיִּמְצָא יוֹסֵף חֵן בְּעֵינָיו וַיְשָׁרֶת אֹתוֹ וַיַּפְקִדֵהוּ עַל־בֵּיתוֹ וְכׇל־יֶשׁ־לוֹ נָתַן בְּיָדֽוֹ׃",
             "trans": "",
@@ -3694,48 +3687,45 @@
           "voces": {
             "rambam": {
               "fuente": "Mishné Torá · Hiljot Deot 1:6",
-              "url": "https://www.sefaria.org/Mishneh_Torah%2C_Human_Dispositions.1.6",
               "base": "Rambam presenta la misericordia y otras cualidades como orientaciones para la conducta humana.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Administrar exige responder por el uso de lo recibido.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "La confianza recibida merece un cuidado concreto, no solo buenas intenciones.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramak": {
               "fuente": "Tomer Devorah 1:1",
-              "url": "https://www.sefaria.org/Tomer_Devorah.1.1",
               "base": "Ramak sitúa la semejanza con el Creador en los actos y desarrolla cualidades de misericordia.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "La confianza no elimina la dignidad ni los límites de quien trabaja.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Servir con atención no significa renunciar a nuestra propia dignidad.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramjal": {
               "fuente": "Mesilat Yesharim 3",
-              "url": "https://www.sefaria.org/Mesillat_Yesharim.3",
               "base": "Ramjal invita a examinar las acciones, antes de realizarlas y al revisar lo que ya hicimos.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Distingue hacer bien una tarea de aceptar cualquier condición.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Revisa si tus actos cotidianos corresponden a lo que prometiste.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "rabiNajman": {
               "fuente": "Likutei Moharan II:25:1",
-              "url": "https://www.sefaria.org/Likutei_Moharan%2C_Part_II.25.1",
               "base": "Rabí Najman describe la conversación personal con el Creador en la lengua habitual de quien habla.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Nombra una responsabilidad que necesitas asumir con más atención.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Agradece una confianza recibida y pide ayuda para responder a ella.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             }
           },
-          "reflexion": "¿Qué te confiaron porque sabían que podían contar contigo?",
+          "reflexion": "¿Qué responsabilidad te han confiado que hoy merece un poco más de atención?",
           "paraLlevar": {
-            "avoda": "Revisa un encargo pendiente y avisa a la persona en qué punto está.",
-            "kavana": "Quiero cuidar lo que alguien dejó en mis manos.",
-            "hitbodedut": "¿Qué gesto ajeno te ha hecho sentir que algo tuyo estaba en buenas manos?"
+            "avoda": "Elige un encargo pendiente y realiza un gesto concreto de cuidado: comprueba su estado, cumple lo acordado o informa a quien confió en ti.",
+            "kavana": "La confianza se cuida con pequeños actos de fidelidad.",
+            "hitbodedut": "Agradece al Creador una confianza recibida y pide ayuda para cuidarla."
           },
           "aliya": 5,
           "rootNote": "La aliyá describe a Yosef esclavizado en Egipto y las responsabilidades que se le confían. La confianza dentro del relato no vuelve justa su esclavitud. El texto español es una paráfrasis de Dérej. Las cuatro voces ofrecen marcos de lectura; sus aplicaciones a esta escena son nuestras y no comentarios directos de los maestros a este versículo.",
           "revision_editorial": "Revisión de coherencia · aliyá, voces y atribuciones · 2026-10-26",
           "aliyaRange": "Bereshit 39:1-39:6",
-          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09"
+          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09",
+          "revision_modelo_vayeshev": "2026-11-29 · borrador para validación editorial"
         },
         {
           "dia": 6,
@@ -3743,7 +3733,7 @@
           "ramak_color": {
             "hex": "#E9A426"
           },
-          "titulo": "Un límite ante la presión",
+          "titulo": "Sostener un límite ante la presión",
           "pasuk": {
             "hebreo": "אֵינֶנּוּ גָדוֹל בַּבַּיִת הַזֶּה מִמֶּנִּי וְלֹֽא־חָשַׂךְ מִמֶּנִּי מְאוּמָה כִּי אִם־אוֹתָךְ בַּאֲשֶׁר אַתְּ־אִשְׁתּוֹ וְאֵיךְ אֶֽעֱשֶׂה הָרָעָה הַגְּדֹלָה הַזֹּאת וְחָטָאתִי לֵֽאלֹהִֽים׃",
             "trans": "",
@@ -3755,48 +3745,45 @@
           "voces": {
             "rambam": {
               "fuente": "Mishné Torá · Hiljot Deot 1:6",
-              "url": "https://www.sefaria.org/Mishneh_Torah%2C_Human_Dispositions.1.6",
               "base": "Rambam presenta la misericordia y otras cualidades como orientaciones para la conducta humana.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "La integridad necesita límites que puedan sostenerse.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "La integridad requiere discernir qué compromisos no deben aceptarse.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramak": {
               "fuente": "Tomer Devorah 1:1",
-              "url": "https://www.sefaria.org/Tomer_Devorah.1.1",
               "base": "Ramak sitúa la semejanza con el Creador en los actos y desarrolla cualidades de misericordia.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Quien sufre presión merece apoyo sin culpabilización.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Quien sufre presión merece apoyo, no culpabilización.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "ramjal": {
               "fuente": "Mesilat Yesharim 3",
-              "url": "https://www.sefaria.org/Mesillat_Yesharim.3",
               "base": "Ramjal invita a examinar las acciones, antes de realizarlas y al revisar lo que ya hicimos.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Evalúa cómo reducir la exposición al daño antes de confrontar.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Antes de actuar, evalúa cómo reducir la exposición al daño.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             },
             "rabiNajman": {
               "fuente": "Likutei Moharan II:25:1",
-              "url": "https://www.sefaria.org/Likutei_Moharan%2C_Part_II.25.1",
               "base": "Rabí Najman describe la conversación personal con el Creador en la lengua habitual de quien habla.",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Pon en palabras el límite y el apoyo que necesitas.",
-              "atribucion": "El marco resume la fuente indicada. La aplicación es elaboración propia de Dérej; no es una cita ni una exégesis atribuida al maestro."
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Pon en palabras el límite que necesitas y el apoyo que deseas encontrar.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá."
             }
           },
-          "reflexion": "¿En qué situación necesitas que se respete tu decisión de decir que no?",
+          "reflexion": "¿Qué límite necesitas que otra persona respete hoy?",
           "paraLlevar": {
-            "avoda": "Ensaya una frase breve para expresar tu límite. Si decirla te expone, piensa en una persona segura a quien acudir.",
-            "kavana": "Puedo buscar un lugar seguro para expresar mi límite.",
-            "hitbodedut": "¿Con quién sientes que puedes hablar sin tener que defender tu decisión?"
+            "avoda": "Prepara una frase clara para expresar tu límite. Si hacerlo puede exponerte a daño, prioriza tu seguridad y busca apoyo de una persona de confianza.",
+            "kavana": "Mi dignidad merece respeto, incluso cuando digo que no.",
+            "hitbodedut": "Habla con el Creador del límite que quieres cuidar y del apoyo que necesitas."
           },
           "aliya": 6,
           "rootNote": "La sexta aliyá relata presión, rechazo, falsa acusación y prisión. La posición subordinada de Yosef es relevante para leer la escena. El texto español es una paráfrasis de Dérej. Las cuatro voces ofrecen marcos de lectura; sus aplicaciones a esta escena son nuestras y no comentarios directos de los maestros a este versículo.",
           "revision_editorial": "Revisión de coherencia · aliyá, voces y atribuciones · 2026-10-26",
           "aliyaRange": "Bereshit 39:7-39:23",
-          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09"
+          "revision_llevar": "v2.7 · intención y conversación propias · 2026-11-09",
+          "revision_modelo_vayeshev": "2026-11-29 · borrador para validación editorial"
         },
         {
           "dia": 7,
@@ -3804,7 +3791,7 @@
           "ramak_color": {
             "hex": "#1E2A5A"
           },
-          "titulo": "Cuando alguien se olvida de ayudarte",
+          "titulo": "Seguir caminando mientras esperamos",
           "pasuk": {
             "hebreo": "וְלֹא־זָכַר שַׂר־הַמַּשְׁקִים אֶת־יוֹסֵף וַיִּשְׁכָּחֵהוּ",
             "trans": "Velo zajar sar hamashkim et Yosef vayishkajehu",
@@ -3814,43 +3801,43 @@
           "voces": {
             "rambam": {
               "fuente": "Moreh Nevujim III:17",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "DÉREJ evita convertir el olvido del copero en una fórmula del tipo «el Creador te retrasa para algo mejor»; el texto deja a Yosef esperando.",
-              "atribucion": "El vínculo entre esta fuente y la escena diaria es una elaboración de Dérej. No es una cita literal ni un comentario directo del maestro sobre este pasaje.",
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "La espera no permite deducir por qué ocurre una dificultad ni prometer un desenlace.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá.",
               "base": "Rambam examina distintas ideas sobre providencia y rechaza las explicaciones simplistas."
             },
             "ramak": {
               "fuente": "Tomer Devorah 1:1",
-              "tipo": "SÍNTESIS DÉREJ",
-              "texto": "En clave de Malchut, esperar también significa recibir el límite de no controlar cuándo otra persona recordará tu nombre. Eso no obliga a dejar de actuar por otros caminos.",
-              "atribucion": "El vínculo entre esta fuente y la escena diaria es una elaboración de Dérej. No es una cita literal ni un comentario directo del maestro sobre este pasaje.",
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Recibir el presente no significa renunciar a pedir ayuda o buscar alternativas.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá.",
               "base": "Tomer Devorah comienza situando la semejanza con el Creador en la conducta y propone imitar cualidades de misericordia. La asociación de esta jornada con una sefirá es una elaboración de Dérej."
             },
             "ramjal": {
               "fuente": "Mesilat Yesharim 1",
-              "tipo": "LECTURA DÉREJ",
-              "texto": "Mirar una vida sólo desde un instante puede producir conclusiones falsas. La demora existe, pero todavía no sabemos qué lugar ocupará dentro de una historia más amplia.",
-              "atribucion": "El vínculo entre esta fuente y la escena diaria es una elaboración de Dérej. No es una cita literal ni un comentario directo del maestro sobre este pasaje.",
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Distingue la tarea que puedes asumir de la respuesta que no controlas.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá.",
               "base": "Ramjal invita a aclarar la tarea y el propósito de una persona en su mundo."
             },
             "rabiNajman": {
               "fuente": "Likutei Moharan II:48",
-              "tipo": "PARÁFRASIS",
-              "texto": "Rabí Najman enseña a seguir haciendo movimientos hacia el bien aun cuando no se vea resultado. Esperar no tiene por qué convertirse en pasividad total.",
-              "atribucion": "El vínculo entre esta fuente y la escena diaria es una elaboración de Dérej. No es una cita literal ni un comentario directo del maestro sobre este pasaje.",
+              "tipo": "APLICACIÓN DÉREJ",
+              "texto": "Comparte tu cansancio y tu esperanza en palabras sencillas, sin exigirte sentir algo distinto.",
+              "atribucion": "Aplicación editorial de Dérej inspirada en la referencia indicada; no es una cita ni un comentario directo del maestro sobre esta aliyá.",
               "base": "Rabí Najman anima a perseverar en el acercamiento al Creador sin despreciar los pequeños movimientos del camino."
             }
           },
-          "reflexion": "¿Qué quedó detenido mientras esperabas que alguien te respondiera?",
+          "reflexion": "¿Qué pequeño paso puedes dar mientras esperas una respuesta que no depende de ti?",
           "paraLlevar": {
-            "avoda": "Elige algo que puedas adelantar por tu cuenta mientras llega la respuesta.",
-            "kavana": "Vayishkajehu — Aún hay un paso que puedo elegir.",
-            "hitbodedut": "¿Qué parte de tu camino sigue en tus manos?"
+            "avoda": "Elige un paso que esté realmente a tu alcance: pedir apoyo, retomar algo pendiente o descansar sin exigirte resolverlo todo hoy.",
+            "kavana": "Mi vida no queda reducida a la respuesta que estoy esperando.",
+            "hitbodedut": "Comparte con el Creador lo que estás esperando, sin esconder cómo te sientes."
           },
           "aliya": 7,
           "aliyaRange": "Bereshit 40:1-40:23",
           "revision_editorial": "Revisión de coherencia · aliyá, voces y atribuciones · 2026-10-26",
-          "tituloTranslit": "VELO ZAJAR"
+          "revision_modelo_vayeshev": "2026-11-29 · borrador para validación editorial"
         }
       ]
     },
