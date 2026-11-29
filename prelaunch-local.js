@@ -4240,16 +4240,16 @@ function prepareCaminoShell(){
       <header class="inicioEscena">
         <small id="inicioMeta"></small>
         <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
+        <button type="button" data-camino-go="semana">La parashá de la semana ›</button>
       </header>
       <p>¿Por dónde quieres comenzar hoy?</p>
       <nav aria-label="Opciones del Camino">
-        <button type="button" data-camino-go="encuentro"><b>Reflexión de hoy</b><span>Una pregunta para tu vida cotidiana</span></button>
         <button type="button" data-camino-go="resumen"><b>Resumen de hoy</b><span id="inicioAliya">La aliyá del día</span></button>
-        <button type="button" data-camino-go="oracion"><b>Oración del día</b><span>Un momento para hablar con el Creador</span></button>
-        <button type="button" id="inicioDevocional" data-camino-go="devocional" hidden><b>Devocional de hoy</b><span id="inicioDevocionalTitulo"></span></button>
+        <button type="button" data-camino-go="encuentro"><b>Reflexión de hoy</b><span>Una pregunta para tu vida cotidiana</span></button>
         <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>El pasaje y las voces de los sabios</span></button>
+        <button type="button" id="inicioDevocional" data-camino-go="devocional" disabled><b>Devocional de hoy</b><span id="inicioDevocionalTitulo">Lectura pendiente</span></button>
+        <button type="button" data-camino-go="oracion"><b>Oración del día</b><span>Un momento para hablar con el Creador</span></button>
       </nav>
-      <button type="button" data-camino-go="semana">La parashá de la semana ›</button>
       <button type="button" data-route="personal">Mi Camino · Mis huellas y recuerdos ›</button>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
@@ -11552,8 +11552,8 @@ function renderRamak(scrollToChooser=false){
   $('inicioMeta').textContent = [p.parasha, 'Día ' + c.dia, c.sefira].join(' · ');
   $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
   const lectura = document.getElementById('devocional-' + p.parasha + '-' + c.dia);
-  $('inicioDevocional').hidden = !lectura;
-  $('inicioDevocionalTitulo').textContent = lectura?.content.querySelector('h2')?.textContent || '';
+  $('inicioDevocional').disabled = !lectura;
+  $('inicioDevocionalTitulo').textContent = lectura?.content.querySelector('h2')?.textContent || 'Lectura pendiente para este día';
   const devocional = $('caminoDevocional');
   devocional.replaceChildren();
   if (lectura) devocional.append(lectura.content.cloneNode(true));
