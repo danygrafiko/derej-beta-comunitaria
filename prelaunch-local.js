@@ -4238,6 +4238,8 @@ function prepareCaminoShell(){
 
     <section id="caminoInicio" aria-labelledby="inicioTitulo">
       <header class="inicioEscena">
+        <small>Parashá de la semana</small>
+        <button id="inicioSemana" type="button" data-camino-go="semana"><strong id="inicioNombreParasha"></strong><span>Leer la parashá ›</span></button>
         <small id="inicioMeta"></small>
         <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
       </header>
@@ -4248,7 +4250,7 @@ function prepareCaminoShell(){
         <button type="button" data-camino-go="oracion"><b>Oración del día</b><span>Un momento para hablar con el Creador</span></button>
         <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>El pasaje y las voces de los sabios</span></button>
       </nav>
-      <button type="button" data-camino-go="semana">La parashá de la semana ›</button>
+      
       <button type="button" data-route="personal">Mi Camino · Mis huellas y recuerdos ›</button>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
@@ -11547,7 +11549,8 @@ function renderRamak(scrollToChooser=false){
   const pi=RAMAK_DATA.parashot.findIndex(x=>x.parasha===p.parasha);
   $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} DE ${RAMAK_DATA.parashot.length}`;
   $('inicioTitulo').textContent = c.titulo;
-  $('inicioMeta').textContent = [p.parasha, 'Día ' + c.dia, c.sefira].join(' · ');
+  $('inicioNombreParasha').textContent = p.parasha;
+  $('inicioMeta').textContent = ['Día ' + c.dia, c.sefira].join(' · ');
   $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
   $('resumenMeta').textContent = p.parasha + ' · Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
   $('resumenTexto').textContent = resumenesPorAliya[c.aliyaRange] || 'El resumen de esta lectura está en preparación.';
