@@ -72,7 +72,7 @@ window.DerejOraciones = {
     "7": "Hay nombres de otras familias que apenas conozco. Despierta en mí el deseo de escuchar una historia que nunca me contaron."
   },
   "Vayeshev": {
-    "1": "Algo está cambiando en nuestra casa. Ayúdanos a descubrir qué costumbre sencilla nos sigue reuniendo y a hacerle sitio.",
+    "1": "En casa estamos viviendo cambios. Ayúdanos a encontrar un rato para sentarnos juntos y escuchar cómo está cada uno.",
     "2": "Alguien me confió un encargo. Recuérdame avisarle cómo va antes de que tenga que salir a buscarme.",
     "3": "Estamos por decidir algo que cambiará el día de otra persona. Danos la humildad de invitarla a la mesa.",
     "4": "Me cuesta admitir cuánto tuve que ver en esto. Pon verdad en mis labios cuando llegue el momento de responder.",
