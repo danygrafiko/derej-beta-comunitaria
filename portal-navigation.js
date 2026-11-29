@@ -144,7 +144,7 @@
  // Los enlaces editoriales anteriores mantienen sus aperturas de personaje o sefirá.
  if(requested&&!query.get('estudio')){
   const name=exists(requested)?requested:'home';
-  pending={name,view:['inicio','estudio','resumen','oracion','semana'].includes(query.get('vista'))?query.get('vista'):undefined,y:0,today:name==='camino'&&!query.has('parasha'),study:name==='camino'&&query.has('parasha')?{parasha:query.get('parasha'),day:Number(query.get('dia')),step:query.get('etapa')||'encuentro'}:null};
+  pending={name,view:['inicio','estudio','resumen','oracion','semana','devocional'].includes(query.get('vista'))?query.get('vista'):undefined,y:0,today:name==='camino'&&!query.has('parasha'),study:name==='camino'&&query.has('parasha')?{parasha:query.get('parasha'),day:Number(query.get('dia')),step:query.get('etapa')||'encuentro'}:null};
   document.querySelector('#derejWelcome')?.addEventListener('close',()=>queueMicrotask(applyPending));
   applyPending();
  }else if(!query.has('estudio'))saveCurrent();

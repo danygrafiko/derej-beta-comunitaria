@@ -4228,19 +4228,35 @@ function prepareCaminoShell(){
 
 
 
-    <section id="caminoInicio" aria-labelledby="inicioTitulo">
-      <header class="inicioEscena">
-        <small id="inicioMeta"></small>
-        <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
-        <button type="button" data-camino-go="semana">La parashá de la semana ›</button>
-      </header>
+    <section id="caminoInicio" aria-labelledby="caminoPortadaTitulo">
+
       <section class="inicioSeleccion" aria-label="Elegir parashá y día">
-        <h2>Elige la parashá</h2>
+        <header class="ramakChooserHead">
+          <span id="ramakContentCount"></span>
+          <h1 id="caminoPortadaTitulo" tabindex="-1">Caminos Diarios</h1>
+          <p>Elige una parashá y un día para comenzar tu lectura.</p>
+        </header>
         <div class="ramakParashaRail" id="ramakParashaRail" role="tablist" aria-label="Elegir Parashá"></div>
+      <article class="ramakWeekCard">
+        <div>
+          <small id="ramakWeekIndex">PARASHÁ 01 DE 20</small>
+          <h3 id="ramakParashaTitle">Bereshit</h3>
+          <p id="ramakPrinciple"></p>
+        </div>
+        <div class="ramakRefs">
+          <span id="ramakTorahRef"></span>
+          <span id="ramakHaftarahRef"></span>
+        </div>
+        <button type="button" data-camino-go="semana">Leer el resumen semanal ›</button>
+      </article>
         <h2>Elige el día</h2>
         <div class="ramakDayStrip" id="ramakDayStrip" aria-label="Elegir día"></div>
         <div class="ramakIncomplete" id="ramakIncomplete" hidden></div>
       </section>
+      <header class="inicioEscena">
+        <small id="inicioMeta"></small>
+        <h2 id="inicioTitulo" tabindex="-1">Camino de hoy</h2>
+      </header>
       <p>¿Por dónde quieres comenzar hoy?</p>
       <nav aria-label="Opciones del Camino">
         <button type="button" data-camino-go="resumen"><b>Resumen de hoy</b><span id="inicioAliya">La aliyá del día</span></button>
@@ -4521,7 +4537,7 @@ function prepareCaminoShell(){
 
 
 
-    <section class="ramakChooser" id="ramakChooser" aria-labelledby="ramakParashaTitle">
+    <section class="ramakChooser" id="ramakChooser" aria-label="Resumen y lectura semanal">
 
 
 
@@ -5036,17 +5052,7 @@ function prepareCaminoShell(){
 
 
 
-      <article class="ramakWeekCard">
-        <div>
-          <small id="ramakWeekIndex">PARASHÁ 01 DE 20</small>
-          <h3 id="ramakParashaTitle">Bereshit</h3>
-          <p id="ramakPrinciple"></p>
-        </div>
-        <div class="ramakRefs">
-          <span id="ramakTorahRef"></span>
-          <span id="ramakHaftarahRef"></span>
-        </div>
-      </article>
+
 
 
 
@@ -8326,7 +8332,7 @@ function setCaminoView(view,focus=true){
   }
   if(focus){
     window.scrollTo({top:0,behavior:'instant'});
-    const target = view==='inicio' ? $('inicioTitulo') : caminoScreen.querySelector('.caminoReturn button');
+    const target = view==='inicio' ? $('caminoPortadaTitulo') : caminoScreen.querySelector('.caminoReturn button');
     target?.focus({preventScroll:true});
   }
 }
@@ -11534,6 +11540,7 @@ function renderRamak(scrollToChooser=false){
 
 
   const pi=RAMAK_DATA.parashot.findIndex(x=>x.parasha===p.parasha);
+  $('ramakContentCount').textContent = RAMAK_DATA.parashot.length + ' PARASHOT · ' + RAMAK_DATA.parashot.reduce((count, item) => count + item.caminos.length, 0) + ' CAMINOS';
   $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} DE ${RAMAK_DATA.parashot.length}`;
   $('inicioTitulo').textContent = c.titulo;
   $('inicioMeta').textContent = [p.parasha, 'Día ' + c.dia, c.sefira].join(' · ');
