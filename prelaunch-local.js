@@ -4240,19 +4240,18 @@ function prepareCaminoShell(){
       <header class="inicioEscena">
         <small>Parashá de la semana</small>
         <div id="inicioNombreParasha"></div>
-        <small id="inicioMeta"></small>
-        <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
+        <div class="semanaAccesos"><button type="button" data-inicio-lectura>Leer la parashá</button><button type="button" data-camino-go="semana">Resumen semanal</button></div>
       </header>
+      <div class="inicioJornada"><small id="inicioMeta"></small><h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1></div>
       <p>¿Por dónde quieres comenzar hoy?</p>
       <nav aria-label="Opciones del Camino">
+        <a id="devocionalActual" href="devocionales.html"><b>Devocional de hoy</b><span id="inicioDevTitulo">Leer la jornada</span></a>
+        <button type="button" data-camino-go="resumen"><b>Resumen de la aliyá</b><span id="inicioAliya">La aliyá del día</span></button>
         <button type="button" data-camino-go="encuentro"><b>Reflexión de hoy</b><span>Una pregunta para tu vida cotidiana</span></button>
-        <button type="button" data-camino-go="resumen"><b>Resumen de hoy</b><span id="inicioAliya">La aliyá del día</span></button>
         <button type="button" data-camino-go="oracion"><b>Oración del día</b><span>Un momento para hablar con el Creador</span></button>
         <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>El pasaje y las voces de los sabios</span></button>
-        <button type="button" data-camino-go="semana"><b>Leer la parashá</b><span>La lectura completa de la semana</span></button>
-        <a id="devocionalActual" href="devocionales.html"><b>Devocionales</b><span>Siete jornadas para cada una de las 54 parashot</span></a>
-        <button type="button" data-route="personal"><b>Mi Camino</b><span>Mis huellas y recuerdos</span></button>
       </nav>
+      <button type="button" data-route="personal"><b>Mi Camino</b><span>Mis huellas y recuerdos</span></button>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
     <article id="caminoResumen"><small id="resumenMeta"></small><h2>Resumen de hoy</h2><p id="resumenTexto"></p></article>
@@ -11007,6 +11006,19 @@ const weeklyEditorialSummaries = {
   ]
 };
 
+let catalogoDevocionales;
+function mostrarTituloDevocional(numero,dia){
+  const destino=$('devocionalActual').href;
+  const titulo=$('inicioDevTitulo');
+  titulo.textContent='Leer la jornada';
+  catalogoDevocionales ||= fetch('content/devocionales-anuales.json').then(r=>{
+    if(!r.ok) throw Error('Catálogo no disponible');
+    return r.json();
+  }).catch(()=>{catalogoDevocionales=null;return [];});
+  catalogoDevocionales.then(semanas=>{
+    if($('devocionalActual')?.href===destino) titulo.textContent=semanas[numero-1]?.days[dia-1]?.title || 'Leer la jornada';
+  });
+}
 function renderWeeklySummary(parasha){
   const panel = $('ramakWeeklySummary');
   if (panel.dataset.parasha === parasha.parasha) return;
@@ -11555,6 +11567,7 @@ function renderRamak(scrollToChooser=false){
   $('inicioMeta').textContent = ['Día ' + c.dia, c.sefira].join(' · ');
   const numeroParasha = RAMAK_DATA.parashot.indexOf(p) + 1;
   $('devocionalActual').href = 'devocionales.html#' + numeroParasha + '-' + Number(c.dia);
+  mostrarTituloDevocional(numeroParasha,Number(c.dia));
   $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
   $('resumenMeta').textContent = p.parasha + ' · Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
   $('resumenTexto').textContent = resumenesPorAliya[c.aliyaRange] || 'El resumen de esta lectura está en preparación.';
@@ -13676,6 +13689,12 @@ async function loadRamak(){
 
 
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-inicio-lectura]')){
+    const lectura=$('ramakReadingCard');
+    if(lectura?.hasAttribute('href') && !lectura.hidden) lectura.click();
+    else setCaminoView('semana');
+    return;
+  }
   const door=e.target.closest('[data-camino-go]');
   if(door){setCaminoView(door.dataset.caminoGo);return;}
   const retry=e.target.closest('[data-study-retry]');
