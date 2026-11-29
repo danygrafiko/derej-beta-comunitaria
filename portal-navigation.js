@@ -22,7 +22,7 @@
   return value&&typeof RAMAK_DATA!=='undefined'&&RAMAK_DATA?.parashot.some(p=>p.parasha===value.parasha&&p.caminos.some(c=>Number(c.dia)===value.day))&&steps.includes(value.step);
  }
  function capture(name=active()){
-  return {version:1,name,y:Math.max(0,window.scrollY||0),study:name==='camino'?study():null};
+  return {version:1,name,view:name==='camino'?caminoScreen.dataset.caminoView:undefined,y:Math.max(0,window.scrollY||0),study:name==='camino'?study():null};
  }
  function remember(value){
   if(!value)return;
@@ -37,6 +37,8 @@
   if(name==='home')q.delete('puerta');else q.set('puerta',name);
   if(name==='camino'&&selection){q.set('parasha',selection.parasha);q.set('dia',selection.day);q.set('etapa',selection.step);}
   else{q.delete('parasha');q.delete('dia');q.delete('etapa');}
+  if(name==='camino'&&caminoScreen.dataset.caminoView)q.set('vista',caminoScreen.dataset.caminoView);
+  else q.delete('vista');
   // Anclas de una lectura anterior no pertenecen a otra pantalla.
   if(name!==active())url.hash='';
   return url;
@@ -71,6 +73,7 @@
    }
    activateRamakStep(value.step,false);remember(value);
   }
+  if(name==='camino')setCaminoView(point.view || (point.today?'inicio':'estudio'),false);
   signal(name);if(focusHeading)focus(name);window.scrollTo({top:point.y||0,behavior:'instant'});
  }
  route=function(name,...args){
@@ -141,7 +144,7 @@
  // Los enlaces editoriales anteriores mantienen sus aperturas de personaje o sefirá.
  if(requested&&!query.get('estudio')){
   const name=exists(requested)?requested:'home';
-  pending={name,y:0,today:name==='camino'&&!query.has('parasha'),study:name==='camino'&&query.has('parasha')?{parasha:query.get('parasha'),day:Number(query.get('dia')),step:query.get('etapa')||'encuentro'}:null};
+  pending={name,view:['inicio','estudio','resumen','oracion','semana'].includes(query.get('vista'))?query.get('vista'):undefined,y:0,today:name==='camino'&&!query.has('parasha'),study:name==='camino'&&query.has('parasha')?{parasha:query.get('parasha'),day:Number(query.get('dia')),step:query.get('etapa')||'encuentro'}:null};
   document.querySelector('#derejWelcome')?.addEventListener('close',()=>queueMicrotask(applyPending));
   applyPending();
  }else if(!query.has('estudio'))saveCurrent();
