@@ -4234,6 +4234,13 @@ function prepareCaminoShell(){
         <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
         <button type="button" data-camino-go="semana">La parashá de la semana ›</button>
       </header>
+      <section class="inicioSeleccion" aria-label="Elegir parashá y día">
+        <h2>Elige la parashá</h2>
+        <div class="ramakParashaRail" id="ramakParashaRail" role="tablist" aria-label="Elegir Parashá"></div>
+        <h2>Elige el día</h2>
+        <div class="ramakDayStrip" id="ramakDayStrip" aria-label="Elegir día"></div>
+        <div class="ramakIncomplete" id="ramakIncomplete" hidden></div>
+      </section>
       <p>¿Por dónde quieres comenzar hoy?</p>
       <nav aria-label="Opciones del Camino">
         <button type="button" data-camino-go="resumen"><b>Resumen de hoy</b><span id="inicioAliya">La aliyá del día</span></button>
@@ -4246,7 +4253,7 @@ function prepareCaminoShell(){
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
     <article id="caminoDevocional" aria-label="Devocional de hoy"></article>
-    <article id="caminoResumen"><small id="resumenMeta"></small><h2>Resumen de hoy</h2><p id="resumenTexto"></p></article>
+    <article id="caminoResumen"><small id="resumenMeta"></small><h2>Resumen de hoy</h2><p id="resumenTexto"></p><details class="textoAliya"><summary>Leer el texto bíblico de esta aliyá</summary><div id="diaVersiculos"></div></details></article>
     <section class="caminoPortalHero ramakHero">
       <div class="heroScrim"></div>
       <div class="heroCopy">
@@ -4514,12 +4521,7 @@ function prepareCaminoShell(){
 
 
 
-    <section class="ramakChooser" id="ramakChooser" aria-labelledby="ramakChooserTitle">
-      <header class="ramakChooserHead">
-        <span id="ramakContentCount">PARASHOT · CAMINOS DIARIOS</span>
-        <h2 id="ramakChooserTitle">Caminos Diarios</h2>
-        <p>Recorre una Parashá, elige un día y entra por cinco umbrales: Encuentro, Raíz, Profundizar, Práctica y Llevar.</p>
-      </header>
+    <section class="ramakChooser" id="ramakChooser" aria-labelledby="ramakParashaTitle">
 
 
 
@@ -4776,7 +4778,8 @@ function prepareCaminoShell(){
 
 
 
-      <div class="ramakParashaRail" id="ramakParashaRail" role="tablist" aria-label="Elegir Parashá"></div>
+
+
 
 
 
@@ -5309,16 +5312,7 @@ function prepareCaminoShell(){
           <p id="ramakSummaryReflection"></p>
         </div>
       </details>
-      <button type="button" class="ramakReadingCard" id="ramakReadingCard" aria-controls="semanaAliya">
-        <span class="ramakReadingIcon" aria-hidden="true">📜</span>
-        <span class="ramakReadingCopy">
-          <small>LECTURA SEMANAL</small>
-          <b id="ramakReadingTitle">Leer la Parashá</b>
-          <em id="ramakReadingRef">Bereshit · Génesis 1:1–6:8</em>
-          <span>Texto y resumen de cada aliyá</span>
-        </span>
-        <strong aria-hidden="true">↓</strong>
-      </button>
+      <details class="ramakWeeklySummary" id="semanaLectura"><summary>Leer la parashá completa</summary><div class="ramakSummaryBody" id="semanaVersiculos"></div></details>
 
 
 
@@ -5575,7 +5569,6 @@ function prepareCaminoShell(){
 
 
 
-      <div class="ramakDayStrip" id="ramakDayStrip" aria-label="Elegir día"></div>
 
 
 
@@ -5832,7 +5825,6 @@ function prepareCaminoShell(){
 
 
 
-      <div class="ramakIncomplete" id="ramakIncomplete" hidden></div>
 
 
 
@@ -6089,19 +6081,9 @@ function prepareCaminoShell(){
 
 
 
-      <div class="ramakSelectedBanner">
-        <span class="ramakColorOrb" id="ramakColorOrb" aria-hidden="true"></span>
-        <div>
-          <small id="ramakSelectedMeta">DÍA 1 · BERESHIT · CHESED</small>
-          <b id="ramakSelectedTitle">OR</b>
-        </div>
-        <button type="button" data-ramak-step="encuentro">Entrar →</button>
-      </div>
-      <article id="semanaAliya" aria-labelledby="semanaAliyaRef">
-        <h3 id="semanaAliyaRef" tabindex="-1"></h3>
-        <h4>Resumen Dérej</h4><p id="semanaAliyaTexto"></p>
-        <details id="semanaTextoCompleto"><summary>Leer el texto bíblico</summary><div id="semanaVersiculos"></div></details>
-      </article>
+
+
+
     </section>
 
 
@@ -7806,6 +7788,13 @@ function renderParashaRail(){
       <small>${String(i+1).padStart(2,'0')}</small><b>${esc(p.parasha)}</b>
     </button>
   `).join('');
+  requestAnimationFrame(()=>{
+    const selected=host.querySelector('[aria-selected="true"]');
+    if(!selected || !host.clientWidth) return;
+    const rail=host.getBoundingClientRect();
+    const tab=selected.getBoundingClientRect();
+    if(tab.left<rail.left || tab.right>rail.right) host.scrollLeft+=tab.left-rail.left;
+  });
 }
 
 
@@ -8068,7 +8057,7 @@ function renderDayStrip(p,c){
   host.innerHTML=Array.from({length:7},(_,i)=>{
     const day=i+1, found=p.caminos.find(x=>Number(x.dia)===day);
     return `<button type="button" class="ramakDay${found&&day===Number(c.dia)?' on':''}${found?'':' missing'}"
-      data-ramak-day="${day}" ${found?'':'disabled'} aria-label="${found?`Día ${day}: ${esc(found.titulo)}`:`Día ${day}: no disponible`}">D${day}</button>`;
+      data-ramak-day="${day}" aria-pressed="${day===Number(c.dia)}" ${found?'':'disabled'} aria-label="${found?`Día ${day}: ${esc(found.titulo)}`:`Día ${day}: no disponible`}">D${day}</button>`;
   }).join('');
 }
 
@@ -11021,8 +11010,6 @@ function renderWeeklySummary(parasha){
 
 function renderRamak(scrollToChooser=false){
   if(!RAMAK_DATA||!caminoScreen) return;
-  const contentCount=document.getElementById('ramakContentCount');
-  if(contentCount) contentCount.textContent=`${RAMAK_DATA.parashot.length} PARASHOT · ${RAMAK_DATA.parashot.reduce((total,p)=>total+(p.caminos?.length||0),0)} CAMINOS`;
   if($('ramakGlossSheet')) $('ramakGlossSheet').hidden=true;
   if($('ramakGlossBackdrop')) $('ramakGlossBackdrop').hidden=true;
   let p=currentParasha();
@@ -11560,17 +11547,19 @@ function renderRamak(scrollToChooser=false){
   else if (caminoScreen.dataset.caminoView === 'devocional') setCaminoView('inicio', false);
   $('resumenMeta').textContent = p.parasha + ' · Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
   $('resumenTexto').textContent = resumenesPorAliya[c.aliyaRange] || 'El resumen de esta lectura está en preparación.';
-  $('semanaAliyaRef').textContent = 'Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
-  $('semanaAliyaTexto').textContent = $('resumenTexto').textContent;
   renderWeeklySummary(p);
   window.renderDerejPrayer?.($('ramakPrayer'), p, c);
   $('ramakParashaTitle').textContent=p.parasha;
   $('ramakPrinciple').textContent=p.principio||'Encuentros Diarios';
   $('ramakTorahRef').textContent=p.ref?`Torá · ${biblicalRefEs(p.ref)}`:'';
   $('ramakHaftarahRef').textContent=p.haftarah?`Haftará · ${biblicalRefEs(p.haftarah)}`:'';
-  $('ramakReadingTitle').textContent = 'Leer ' + p.parasha;
-  $('ramakReadingRef').textContent = biblicalRefEs(p.ref);
-  $('semanaVersiculos').innerHTML = textoAliya(c);
+  $('diaVersiculos').innerHTML = textoAliya(c);
+  const semana = $('semanaLectura');
+  if (semana.dataset.parasha !== p.parasha) {
+    semana.open = false;
+    semana.dataset.parasha = p.parasha;
+    $('semanaVersiculos').replaceChildren();
+  }
 
 
 
@@ -11828,9 +11817,6 @@ function renderRamak(scrollToChooser=false){
 
 
 
-  $('ramakSelectedMeta').textContent=`DÍA ${c.dia} · ${p.parasha.toUpperCase()} · ${String(c.sefira).toUpperCase()}`;
-  $('ramakSelectedTitle').textContent=c.titulo;
-  $('ramakColorOrb').style.background=hex;
 
 
 
@@ -13671,11 +13657,10 @@ async function loadRamak(){
 
 
 document.addEventListener('click',e=>{
-  if(e.target.closest('#ramakReadingCard')){
-    $('semanaTextoCompleto').open=true;
-    $('semanaAliyaRef').focus({preventScroll:true});
-    $('semanaAliya').scrollIntoView({block:'start'});
-    return;
+  if(e.target.closest('#semanaLectura > summary') && !$('semanaVersiculos').childElementCount){
+    $('semanaVersiculos').innerHTML = currentParasha().caminos.map(c =>
+      '<section><h3>Aliyá ' + c.aliya + ' · ' + esc(biblicalRefEs(c.aliyaRange)) + '</h3>' + textoAliya(c) + '</section>'
+    ).join('');
   }
   const door=e.target.closest('[data-camino-go]');
   if(door){setCaminoView(door.dataset.caminoGo);return;}

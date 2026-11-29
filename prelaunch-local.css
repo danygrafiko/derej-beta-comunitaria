@@ -419,12 +419,12 @@
 #caminoDevocional blockquote {margin:1rem 0;padding:.2rem 1rem;border-inline-start:3px solid #a48b55}
 #caminoDevocional [lang="he"] {font-size:1.5em}
 
-#semanaAliya {margin:1rem 0;padding:1rem;background:#faf6ea;border:1px solid #cabc9e;border-radius:14px;color:#342f27}
-#semanaAliya h3 {margin:0 0 .6rem;color:#304235}
-#semanaAliya p {margin:0;white-space:pre-line;font:1.12rem/1.65 Georgia,serif}
 
-#semanaAliya {scroll-margin-top:6rem}
 #semanaTextoCompleto,.textoAliya {margin-top:1rem}
 #semanaTextoCompleto summary,.textoAliya summary {padding:.7rem 0;color:#374d36;font-weight:bold;cursor:pointer}
 #semanaVersiculos p,.textoAliya p {margin:.55rem 0;font:1.08rem/1.6 Georgia,serif}
 #ramakReadingCard {width:100%;text-align:left;cursor:pointer}
+
+.inicioSeleccion {margin:1rem 0;min-width:0}
+.inicioSeleccion h2 {font:500 1.12rem/1.4 Georgia,serif;color:#304235;margin:.8rem 0 .35rem}
+.inicioSeleccion .ramakDay {min-height:44px}

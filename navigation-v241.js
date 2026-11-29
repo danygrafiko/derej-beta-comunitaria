@@ -57,8 +57,8 @@
       btn.setAttribute('aria-label','Abrir selector de Parashot');
       btn.innerHTML='<small>PARASHOT</small><strong></strong><span>↑</span>';
       btn.addEventListener('click',()=>{
-        setCaminoView('semana',false);
-        document.getElementById('ramakChooser')?.scrollIntoView({behavior:'smooth',block:'start'});
+        setCaminoView('inicio',false);
+        document.getElementById('ramakParashaRail')?.scrollIntoView({behavior:'smooth',block:'start'});
         setTimeout(()=>document.querySelector('#ramakParashaRail .ramakParashaTab.on')?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}),260);
       });
       rail.prepend(btn);
