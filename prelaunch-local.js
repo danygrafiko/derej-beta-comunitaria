@@ -4236,6 +4236,21 @@ function prepareCaminoShell(){
 
 
 
+    <section id="caminoInicio" aria-labelledby="inicioTitulo">
+      <small id="inicioMeta"></small>
+      <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
+      <p>¿Por dónde quieres comenzar hoy?</p>
+      <nav aria-label="Opciones del Camino">
+        <button type="button" data-camino-go="encuentro"><b>Reflexión de hoy</b><span>Una pregunta para tu vida cotidiana</span></button>
+        <button type="button" data-camino-go="resumen"><b>Resumen de hoy</b><span id="inicioAliya">La aliyá del día</span></button>
+        <button type="button" data-camino-go="oracion"><b>Oración del día</b><span>Un momento para hablar con el Creador</span></button>
+        <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>El pasaje y las voces de los sabios</span></button>
+      </nav>
+      <button type="button" data-camino-go="semana">La parashá de la semana ›</button>
+      <button type="button" data-route="personal">Mi Camino · Mis huellas y recuerdos ›</button>
+    </section>
+    <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
+    <article id="caminoResumen"><small id="resumenMeta"></small><h2>Resumen de hoy</h2><p id="resumenTexto"></p></article>
     <section class="caminoPortalHero ramakHero">
       <div class="heroScrim"></div>
       <div class="heroCopy">
@@ -8311,6 +8326,20 @@ function renderDayStrip(p,c){
 
 
 
+function setCaminoView(view,focus=true){
+  const study = view==='encuentro' || view==='profundizar';
+  caminoScreen.dataset.caminoView = study ? 'estudio' : view;
+  if(study) activateRamakStep(view,false);
+  if(view==='oracion' || view==='semana'){
+    const details = view==='oracion' ? $('ramakPrayer')?.querySelector('details') : $('ramakWeeklySummary');
+    if(details) details.open = true;
+  }
+  if(focus){
+    window.scrollTo({top:0,behavior:'instant'});
+    const target = view==='inicio' ? $('inicioTitulo') : caminoScreen.querySelector('.caminoReturn button');
+    target?.focus({preventScroll:true});
+  }
+}
 function activateRamakStep(step,scroll=true){
   selectedRamakStep=step;
   caminoScreen?.querySelectorAll('[data-ramak-step]').forEach(b=>{
@@ -11515,6 +11544,11 @@ function renderRamak(scrollToChooser=false){
 
   const pi=RAMAK_DATA.parashot.findIndex(x=>x.parasha===p.parasha);
   $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} DE ${RAMAK_DATA.parashot.length}`;
+  $('inicioTitulo').textContent = c.titulo;
+  $('inicioMeta').textContent = [p.parasha, 'Día ' + c.dia, c.sefira].join(' · ');
+  $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
+  $('resumenMeta').textContent = p.parasha + ' · Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
+  $('resumenTexto').textContent = resumenesPorAliya[c.aliyaRange] || 'El resumen de esta lectura está en preparación.';
   renderWeeklySummary(p);
   window.renderDerejPrayer?.($('ramakPrayer'), p, c);
   $('ramakParashaTitle').textContent=p.parasha;
@@ -13091,6 +13125,7 @@ function renderRamakError(){
   if(!caminoScreen) return;
   const chooser=$('ramakChooser');
   const incomplete=String(ramakLoadError||'').startsWith('Contenido diario incompleto');
+  caminoScreen.dataset.caminoView='semana';
   if(chooser) chooser.innerHTML=`<div class="ramakLoading" role="status">${incomplete?esc(ramakLoadError):'No pudimos cargar el estudio. Comprueba tu conexión e inténtalo de nuevo.'}<p><button type="button" data-study-retry>Volver a cargar el estudio</button></p></div>`;
 }
 
@@ -13632,6 +13667,8 @@ async function loadRamak(){
 
 
 document.addEventListener('click',e=>{
+  const door=e.target.closest('[data-camino-go]');
+  if(door){setCaminoView(door.dataset.caminoGo);return;}
   const retry=e.target.closest('[data-study-retry]');
   if(retry){retry.disabled=true;retry.textContent='Preparando el estudio…';loadRamak();return;}
   const r=e.target.closest('[data-route]');
@@ -40247,12 +40284,12 @@ loadRamak();
 
   const originalRoute=route;
   route=function(name){
-    let auto=null;
-    if(name==='camino'&&RAMAK_DATA) auto=selectLocalToday();
-    originalRoute(name);
-    if(name==='camino'&&RAMAK_DATA&&auto?.exact){
-      setTimeout(()=>caminoScreen?.querySelector('.ramakThresholdRail')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
+    if(name==='camino'){
+      if(RAMAK_DATA) selectLocalToday();
+      setCaminoView(window.DEREJ_INTRO_RESUMING ? 'estudio' : 'inicio',false);
     }
+    originalRoute(name);
+
     syncFloatingRadioVisibility();
   };
 
