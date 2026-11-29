@@ -270,3 +270,63 @@
 .derejPrayerBody textarea,.derejPrayerBody input {display:block;width:100%;box-sizing:border-box;margin:.4rem 0;padding:.7rem;border:1px solid #84765f;border-radius:8px;background:#fffdfa;color:#302b24;font:1rem/1.5 Georgia,serif}
 .derejPrayerBody button {padding:.65rem .9rem;background:#354532;color:white;border:0;border-radius:8px;cursor:pointer}
 .derejPrayerBody a {color:#354532;text-decoration:underline}
+
+/* Las puertas de la semana y del día comparten el gesto de apertura. */
+#ramakWeeklySummary, #ramakPrayer > details {
+  --door-ink: #354932;
+  --door-tint: #f4f5e9;
+  --door-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff9e9' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 6Q7 3 2.5 5v13q5-2 9.5 1 4.5-3 9.5-1V5Q17 3 12 6Zm0 0v13'/%3E%3C/svg%3E");
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 10px auto;
+  background: var(--door-tint);
+  border: 1px solid #c5b799;
+  border-radius: 18px;
+}
+#ramakPrayer > details {
+  --door-ink: #70522e;
+  --door-tint: #fff5e4;
+  --door-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff9e9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2c.6 2.2 3 4.4 3 6.1a3 3 0 0 1-6 0C9 6.4 11.2 4.4 12 2ZM8.5 21V12h7v9M6 21h12'/%3E%3C/svg%3E");
+}
+:is(#ramakWeeklySummary, #ramakPrayer > details) > summary {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 60px;
+  padding: 17px 42px 17px 60px;
+  list-style: none;
+  font: 600 1.06rem/1.45 Georgia, serif;
+  color: var(--door-ink);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+:is(#ramakWeeklySummary, #ramakPrayer > details) > summary::-webkit-details-marker { display: none; }
+:is(#ramakWeeklySummary, #ramakPrayer > details) > summary::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--door-ink) var(--door-icon) center / 21px no-repeat;
+}
+:is(#ramakWeeklySummary, #ramakPrayer > details) > summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 19px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+:is(#ramakWeeklySummary, #ramakPrayer > details)[open] > summary::after {
+  transform: translateY(-25%) rotate(225deg);
+}
+:is(#ramakWeeklySummary, #ramakPrayer > details)[open] > summary {
+  border-bottom: 1px solid #d7cbb2;
+}
