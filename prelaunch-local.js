@@ -4237,8 +4237,10 @@ function prepareCaminoShell(){
 
 
     <section id="caminoInicio" aria-labelledby="inicioTitulo">
-      <small id="inicioMeta"></small>
-      <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
+      <header class="inicioEscena">
+        <small id="inicioMeta"></small>
+        <h1 id="inicioTitulo" tabindex="-1">Camino de hoy</h1>
+      </header>
       <p>¿Por dónde quieres comenzar hoy?</p>
       <nav aria-label="Opciones del Camino">
         <button type="button" data-camino-go="encuentro"><b>Reflexión de hoy</b><span>Una pregunta para tu vida cotidiana</span></button>
