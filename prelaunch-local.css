@@ -508,6 +508,10 @@
 
 #caminoInicio .ramakRefs {width:100%; justify-items:center}
 #caminoInicio .ramakRefs > span {text-align:center;font:600 clamp(1rem,4.4vw,1.22rem)/1.45 system-ui,sans-serif;color:#f4e8cf}
-#caminoInicio #haftaraSemanal {grid-column:1/-1;border-block-start:1px solid #cabc9e;padding:.75rem .65rem;color:#314638}
-#caminoInicio #haftaraSemanal b {display:block;font:400 1.25rem/1.3 Georgia,serif}
-#caminoInicio #haftaraSemanal span {display:block;margin-top:.2rem;color:#504d3e;font:1rem/1.45 system-ui,sans-serif}
+
+#caminoHaftara {display:none;box-sizing:border-box;width:min(100%,40rem);margin:auto;padding:1rem clamp(18px,5vw,36px) 3rem;color:#342f27}
+.ramakCaminoScreen[data-camino-view="haftara"] #caminoHaftara {display:block}
+#caminoHaftara h2 {font:400 clamp(1.8rem,6vw,2.8rem)/1.15 Georgia,serif;color:#304235}
+#lecturaHaftara p {font:1.12rem/1.65 Georgia,serif}
+#lecturaHaftara strong {color:#665338;font:.78rem/1.4 system-ui,sans-serif}
+#caminoInicio button[data-camino-go="haftara"] {--door-art:url('assets/camino/bereshit/bereshit-d04-meorot.webp')}

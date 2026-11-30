@@ -4258,7 +4258,7 @@ function prepareCaminoShell(){
       <nav class="ramakDoorGrid" aria-label="Lectura y resumen semanal">
         <button type="button" data-camino-go="lectura"><b>Lectura completa</b><span>Las siete aliyot dentro de Dérej</span></button>
         <button type="button" data-camino-go="semana"><b>Resumen de la parashá</b><span>Comprender la semana</span></button>
-        <div id="haftaraSemanal" hidden><b>Haftará</b><span></span></div>
+        <button type="button" id="haftaraSemanal" data-camino-go="haftara"><b>Haftará</b><span></span></button>
       </nav>
       <header class="inicioEscena">
         <small id="inicioMeta"></small>
@@ -4290,6 +4290,7 @@ function prepareCaminoShell(){
       <p class="ramakClosing">Cada paso tiene valor. Recorre el Camino a tu ritmo.</p>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
+    <article id="caminoHaftara" aria-labelledby="tituloHaftara"><h2 id="tituloHaftara"></h2><p id="referenciaHaftara"></p><small>Reina-Valera 1909 · Numeración de esta edición</small><div id="lecturaHaftara"></div></article>
     <article id="caminoDevocional" aria-label="Devocional de hoy"></article>
     <article id="caminoResumen"><small id="resumenMeta"></small><h2>Resumen de hoy</h2><p id="resumenTexto"></p><details class="textoAliya"><summary>Leer el texto bíblico de esta aliyá</summary><div id="diaVersiculos"></div></details></article>
     <section class="caminoPortalHero ramakHero">
@@ -8732,6 +8733,12 @@ function setCaminoView(view,focus=true){
   const study = view==='encuentro' || view==='profundizar';
   caminoScreen.dataset.caminoView = study ? 'estudio' : view;
   if(study) activateRamakStep(view,false);
+  if(view==='haftara'){
+    const p=currentParasha();
+    $('tituloHaftara').textContent='Haftará de '+p.parasha;
+    $('referenciaHaftara').textContent=biblicalRefEs(p.haftarah);
+    $('lecturaHaftara').replaceChildren($('haftara-'+p.parasha).content.cloneNode(true));
+  }
   if(view==='lectura'){
     const panel=$('semanaLectura');if(panel){panel.open=true;renderRamakWeeklyReading();}
   }
