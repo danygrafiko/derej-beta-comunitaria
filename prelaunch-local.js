@@ -7876,7 +7876,7 @@ const oracionesMiketz = [
     "Gracias por lo que hoy descubrí al escuchar a alguien querido. Guarda su vida también allí donde yo no alcanzo a verla."
   ],
   [
-    "Creador de todo, aquí está lo que siento al comenzar el día. Dame palabras cuando las necesite y silencio cuando me haga bien.",
+    "Aquí está lo que siento al comenzar el día. Dame palabras cuando las necesite y silencio cuando me haga bien.",
     "Gracias por el lugar donde pude bajar la guardia. En tus manos dejo lo que todavía me conmueve."
   ]
 ];
