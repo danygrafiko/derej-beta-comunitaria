@@ -435,7 +435,7 @@
 #caminoInicio .ramakWeekCard p,#caminoInicio .ramakChooserHead p {font-style:normal}
 
 /* Camino integral Ramak — portada, catálogo y puertas editoriales */
-.ramakCaminoScreen[data-camino-view="inicio"] {background:#18271f}
+.ramakCaminoScreen[data-camino-view="inicio"] {background:linear-gradient(#eee4cf,#faf6ea)}
 #caminoInicio {width:min(100%,52rem);color:#f4e7cd;padding:0 clamp(16px,4vw,30px) 2.5rem}
 #caminoInicio .ramakPortada {margin:0 calc(-1 * clamp(16px,4vw,30px));min-height:22rem;display:grid;align-items:end;background:linear-gradient(0deg,#17291f 1%,rgba(20,34,24,.92) 27%,rgba(22,37,27,.38) 100%),url('assets/home-courtyard-library-v3.webp') center/cover;border-bottom:1px solid #b89b61}
 #caminoInicio .ramakPortadaInner {padding:4.7rem 1.4rem 1.4rem;text-align:center}
@@ -448,7 +448,7 @@
 #caminoInicio .ramakRefs span {color:#dfcfb1}
 #ramakTodayReturn {margin:.9rem auto 0;background:transparent;border:1px solid #c5a66b;border-radius:10px;color:#f5e2bd;min-height:44px;padding:.45rem .8rem}
 #caminoInicio .inicioSeleccion {padding:0;margin:1.2rem 0}
-#caminoInicio .ramakSectionLabel {display:flex;align-items:center;gap:.65rem;color:#e2c68e;font:600 .76rem/1.5 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:1.4rem 0 .65rem}
+#caminoInicio .ramakSectionLabel {display:flex;align-items:center;gap:.65rem;color:#38503d;font:600 .88rem/1.5 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:1.4rem 0 .65rem}
 #caminoInicio .ramakSectionLabel:after {content:"";height:1px;background:#b89b6166;flex:1}
 #caminoInicio .ramakDayStrip {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:.5rem 0 .8rem}
 #caminoInicio .ramakDay {display:grid;gap:4px;place-items:center;background:#293a30;color:#f5e6c8;border:1px solid #b89b6166;border-radius:9px;padding:.6rem .1rem;min-height:57px}
@@ -466,22 +466,9 @@
 #caminoInicio .ramakCatalogItem small {font:400 .68rem/1.3 system-ui,sans-serif;letter-spacing:0;color:#ded4bd;text-transform:none}
 #caminoInicio .ramakCatalogItem.on {border-color:#f1cf89;background:#4e4c32}
 #caminoInicio .ramakCatalogItem:disabled {background:#222f27;color:#aeb6a9}
-#caminoInicio .ramakDoorGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:0}
-#caminoInicio .ramakDoorGrid button {display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:.38rem;min-height:124px;padding:.68rem;background:#293b30;border:1px solid #b89b6177;border-radius:13px;box-shadow:none;color:#f4e7cd;position:relative}
-#caminoInicio .ramakDoorGrid button:before {content:"";width:100%;min-height:42px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#22362988,#222b2299),var(--door-art) center/cover;border:0}
-#caminoInicio .ramakDoorGrid button:after {content:none}
-#caminoInicio .ramakDoorGrid button b {font:400 clamp(1rem,4.3vw,1.3rem)/1.2 Georgia,serif;color:#f9eed8;overflow-wrap:anywhere}
-#caminoInicio .ramakDoorGrid button span {font:.75rem/1.35 system-ui,sans-serif;color:#d7d6c1;overflow-wrap:anywhere}
-#caminoInicio .ramakDoorGrid button[data-camino-go="lectura"],#caminoInicio .ramakDoorGrid button[data-camino-go="semana"] {--door-art:url('assets/home-courtyard-library-v3.webp');background:#423b28}
-#caminoInicio .ramakDoorGrid button[data-camino-go="oracion"] {background:#36353c}
-#caminoInicio .ramakDoorGrid button:disabled {background:#26352c;border-style:dashed;opacity:.85}
 #caminoInicio .inicioEscena {margin:1.4rem 0 0;min-height:8rem;padding:1rem;border:1px solid #b89b6177;border-radius:12px}
 #caminoInicio .inicioEscena h2 {font-size:clamp(1.4rem,6vw,2.1rem)}
-#caminoInicio .ramakBeyond {grid-template-columns:1fr}
-#caminoInicio .ramakBeyond button {display:grid;grid-template-columns:3.7rem minmax(0,1fr);grid-template-rows:auto auto;min-height:76px;align-items:center}
-#caminoInicio .ramakBeyond button:before {grid-row:1/3;min-height:100%;border-radius:10px}
-#caminoInicio .ramakBeyond button b,#caminoInicio .ramakBeyond button span {grid-column:2}
-#caminoInicio .ramakClosing {color:#dfcfb1;text-align:center;font:italic 1rem/1.5 Georgia,serif}
+#caminoInicio .ramakClosing {color:#41543f;text-align:center;font:italic 1rem/1.5 Georgia,serif}
 .ramakCaminoScreen[data-camino-view="lectura"] > .ramakChooser {display:block!important}
 .ramakCaminoScreen[data-camino-view="lectura"] #ramakWeeklySummary,
 .ramakCaminoScreen[data-camino-view="semana"] #semanaLectura {display:none!important}
@@ -497,3 +484,15 @@
 #semanaVersiculos .ramakReaderTools button[aria-pressed="true"]{background:#364e3a;color:#fff}
 #semanaVersiculos[data-reader-size="large"]>section p{font-size:1.28rem;line-height:1.7}
 #semanaVersiculos[data-reader-size="extra"]>section p{font-size:1.52rem;line-height:1.75}
+
+#caminoInicio .ramakPortadaInner {padding:4.3rem clamp(1.4rem,7vw,3rem) 1.5rem}
+#caminoInicio #caminoPortadaTitulo {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#caminoInicio .ramakWeekStatus {margin:.95rem 0 .35rem}
+#caminoInicio .ramakPortada p {text-wrap:balance;max-width:32ch}
+#caminoInicio .ramakRefs {display:grid;text-align:center;margin:1rem auto .65rem}
+#caminoInicio nav.ramakDoorGrid {grid-template-columns:minmax(0,1fr);margin-inline-end:1.3rem}
+#caminoInicio .ramakSectionLabel {text-transform:none;letter-spacing:.015em;font:500 1.35rem/1.3 Georgia,serif}
+#caminoInicio nav button[data-camino-go="lectura"] {--door-art:url('assets/home-courtyard-library-v3.webp')}
+#caminoInicio nav button[data-camino-go="devocional"] {--door-art:url('assets/shabat-evening-v21.webp')}
+#caminoInicio nav button:disabled {opacity:1;background:#e7e3d8;border-style:dashed}
+@media (min-width:740px) {#caminoInicio nav.ramakDoorGrid {grid-template-columns:repeat(2,minmax(0,1fr));margin-inline-end:0}}
