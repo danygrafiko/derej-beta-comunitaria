@@ -505,3 +505,9 @@
 #nocheDerej {width:min(90vw,28rem);box-sizing:border-box;background:#17271f;color:#f2e6cd;line-height:1.6}
 #nocheDerej::backdrop {background:#101912db}
 #nocheDerej details {border-top:1px solid #827755;padding:.75rem 0}
+
+#caminoInicio .ramakRefs {width:100%; justify-items:center}
+#caminoInicio .ramakRefs > span {text-align:center;font:600 clamp(1rem,4.4vw,1.22rem)/1.45 system-ui,sans-serif;color:#f4e8cf}
+#caminoInicio #haftaraSemanal {grid-column:1/-1;border-block-start:1px solid #cabc9e;padding:.75rem .65rem;color:#314638}
+#caminoInicio #haftaraSemanal b {display:block;font:400 1.25rem/1.3 Georgia,serif}
+#caminoInicio #haftaraSemanal span {display:block;margin-top:.2rem;color:#504d3e;font:1rem/1.45 system-ui,sans-serif}
