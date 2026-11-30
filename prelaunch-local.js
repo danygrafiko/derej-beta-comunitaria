@@ -7850,6 +7850,548 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#ramakCatalog [data-ramak-parasha]'))$('ramakCatalog').open=false;
 });
 const RAMAK_WEEKDAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Shabat"];
+const oracionesDelCiclo = {
+  "Bereshit": [
+    [
+      "Pon bondad en mis primeras palabras.",
+      "Gracias por la palabra que hoy me devolvió el ánimo."
+    ],
+    [
+      "Enséñame a cuidar lo que crece despacio.",
+      "Te confío la tierra que trabajamos hoy."
+    ],
+    [
+      "Dame valor para reconocer mi parte.",
+      "Ayúdame a cumplir mañana la disculpa de hoy."
+    ],
+    [
+      "Recuérdame llamar a mi hermano.",
+      "Guarda a quien hoy se sintió olvidado."
+    ],
+    [
+      "Bendice las manos que empiezan su oficio.",
+      "Gracias por quienes hicieron posible nuestra cena."
+    ],
+    [
+      "Ayúdame a recordar a mis mayores.",
+      "Recibe los nombres que hoy volvieron a mi memoria."
+    ],
+    [
+      "Permíteme empezar de nuevo.",
+      "En medio de lo difícil, gracias por el bien que aún veo."
+    ]
+  ],
+  "Noaj": [
+    [
+      "Sostén mi decisión de actuar con honradez.",
+      "Tú conoces el bien que nadie vio."
+    ],
+    [
+      "Enséñame a preparar refugio para otros.",
+      "Cuida a quienes buscan techo esta noche."
+    ],
+    [
+      "Dame paciencia para empezar después de la pérdida.",
+      "Gracias por la pequeña señal de vida que encontré."
+    ],
+    [
+      "Ayúdame a acompañar a quien vuelve a salir.",
+      "Dale reposo a quien hoy se atrevió a regresar."
+    ],
+    [
+      "Recuérdame la palabra que di.",
+      "Gracias por quienes permanecieron a mi lado."
+    ],
+    [
+      "Guarda mi lengua del comentario que avergüenza.",
+      "Cubre con ternura la fragilidad que hoy conocí."
+    ],
+    [
+      "Dame tiempo para escuchar otra versión.",
+      "Dejo en tus manos lo que aún no comprendí."
+    ]
+  ],
+  "Lej Lejá": [
+    [
+      "Acompáñame en el primer paso fuera de lo conocido.",
+      "Gracias por el lugar donde pude detenerme."
+    ],
+    [
+      "Devuélveme la memoria de mi compromiso.",
+      "Dame constancia para retomarlo mañana."
+    ],
+    [
+      "Enséñame a dar espacio en casa.",
+      "Cuida también a quien eligió otro camino."
+    ],
+    [
+      "Hazme atento a quien corre peligro.",
+      "Gracias por quienes llegaron a ayudar."
+    ],
+    [
+      "Dame libertad frente a una ganancia injusta.",
+      "Concédeme paz con lo que elegí dejar."
+    ],
+    [
+      "Acércame a quien quedó al margen.",
+      "Cuida a quien nadie preguntó cómo estaba."
+    ],
+    [
+      "Bendice la vida que comienza.",
+      "Te confío los nombres y los sueños de mi familia."
+    ]
+  ],
+  "Vayera": [
+    [
+      "Abre mi puerta con alegría.",
+      "Gracias por la visita que cambió mi día."
+    ],
+    [
+      "Hazme sensible al dolor de mis vecinos.",
+      "Recibe lo que hoy no supimos remediar."
+    ],
+    [
+      "Muéstrame dónde hace falta una mano.",
+      "Cuida a quienes todavía están ayudando."
+    ],
+    [
+      "Renueva mi ánimo para volver a lo bueno.",
+      "Gracias por la costumbre que hoy recuperé."
+    ],
+    [
+      "Enséñame a preguntar qué necesita el otro.",
+      "Te confío a quien hoy me pidió ayuda."
+    ],
+    [
+      "Dame claridad al llegar a un acuerdo.",
+      "Ayúdame a recordar mi parte del trato."
+    ],
+    [
+      "Guía mis decisiones hacia el cuidado de la vida.",
+      "Dale descanso a quien tuvo que decidir con temor."
+    ]
+  ],
+  "Jaye Sara": [
+    [
+      "Gracias por quienes dejaron una huella en mí.",
+      "Guarda el recuerdo que hoy me hizo compañía."
+    ],
+    [
+      "Enséñame a esperar una respuesta libre.",
+      "Ayúdame a recibir la respuesta que escuché."
+    ],
+    [
+      "Abre mis ojos a la sed de quien llega.",
+      "Gracias por el agua que pudimos compartir."
+    ],
+    [
+      "Dame palabras sencillas para explicar la tarea.",
+      "Gracias por quien se tomó tiempo para entender."
+    ],
+    [
+      "Haz amable mi manera de acercarme.",
+      "Te agradezco el espacio que alguien me ofreció."
+    ],
+    [
+      "Muéstrame qué bien puedo transmitir.",
+      "Bendice a quien recibió hoy algo de mis manos."
+    ],
+    [
+      "Reúne en mi memoria a los más distantes.",
+      "Cuida a toda nuestra familia dondequiera que esté."
+    ]
+  ],
+  "Toldot": [
+    [
+      "Recibe mi oración de esta mañana.",
+      "Permíteme descansar aunque todavía espere."
+    ],
+    [
+      "Ayúdame a hablar con verdad cuando tenga miedo.",
+      "Tú conoces el temor que hoy me costó nombrar."
+    ],
+    [
+      "Guíame hacia un lugar donde podamos vivir en paz.",
+      "Gracias por el espacio que compartimos."
+    ],
+    [
+      "Dame paciencia para construir algo duradero.",
+      "Cuida el trabajo que mañana continuaremos."
+    ],
+    [
+      "Ayúdame a cumplir lo que digo.",
+      "Muéstrame con cariño dónde debo reparar."
+    ],
+    [
+      "Acompaña la tristeza de mi casa.",
+      "Gracias por quien dejó que llorara a mi tiempo."
+    ],
+    [
+      "Concédeme lucidez para elegir de nuevo.",
+      "Te confío el paso distinto que quiero dar mañana."
+    ]
+  ],
+  "Vayetze": [
+    [
+      "Camina conmigo hacia lo que todavía desconozco.",
+      "Gracias por el descanso en medio del viaje."
+    ],
+    [
+      "Dame delicadeza al ofrecer ayuda.",
+      "Dejo en tus manos las decisiones de quienes amo."
+    ],
+    [
+      "Recuérdame a quien extraña una palabra de afecto.",
+      "Que quien se sintió poco querido encuentre compañía."
+    ],
+    [
+      "Ayúdame a recibir mi vida con gratitud.",
+      "Hoy descanso con lo que alcancé y con lo que quedó pendiente."
+    ],
+    [
+      "Dame serenidad para hablar de lo acordado.",
+      "Gracias por las palabras que aclararon la situación."
+    ],
+    [
+      "Enséñame a explicar mi cansancio con respeto.",
+      "Dale reposo a mi cuerpo después del esfuerzo."
+    ],
+    [
+      "Guarda conmigo lo aprendido en el camino.",
+      "Bendice el lugar del que hoy me despido."
+    ]
+  ],
+  "Vayishlaj": [
+    [
+      "Prepara mi corazón para ese encuentro difícil.",
+      "Gracias por cada palabra que pudimos decir en paz."
+    ],
+    [
+      "Acompáñame cuando vuelva el miedo.",
+      "Quédate conmigo en esta hora callada."
+    ],
+    [
+      "Ayúdame a acercarme con las manos abiertas.",
+      "Recibe lo que el otro eligió responder."
+    ],
+    [
+      "Enséñame a caminar al paso del más pequeño.",
+      "Gracias por quienes esperaron cuando yo iba despacio."
+    ],
+    [
+      "Dame oído para escuchar a quien sufrió daño.",
+      "Cuida su descanso y acerca personas dignas de confianza."
+    ],
+    [
+      "Haz sitio en mi día para el recuerdo.",
+      "Recibe mi tristeza por quien falta."
+    ],
+    [
+      "Ayúdame a escuchar la historia de otra familia.",
+      "Gracias por la vida que alcancé a conocer un poco mejor."
+    ]
+  ],
+  "Vayigash": [
+    [
+      "Dame valor para acercarme y hablar.",
+      "Gracias por quien hoy me dio la palabra."
+    ],
+    [
+      "Sostén mi voz cuando diga quién soy.",
+      "Te confío la parte de mi historia que hoy compartí."
+    ],
+    [
+      "Enséñame a dejar espacio después de mis palabras.",
+      "Gracias por lo que oí cuando guardé silencio."
+    ],
+    [
+      "Ayúdame a volver a casa con dulzura.",
+      "Déjame descansar de los reproches que todavía me inquietan."
+    ],
+    [
+      "Acerca compañía a quien se muda lejos.",
+      "Guarda a quienes esta noche duermen en una casa nueva."
+    ],
+    [
+      "Dame tiempo para abrazar a quien llega.",
+      "Gracias por el rostro que volví a ver."
+    ],
+    [
+      "Enséñame a cuidar el lugar que nos recibe.",
+      "Bendice la tierra que esta noche nos alberga."
+    ]
+  ],
+  "Vayechi": [
+    [
+      "Ayúdame a habitar la edad que tengo.",
+      "Gracias por lo que pude disfrutar en esta etapa."
+    ],
+    [
+      "Trae a mi memoria a quien me sostuvo.",
+      "Bendice las manos que me han cuidado."
+    ],
+    [
+      "Acompáñame mientras escucho antes de corregir.",
+      "Gracias por quien me mostró otro punto de vista."
+    ],
+    [
+      "Reúnenos con paciencia en torno a la mesa.",
+      "Guarda en mí lo que hoy dijo mi familia."
+    ],
+    [
+      "Pon en mis labios una bendición sincera.",
+      "Gracias por el bien que pude desearle a otro."
+    ],
+    [
+      "Dame claridad para decir lo que necesito.",
+      "Te confío los deseos que aún me cuesta expresar."
+    ],
+    [
+      "Enséñame a dejar algo bueno a quienes vienen.",
+      "Cuida a quienes seguirán lo que yo empecé."
+    ]
+  ],
+  "Shemot": [
+    [
+      "Que recuerde el nombre de quien hoy atenderé.",
+      "Recibe el nombre de quien ha pasado inadvertido."
+    ],
+    [
+      "Abre un camino para cuidar a los más pequeños.",
+      "Gracias por cada persona que se quedó a protegerlos."
+    ],
+    [
+      "Escucha el dolor que apenas encuentra palabras.",
+      "Recibe también el llanto que nadie oyó."
+    ],
+    [
+      "Hazme atento a lo que mi vecino padece.",
+      "Acompaña a quien sigue esperando alivio."
+    ],
+    [
+      "Dame confianza para pedir la ayuda que necesito.",
+      "Gracias por quienes prestaron su voz y sus manos."
+    ],
+    [
+      "Muéstrame un motivo pequeño para volver a intentar.",
+      "Guarda esa esperanza durante la noche."
+    ],
+    [
+      "Dame fuerzas para volver después del tropiezo.",
+      "Concédeme descanso antes de intentarlo otra vez."
+    ]
+  ],
+  "Vaera": [
+    [
+      "Enséñame a revisar lo que daba por sabido.",
+      "Gracias por la verdad que hoy pude recibir."
+    ],
+    [
+      "Recuérdame agradecer a quien me ayudó.",
+      "Bendice a quien me hizo más liviana la jornada."
+    ],
+    [
+      "Pon una pausa entre mi enojo y mi respuesta.",
+      "Te entrego las palabras que aún me pesan."
+    ],
+    [
+      "Ayúdame a atender lo que vuelve a doler.",
+      "Dame paciencia para seguir cuidándolo mañana."
+    ],
+    [
+      "Dame humildad para reconocer hasta dónde llego.",
+      "Gracias por quienes pudieron continuar cuando tuve que parar."
+    ],
+    [
+      "Abre mis ojos a lo que contradice mi opinión.",
+      "Déjame reposar sin tener que resolver cada desacuerdo."
+    ],
+    [
+      "Sostén el bien que decidí en un momento difícil.",
+      "Recuérdame mañana por qué elegí ese camino."
+    ]
+  ],
+  "Bo": [
+    [
+      "Acompáñame al entrar en esa conversación.",
+      "Te confío la respuesta que quedó fuera de mis manos."
+    ],
+    [
+      "Hazme ver a quienes están aquí conmigo.",
+      "Gracias por quien acercó una luz en mi oscuridad."
+    ],
+    [
+      "Dame libertad para dejar una costumbre que daña.",
+      "Ayúdame a empezar mañana con esa misma libertad."
+    ],
+    [
+      "Bendice las horas que hoy puedo disponer.",
+      "Gracias por el rato que elegí dedicar a mi familia."
+    ],
+    [
+      "Ayúdame a explicar con cariño nuestras costumbres.",
+      "Guarda las preguntas de quienes están aprendiendo."
+    ],
+    [
+      "Bendice la mesa que preparamos de prisa.",
+      "Cuida a quienes han tenido que salir llevando poco."
+    ],
+    [
+      "Pon en mi memoria una historia de libertad.",
+      "Gracias por quienes contaron su historia a los más pequeños."
+    ]
+  ],
+  "Beshalaj": [
+    [
+      "Acompáñanos aunque el camino dé un rodeo.",
+      "Gracias por el refugio que encontramos en el trayecto."
+    ],
+    [
+      "Dame calma para decidir aun con miedo.",
+      "Recibe lo que hoy me asustó."
+    ],
+    [
+      "Muéstrame el siguiente paso que puedo dar.",
+      "Gracias por la mano que crucé sin soltar."
+    ],
+    [
+      "Enséñame a cantar después de la dificultad.",
+      "Que el bien recibido siga vivo en mi memoria."
+    ],
+    [
+      "Ayúdame a recordar el pasado con verdad.",
+      "Gracias por la libertad que estoy aprendiendo a vivir."
+    ],
+    [
+      "Dame gratitud por el pan de hoy.",
+      "Enséñame a descansar cuando ya tengo suficiente."
+    ],
+    [
+      "Dame sencillez para decir que estoy cansado.",
+      "Bendice a quien sostuvo mis brazos hoy."
+    ]
+  ],
+  "Yitro": [
+    [
+      "Abre mis oídos a un consejo oportuno.",
+      "Gracias por la palabra que pude poner en práctica."
+    ],
+    [
+      "Enséñame a compartir la carga.",
+      "Bendice a quien hoy tomó una parte del trabajo."
+    ],
+    [
+      "Dame humildad para aprender de otro.",
+      "Guarda en mí el consejo que todavía estoy pensando."
+    ],
+    [
+      "Que mis decisiones hagan visible lo que amo.",
+      "Gracias por la ocasión de actuar con bondad."
+    ],
+    [
+      "Enséñame a preparar un lugar con respeto.",
+      "Te confío lo que hoy supe esperar."
+    ],
+    [
+      "Dame sabiduría para usar mi libertad.",
+      "Recibe mis elecciones y ayúdame a reparar sus efectos."
+    ],
+    [
+      "Hazme paciente con quien está asustado.",
+      "Que mi casa sea esta noche un lugar de calma."
+    ]
+  ],
+  "Mishpatim": [
+    [
+      "Ayúdame a respetar la libertad de quien depende de mí.",
+      "Te confío el espacio que hoy aprendí a dar."
+    ],
+    [
+      "Dame voluntad para reparar lo que dañé.",
+      "Guarda a la persona que espera mi reparación."
+    ],
+    [
+      "Haz generosa mi ayuda y libres mis manos.",
+      "Gracias por el bien que pude dar sin cobrarlo después."
+    ],
+    [
+      "Ayúdame a detenerme por alguien con quien discutí.",
+      "Dale descanso a quien hoy me costó tratar con justicia."
+    ],
+    [
+      "Recuérdame lo que sentí al llegar a un lugar extraño.",
+      "Cuida a quien todavía busca dónde pertenecer."
+    ],
+    [
+      "Haz de mi trabajo sencillo un servicio.",
+      "Gracias por los pequeños cuidados de esta jornada."
+    ],
+    [
+      "Enséñame a cumplir y a seguir aprendiendo.",
+      "Déjame escuchar mañana lo que hoy se me escapó."
+    ]
+  ],
+  "Teruma": [
+    [
+      "Dame alegría al ofrecer lo que tengo.",
+      "Gracias por el bien que otros harán con lo que entregué."
+    ],
+    [
+      "Dame claridad para admitir lo que ignoro.",
+      "Bendice a quien se tomó tiempo para explicarme."
+    ],
+    [
+      "Ayúdanos a trabajar juntos con nuestras diferencias.",
+      "Cuida el vínculo que hoy elegimos sostener."
+    ],
+    [
+      "Muéstrame dónde empezar con lo que tengo a mano.",
+      "Gracias por la primera pieza que pudimos colocar."
+    ],
+    [
+      "Guarda mi lengua ante lo que me confiaron.",
+      "Cuida la intimidad de quienes abrieron su corazón."
+    ],
+    [
+      "Dame libertad para soltar lo que ya cumplió su tiempo.",
+      "Recibe mi gratitud por lo que hoy dejé atrás."
+    ],
+    [
+      "Ayúdame a hacer un lugar para quien llega.",
+      "Bendice a quien esta noche pudo sentirse en casa."
+    ]
+  ],
+  "Tetzave": [
+    [
+      "Recuérdame cuidar la luz que otro dejó encendida.",
+      "Gracias por el relevo que permite a alguien descansar."
+    ],
+    [
+      "Pon cerca de mi corazón a quienes represento.",
+      "Recibe uno por uno los nombres que llevo conmigo."
+    ],
+    [
+      "Dame delicadeza para entrar en el espacio ajeno.",
+      "Gracias por quien me recibió y me abrió su puerta."
+    ],
+    [
+      "Prepárame para la responsabilidad que me han confiado.",
+      "Que descanse también quien hoy tuvo que guiar."
+    ],
+    [
+      "Dame memoria para cumplir la ayuda que ofrecí.",
+      "Recuérdame volver donde di mi palabra."
+    ],
+    [
+      "Acompaña el primer gesto de mi mañana.",
+      "Gracias por este pequeño hábito que me acerca a ti."
+    ],
+    [
+      "Hazme atento a quien necesite una silla en mi mesa.",
+      "Bendice a quien hoy encontró aquí un rato de descanso."
+    ]
+  ]
+};
 const oracionesMiketz = [
   [
     "Gracias por este amanecer, aun mientras espero. Dame ánimo para vivir lo que sí está a mi alcance.",
@@ -11406,19 +11948,35 @@ function renderRamak(scrollToChooser=false){
   const pi=RAMAK_DATA.parashot.findIndex(x=>x.parasha===p.parasha);
   $('ramakContentCount').textContent = RAMAK_DATA.parashot.length + ' PARASHOT · ' + RAMAK_DATA.parashot.reduce((count, item) => count + item.caminos.length, 0) + ' CAMINOS';
   $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} · CICLO ANUAL`;
-  const oraciones = ({ Vayeshev: oracionesVayeshev, Miketz: oracionesMiketz })[p.parasha]?.[c.dia - 1];
+  const oraciones = ({ Vayeshev: oracionesVayeshev, Miketz: oracionesMiketz }[p.parasha] || oracionesDelCiclo[p.parasha])?.[c.dia - 1];
   $('oracionDespertar').textContent = 'Creador de todo, ' + (oraciones?.[0] || 'Gracias por devolverme el alma. Gracias por este nuevo día.').replace(/^./, letra => letra.toLowerCase());
   $('oracionDescanso').textContent = 'Creador de todo, ' + (oraciones?.[1] || 'Gracias por el día que termina. En tus manos dejo lo que quedó pendiente. Shalom.').replace(/^./, letra => letra.toLowerCase());
   $('inicioTitulo').textContent = c.titulo;
   $('inicioMeta').textContent = [p.parasha, 'Día ' + c.dia, c.sefira].join(' · ');
   $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
   const lectura = document.getElementById('devocional-' + p.parasha + '-' + c.dia);
-  $('inicioDevocional').disabled = !lectura;
-  $('inicioDevocionalTitulo').textContent = lectura?.content.querySelector('h2')?.textContent || 'Lectura pendiente para este día';
   const devocional = $('caminoDevocional');
   devocional.replaceChildren();
-  if (lectura) devocional.append(lectura.content.cloneNode(true));
-  else if (caminoScreen.dataset.caminoView === 'devocional') setCaminoView('inicio', false);
+  if (lectura) {
+    devocional.append(lectura.content.cloneNode(true));
+  } else if (oracionesDelCiclo[p.parasha]) {
+    const maestros = ['rambam', 'ramak', 'ramjal', 'rabiNajman'];
+    const voces = maestros.map(nombre => c.voces[nombre]).filter(voz => voz?.texto && voz.fuente);
+    const voz = voces[(Number(c.dia) - 1) % voces.length];
+    const segunda = voces[Number(c.dia) % voces.length];
+    devocional.innerHTML = `<header><small>Devocional Dérej · ${esc(p.parasha)} · Día ${Number(c.dia)}</small>
+      <h2>${esc(c.titulo)}</h2><p>${esc(biblicalRefEs(c.aliyaRange))}</p></header>
+      <h3>La escena de hoy</h3><p>${esc(resumenesPorAliya[c.aliyaRange])}</p>
+      <h3>${esc(c.pasuk.ref)}</h3><blockquote><span lang="he" dir="rtl">${esc(c.pasuk.hebreo)}</span>
+      ${c.pasuk.trans ? '<p><em>' + esc(c.pasuk.trans) + '</em></p>' : ''}
+      <p>${esc(c.pasuk.es)}</p></blockquote>
+      <h3>Una voz de los sabios</h3><p>${esc(voz.base || voz.texto)}</p><small>${esc(voz.fuente)}</small>
+      <h3>Lectura Dérej</h3><p>${esc(voz.base ? voz.texto : segunda.texto)}</p>
+      <small>${esc(voz.base ? voz.fuente : segunda.fuente)} · Lectura editorial</small>`;
+  }
+  $('inicioDevocional').disabled = !devocional.childElementCount;
+  $('inicioDevocionalTitulo').textContent = devocional.querySelector('h2')?.textContent || 'Lectura pendiente para este día';
+  if (!devocional.childElementCount && caminoScreen.dataset.caminoView === 'devocional') setCaminoView('inicio', false);
   $('resumenMeta').textContent = p.parasha + ' · Aliyá ' + c.aliya + ' · ' + biblicalRefEs(c.aliyaRange);
   $('resumenTexto').textContent = resumenesPorAliya[c.aliyaRange] || 'El resumen de esta lectura está en preparación.';
   renderWeeklySummary(p);
