@@ -7850,6 +7850,36 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#ramakCatalog [data-ramak-parasha]'))$('ramakCatalog').open=false;
 });
 const RAMAK_WEEKDAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Shabat"];
+const oracionesMiketz = [
+  [
+    "Gracias por este amanecer, aun mientras espero. Dame ánimo para vivir lo que sí está a mi alcance.",
+    "Tú sabes cuánto ha durado esta espera. Esta noche puedo dejar el teléfono sobre la mesa y descansar."
+  ],
+  [
+    "Dame ojos para ver lo que habrá de faltar mañana y generosidad para compartir lo que hoy abunda.",
+    "Gracias por el alimento que alcanzó hoy. Cuida esta noche a quienes aún esperan sentarse a la mesa."
+  ],
+  [
+    "Dame humildad para aprender de quien conoce esta tarea desde antes que yo.",
+    "Gracias por quienes me enseñaron hoy algo de su oficio. Que mañana recuerde sus nombres y su consejo."
+  ],
+  [
+    "Acompaña a mi familia con sus cercanías y sus ausencias. Dame delicadeza al pronunciar los nombres queridos.",
+    "Recibe el nombre que hoy eché de menos. Gracias por el recuerdo que pude compartir y por quien lo escuchó."
+  ],
+  [
+    "Que mis promesas de hoy quepan de verdad en mi tiempo y en mis fuerzas.",
+    "Recuérdame a quien cuenta conmigo mañana. Gracias por quienes tantas veces cumplieron conmigo."
+  ],
+  [
+    "Concédeme curiosidad para conocer de nuevo a quienes creo conocer de memoria.",
+    "Gracias por lo que hoy descubrí al escuchar a alguien querido. Guarda su vida también allí donde yo no alcanzo a verla."
+  ],
+  [
+    "Creador de todo, aquí está lo que siento al comenzar el día. Dame palabras cuando las necesite y silencio cuando me haga bien.",
+    "Gracias por el lugar donde pude bajar la guardia. En tus manos dejo lo que todavía me conmueve."
+  ]
+];
 const oracionesVayeshev = [
   [
     "Gracias por este nuevo día y por los dones de quienes me rodean. Ayúdame a alegrarme cuando a otro le vaya bien.",
@@ -11376,7 +11406,7 @@ function renderRamak(scrollToChooser=false){
   const pi=RAMAK_DATA.parashot.findIndex(x=>x.parasha===p.parasha);
   $('ramakContentCount').textContent = RAMAK_DATA.parashot.length + ' PARASHOT · ' + RAMAK_DATA.parashot.reduce((count, item) => count + item.caminos.length, 0) + ' CAMINOS';
   $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} · CICLO ANUAL`;
-  const oraciones = p.parasha === 'Vayeshev' ? oracionesVayeshev[c.dia - 1] : null;
+  const oraciones = ({ Vayeshev: oracionesVayeshev, Miketz: oracionesMiketz })[p.parasha]?.[c.dia - 1];
   $('oracionDespertar').textContent = 'Creador de todo, ' + (oraciones?.[0] || 'Gracias por devolverme el alma. Gracias por este nuevo día.').replace(/^./, letra => letra.toLowerCase());
   $('oracionDescanso').textContent = 'Creador de todo, ' + (oraciones?.[1] || 'Gracias por el día que termina. En tus manos dejo lo que quedó pendiente. Shalom.').replace(/^./, letra => letra.toLowerCase());
   $('inicioTitulo').textContent = c.titulo;
