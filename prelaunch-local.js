@@ -4264,7 +4264,7 @@ function prepareCaminoShell(){
         <h2 id="inicioTitulo" tabindex="-1">Camino de hoy</h2>
       </header>
       <h2 class="ramakSectionLabel">Al despertar</h2>
-      <details class="momentoTexto"><summary>Agradecer el nuevo día</summary><p>Creador de todo, gracias por devolverme el alma. Gracias por este nuevo día.</p><p><a href="https://es.chabad.org/library/article_cdo/aid/2420270/" target="_blank" rel="noopener">Conocer Modé Aní · Jabad en español</a></p></details>
+      <details class="momentoTexto"><summary>Oración al despertar</summary><p id="oracionDespertar">Creador de todo, gracias por devolverme el alma. Gracias por este nuevo día.</p><p><a href="https://es.chabad.org/library/article_cdo/aid/2420270/" target="_blank" rel="noopener">Conocer Modé Aní · Jabad en español</a></p></details>
       <h2 class="ramakSectionLabel">Por la mañana</h2>
       <nav class="ramakDoorGrid" aria-label="Opciones del día">
         <button type="button" data-camino-go="resumen"><b>Resumen del día</b><span id="inicioAliya">La aliyá del día</span></button>
@@ -4276,10 +4276,10 @@ function prepareCaminoShell(){
       </nav>
       <h2 class="ramakSectionLabel">Por la tarde</h2>
       <nav class="ramakDoorGrid" aria-label="Por la tarde">
-        <button type="button" data-camino-go="oracion"><b>Oración</b><span>Hablar con el Creador de todo</span></button>
+        <button type="button" data-camino-go="oracion"><b>Oración de la tarde</b><span>Hablar con el Creador de todo</span></button>
       </nav>
       <h2 class="ramakSectionLabel">Al acostarme</h2>
-      <details class="momentoTexto"><summary>Cerrar el día</summary><p>Trae a la memoria el rostro de alguien con quien compartiste hoy.</p><p>Creador de todo, gracias por quien hoy me escuchó. En tus manos dejo este día. Shalom.</p><p><a href="https://es.chabad.org/library/article_cdo/aid/1591794/" target="_blank" rel="noopener">El sentido del Shemá · Jabad en español</a></p></details>
+      <details class="momentoTexto"><summary>Oración al acostarme</summary><p>Trae a la memoria el rostro de alguien con quien compartiste hoy.</p><p id="oracionDescanso">Creador de todo, gracias por quien hoy me escuchó. En tus manos dejo este día. Shalom.</p><p><a href="https://es.chabad.org/library/article_cdo/aid/1591794/" target="_blank" rel="noopener">El sentido del Shemá · Jabad en español</a></p></details>
       <button class="abrirNoche" type="button" data-noche>Acompañamiento durante la noche</button>
       <h2 class="ramakSectionLabel">Ir más allá</h2>
       <nav class="ramakDoorGrid ramakBeyond" aria-label="Estudio y camino personal">
@@ -7850,6 +7850,36 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#ramakCatalog [data-ramak-parasha]'))$('ramakCatalog').open=false;
 });
 const RAMAK_WEEKDAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Shabat"];
+const oracionesVayeshev = [
+  [
+    "Gracias por este nuevo día y por los dones de quienes me rodean. Ayúdame a alegrarme cuando a otro le vaya bien.",
+    "Hoy recordé algo bueno que recibió otra persona. Bendícela y enséñame a reconocer también el bien que llegó a mi casa."
+  ],
+  [
+    "Gracias por quienes me llaman por mi nombre. Dame oídos atentos cuando alguien me diga que necesita hablar.",
+    "Gracias por la conversación que pude tener. Si alguien quedó esperando, ayúdame a volver mañana con tiempo para escuchar."
+  ],
+  [
+    "Dame valor para cuidar con mis palabras a quien hoy esté ausente.",
+    "Te confío a quien hoy se sintió solo. Si guardé silencio cuando podía ayudar, muéstrame mañana cómo acercarme."
+  ],
+  [
+    "Cuando me equivoque, dame sencillez para admitirlo y escuchar a quien afecté.",
+    "Tú conoces lo que hoy intenté reparar. Ayúdame a respetar el tiempo de la otra persona y a cumplir lo que prometí."
+  ],
+  [
+    "Gracias por lo que hoy queda a mi cuidado. Ayúdame a tratar con cariño lo que alguien me ha confiado.",
+    "Gracias por las manos que hoy trabajaron junto a las mías. Cuida a quienes siguen de turno mientras yo descanso."
+  ],
+  [
+    "Ayúdame a reconocer mis límites y a pedir compañía si algo me inquieta.",
+    "Tú conoces lo que me costó sostener hoy. Acerca a mi vida personas de confianza. Por esta noche, en tus manos dejo lo que pesa."
+  ],
+  [
+    "Acompáñame en lo que sigo esperando. Dame atención para notar a quien también necesita compañía.",
+    "Aún hay noticias que no han llegado. Gracias por quienes se acuerdan de mí. En esta espera, concédeme una noche de paz."
+  ]
+];
 function renderDayStrip(p,c){
   const host=$('ramakDayStrip');
   host.innerHTML=Array.from({length:7},(_,i)=>{
@@ -11346,6 +11376,9 @@ function renderRamak(scrollToChooser=false){
   const pi=RAMAK_DATA.parashot.findIndex(x=>x.parasha===p.parasha);
   $('ramakContentCount').textContent = RAMAK_DATA.parashot.length + ' PARASHOT · ' + RAMAK_DATA.parashot.reduce((count, item) => count + item.caminos.length, 0) + ' CAMINOS';
   $('ramakWeekIndex').textContent=`PARASHÁ ${String(pi+1).padStart(2,'0')} · CICLO ANUAL`;
+  const oraciones = p.parasha === 'Vayeshev' ? oracionesVayeshev[c.dia - 1] : null;
+  $('oracionDespertar').textContent = 'Creador de todo, ' + (oraciones?.[0] || 'Gracias por devolverme el alma. Gracias por este nuevo día.').replace(/^./, letra => letra.toLowerCase());
+  $('oracionDescanso').textContent = 'Creador de todo, ' + (oraciones?.[1] || 'Gracias por el día que termina. En tus manos dejo lo que quedó pendiente. Shalom.').replace(/^./, letra => letra.toLowerCase());
   $('inicioTitulo').textContent = c.titulo;
   $('inicioMeta').textContent = [p.parasha, 'Día ' + c.dia, c.sefira].join(' · ');
   $('inicioAliya').textContent = 'Aliyá ' + c.aliya + ' de ' + p.parasha;
