@@ -4258,6 +4258,7 @@ function prepareCaminoShell(){
       <nav class="ramakDoorGrid" aria-label="Lectura y resumen semanal">
         <button type="button" data-camino-go="lectura"><b>Lectura completa</b><span>Las siete aliyot dentro de Dérej</span></button>
         <button type="button" data-camino-go="semana"><b>Resumen de la parashá</b><span>Comprender la semana</span></button>
+        <div id="haftaraSemanal" hidden><b>Haftará</b><span></span></div>
       </nav>
       <header class="inicioEscena">
         <small id="inicioMeta"></small>
@@ -11984,6 +11985,8 @@ function renderRamak(scrollToChooser=false){
   $('ramakParashaTitle').textContent=p.parasha;
   $('ramakPrinciple').textContent=p.principio||'Encuentros Diarios';
   $('ramakTorahRef').textContent=p.ref?`Torá · ${biblicalRefEs(p.ref)}`:'';
+  $('haftaraSemanal').hidden = !p.haftarah;
+  $('haftaraSemanal').querySelector('span').textContent = p.haftarah ? biblicalRefEs(p.haftarah) : '';
   $('ramakHaftarahRef').textContent=p.haftarah?`Haftará · ${biblicalRefEs(p.haftarah)}`:'';
   $('diaVersiculos').innerHTML = textoAliya(c);
   const semana = $('semanaLectura');
@@ -41328,7 +41331,7 @@ loadRamak();
 
   function skip(node){
     const p=node.parentElement;
-    return !p || !!p.closest('script,style,textarea,input,option,.derejTermWrap,.derejGlossSheet,.ramakGlossSheet,.derejFeedbackModal,.derejRadioFloat,.ramakTitleLine,.ramakHebrew,[contenteditable="true"]');
+    return !p || !!p.closest('script,style,textarea,input,option,#caminoInicio nav,#caminoInicio .ramakRefs,.derejTermWrap,.derejGlossSheet,.ramakGlossSheet,.derejFeedbackModal,.derejRadioFloat,.ramakTitleLine,.ramakHebrew,[contenteditable="true"]');
   }
   function annotate(node){
     if(skip(node)||!node.nodeValue?.trim()) return;
