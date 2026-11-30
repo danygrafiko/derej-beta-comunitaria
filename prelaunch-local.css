@@ -496,3 +496,12 @@
 #caminoInicio nav button[data-camino-go="devocional"] {--door-art:url('assets/shabat-evening-v21.webp')}
 #caminoInicio nav button:disabled {opacity:1;background:#e7e3d8;border-style:dashed}
 @media (min-width:740px) {#caminoInicio nav.ramakDoorGrid {grid-template-columns:repeat(2,minmax(0,1fr));margin-inline-end:0}}
+
+.momentoTexto,#nocheDerej {border:1px solid #ac9975;border-radius:14px;padding:1rem;color:#293e30;background:#fff9ed}
+.momentoTexto summary,#nocheDerej summary {cursor:pointer;font:1.15rem/1.5 Georgia,serif}
+#caminoInicio .momentoTexto p {font:1rem/1.55 Georgia,serif}
+.momentoTexto a {color:#314e39}
+#caminoInicio button.abrirNoche,.abrirNoche,#nocheDerej button {padding:.7rem 1rem;background:#24362c;color:#fff4da;border:1px solid #b19a71;border-radius:12px;margin:.6rem 0;cursor:pointer}
+#nocheDerej {width:min(90vw,28rem);box-sizing:border-box;background:#17271f;color:#f2e6cd;line-height:1.6}
+#nocheDerej::backdrop {background:#101912db}
+#nocheDerej details {border-top:1px solid #827755;padding:.75rem 0}

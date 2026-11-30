@@ -73,7 +73,7 @@ window.DerejOraciones = {
   },
   "Vayeshev": {
     "1": "Gracias por lo que he recibido. Cuando me descubra comparándome con alguien, ayúdame a recordar mi propio valor y a alegrarme por el bien de esa persona. Que mis dones se conviertan en servicio y no en motivo de superioridad.",
-    "2": "Quiero responder con generosidad cuando alguien necesita mi ayuda. Dame claridad para preguntar lo necesario y libertad para reconocer mis límites. Cuida también a quienes hoy reciben tareas difíciles.",
+    "2": "Hoy me ha costado prestar atención. Ayúdame a escuchar con paciencia a la próxima persona que se acerque. Si dejé una conversación pendiente, dame humildad para volver.",
     "3": "Que la prisa y mi conveniencia no me hagan olvidar a quien vivirá las consecuencias de mis decisiones. Ayúdame a escuchar con respeto y a reconocer la dignidad de cada persona. Acompaña a quienes hoy no pueden hacerse oír.",
     "4": "Dame humildad para reconocer mis errores sin trasladar la culpa. Que mis palabras ayuden a reparar el daño que causé, sin exigir perdón ni una respuesta inmediata. Ayúdame a respetar los tiempos de quien fue afectado.",
     "5": "Gracias por las responsabilidades que puedo asumir y por quienes confían en mí. Enséñame a cumplir lo acordado con humildad, también cuando nadie está mirando. Que nunca confunda el servicio con aceptar un trato injusto.",

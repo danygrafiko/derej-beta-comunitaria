@@ -1,7 +1,7 @@
 /* DÉREJ v2.5.2 · UX móvil · Caminos Diarios */
 const screens=[...document.querySelectorAll('[data-screen]')];
 const $=id=>document.getElementById(id);
-const RAMAK_URL='content/caminos-ramak-v25.json?v=vayeshev-modelo-1';
+const RAMAK_URL='content/caminos-ramak-v25.json?v=jornada-1';
 const BIBLICAL_BOOK_ES={
   'Bereshit':'Génesis',
   'Shemot':'Éxodo',
@@ -4263,13 +4263,24 @@ function prepareCaminoShell(){
         <small id="inicioMeta"></small>
         <h2 id="inicioTitulo" tabindex="-1">Camino de hoy</h2>
       </header>
-      <h2 class="ramakSectionLabel">El Camino diario</h2>
+      <h2 class="ramakSectionLabel">Al despertar</h2>
+      <details class="momentoTexto"><summary>Agradecer el nuevo día</summary><p>Creador de todo, gracias por devolverme el alma. Gracias por este nuevo día.</p><p><a href="https://es.chabad.org/library/article_cdo/aid/2420270/" target="_blank" rel="noopener">Conocer Modé Aní · Jabad en español</a></p></details>
+      <h2 class="ramakSectionLabel">Por la mañana</h2>
       <nav class="ramakDoorGrid" aria-label="Opciones del día">
         <button type="button" data-camino-go="resumen"><b>Resumen del día</b><span id="inicioAliya">La aliyá del día</span></button>
-        <button type="button" id="inicioDevocional" data-camino-go="devocional" disabled><b>Devocional</b><span id="inicioDevocionalTitulo">Lectura pendiente</span></button>
+        <button type="button" id="inicioDevocional" data-camino-go="devocional" disabled><b>Leer el devocional completo</b><span id="inicioDevocionalTitulo">Lectura pendiente</span></button>
+      </nav>
+      <h2 class="ramakSectionLabel">Durante el día</h2>
+      <nav class="ramakDoorGrid" aria-label="Durante el día">
         <button type="button" data-camino-go="encuentro"><b>Reflexión</b><span>Encuentro, práctica y llevar</span></button>
+      </nav>
+      <h2 class="ramakSectionLabel">Por la tarde</h2>
+      <nav class="ramakDoorGrid" aria-label="Por la tarde">
         <button type="button" data-camino-go="oracion"><b>Oración</b><span>Hablar con el Creador de todo</span></button>
       </nav>
+      <h2 class="ramakSectionLabel">Al acostarme</h2>
+      <details class="momentoTexto"><summary>Cerrar el día</summary><p>Trae a la memoria el rostro de alguien con quien compartiste hoy.</p><p>Creador de todo, gracias por quien hoy me escuchó. En tus manos dejo este día. Shalom.</p><p><a href="https://es.chabad.org/library/article_cdo/aid/1591794/" target="_blank" rel="noopener">El sentido del Shemá · Jabad en español</a></p></details>
+      <button class="abrirNoche" type="button" data-noche>Acompañamiento durante la noche</button>
       <h2 class="ramakSectionLabel">Ir más allá</h2>
       <nav class="ramakDoorGrid ramakBeyond" aria-label="Estudio y camino personal">
         <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>Raíces, fuentes y voces de los sabios</span></button>
