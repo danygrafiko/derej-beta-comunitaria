@@ -27,8 +27,8 @@
       if(m==='Tishri'&&n===15)push('sucot','Sucot',s,7,`15–21 de Tishrei · ${hy}`,'Siete días. Sheminí Atzéret y Simjat Torá tienen sus propias fechas.');
       if(m==='Tishri'&&n===22)push('shemini-atzeret',israel?'Sheminí Atzéret · Simjat Torá':'Sheminí Atzéret',s,1,`22 de Tishrei · ${hy}`,'Celebración posterior a Sucot.');
       if(!israel&&m==='Tishri'&&n===23)push('simjat-tora','Simjat Torá',s,1,`23 de Tishrei · ${hy}`);
-      if(m==='Kislev'&&n===25)push('januca','Janucá',s,8,`25 de Kislev · ${hy} · ocho días`,'La primera vela corresponde a la noche de inicio.','januca-purim');
-      if(/^Adar/.test(m)&&m!=='Adar I'&&n===14)push('purim','Purim',s,1,`14 de ${monthEs[m]||m} · ${hy}`,'En Jerusalén y otras ciudades amuralladas corresponde Shushán Purim: del atardecer del '+format(s)+' al anochecer del '+format(add(s,1))+'.','januca-purim');
+      if(m==='Kislev'&&n===25)push('januca','Jánuca',s,8,`25 de Kislev · ${hy} · ocho días`,'La primera vela corresponde a la noche de inicio.');
+      if(/^Adar/.test(m)&&m!=='Adar I'&&n===14)push('purim','Purim',s,1,`14 de ${monthEs[m]||m} · ${hy}`,'En Jerusalén y otras ciudades amuralladas corresponde Shushán Purim: del atardecer del '+format(s)+' al anochecer del '+format(add(s,1))+'.');
       // Un mes de 30 días comienza Rosh Jodesh el día 30 anterior y continúa el día 1.
       if(n===30||n===1){
         const prev=parts(new Date(t-DAY)), next=parts(new Date(t+DAY));
@@ -73,7 +73,7 @@
       return `<section class="moedDetailDates" aria-label="Fechas de celebración"><h3>Cuándo · ${year} · ${region==='israel'?'Israel':'Diáspora'}</h3>${list.map(card).join('')}<p class="moedDateNote">Las prácticas de este recorrido son propuestas de estudio y reflexión. Su cantidad no indica la duración de la festividad.</p></section>`;
     }catch(_){return failure;}
   }
-  function compact(id){try{const a=events(year,region).filter(e=>e.gate===id);const e=a.find(e=>e.end>=today())||a[0];return e?`<span class="moedGateDate">${id==='januca-purim'?'Dos celebraciones · ':''}${e.title} · ${new Intl.DateTimeFormat('es-CL',{timeZone:'UTC',day:'numeric',month:'short'}).format(date(e.start))}<br>Inicio al atardecer · ${year}</span>`:'';}catch(_){return '';}}
+  function compact(id){try{const a=events(year,region).filter(e=>e.gate===id);const e=a.find(e=>e.end>=today())||a[0];return e?`<span class="moedGateDate">${e.title} · ${new Intl.DateTimeFormat('es-CL',{timeZone:'UTC',day:'numeric',month:'short'}).format(date(e.start))}<br>Inicio al atardecer · ${year}</span>`:'';}catch(_){return '';}}
   function update(field,value){if(field==='year'){const n=Number(value);if(Number.isInteger(n)&&n>=1900&&n<=2199)year=n;}if(field==='region'&&(value==='israel'||value==='diaspora')){region=value;try{root.localStorage?.setItem('derej_moed_region',region);}catch(_){}}}
   root.DerejMoedCalendar={events,format,state,annual,detail,compact,update};
   if(typeof module!=='undefined')module.exports=root.DerejMoedCalendar;
