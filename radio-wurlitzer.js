@@ -66,6 +66,7 @@ function trackArt(t,owner=playingPlaylist||current){return t?.embeddedArtwork?ar
 function fmt(s){return Number.isFinite(s)&&s>=0?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00'}
 function cover(img,url){if(!img)return;img.onerror=()=>{img.onerror=null;img.src=fallback};img.src=url||fallback}
 function description(p){
+ if(p.description)return p.description;
  if(p.id==='vayera-suite')return 'Siete movimientos sinfónicos para recorrer la hospitalidad, la compasión, la promesa y la escucha.';
  if(p.kind==='Meditación guiada')return 'Una pausa para contemplar cada aliyá y acercarnos al Creador de todo.';
  if(p.kind?.includes('Mediterránea'))return 'La historia de Vayerá en una atmósfera mediterránea de melodías y raíces.';
