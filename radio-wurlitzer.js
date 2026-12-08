@@ -191,7 +191,7 @@ function choose(id){
  try{localStorage.setItem('derej:rw:playlist',id)}catch{}
 }
 function available(){
- return playlists.filter(p=>filter==='todas'||(filter==='archivo'?!p.parasha:p.parasha===filter));
+ return playlists.filter(p=>filter==='todas'||(filter==='archivo'?!p.parasha:filter==='haftara'?p.kind==='Haftará narrada':p.parasha===filter));
 }
 function renderAlbums(){
  const list=available(),albums=$('rwAlbums');
