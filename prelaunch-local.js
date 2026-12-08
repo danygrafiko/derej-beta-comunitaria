@@ -25155,7 +25155,7 @@ loadRamak();
         <p class="moedTagline">${x.tag}</p>
         ${x.id==='januca'?`<p class="moedReading">${x.abierta}</p>`:''}
         ${window.DerejMoedCalendar?.detail(x.id)||''}
-        ${x.experiences?.length?experienceDoors(x):''}
+        ${x.experiences?.length && selectedTab!=='practica'?experienceDoors(x):''}
         <div class="moedTabs" role="group" aria-label="Maneras de conocer este tema">
           <button type="button" class="moedTab${selectedTab==='abierta'?' on':''}" data-moed-tab="abierta" aria-pressed="${selectedTab==='abierta'}">Conocer</button>
           <button type="button" class="moedTab${selectedTab==='profunda'?' on':''}" data-moed-tab="profunda" aria-pressed="${selectedTab==='profunda'}">Profundizar</button>
