@@ -4,6 +4,36 @@
   "updated_at": "2026-12-08",
   "playlists": [
     {
+      "id": "haftara-miketz",
+      "title": "La voz de los profetas — Haftará",
+      "kind": "Haftará narrada",
+      "parasha": "Miketz",
+      "artwork": "Haftara Miketz Narrada/Caratula/La voz de los profetas.png",
+      "description": "La voz de los profetas · Escuchar para despertar. Radioteatro musical de la Haftará especial de Jánuca y la Haftará habitual de Miketz.",
+      "tracks": [
+        {
+          "id": "haftara-januca-santuario",
+          "title": "La obra del Santuario · Haftará especial de Jánuca",
+          "scripture": "1 Reyes 7:40–50",
+          "path": "Haftara Miketz Narrada/MP3/Januca.Haftara Especial.La obra del Santuario.mp3",
+          "artist": "Danygrafiko",
+          "collection": "La voz de los profetas — Haftará",
+          "artwork": "Haftara Miketz Narrada/Caratula/La voz de los profetas.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "haftara-miketz-salomon",
+          "title": "El juicio de Salomón · Haftará de Miketz",
+          "scripture": "1 Reyes 3:15–4:1",
+          "path": "Haftara Miketz Narrada/MP3/Haftara.Miketz.El juicio de Salomon.mp3",
+          "artist": "Danygrafiko",
+          "collection": "La voz de los profetas — Haftará",
+          "artwork": "Haftara Miketz Narrada/Caratula/La voz de los profetas.png",
+          "ai_assisted": true
+        }
+      ]
+    },
+    {
       "id": "miketz-narrada",
       "title": "Parashat Miketz Narrada",
       "kind": "Radioteatro musical",
