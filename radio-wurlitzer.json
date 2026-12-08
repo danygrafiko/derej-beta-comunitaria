@@ -1,8 +1,117 @@
 {
   "schema_version": 2,
   "station": "Radio Dérej",
-  "updated_at": "2026-10-28",
+  "updated_at": "2026-12-08",
   "playlists": [
+    {
+      "id": "miketz-narrada",
+      "title": "Parashat Miketz Narrada",
+      "kind": "Radioteatro musical",
+      "parasha": "Miketz",
+      "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+      "description": "La Torá cobra voz. Radioteatro musical de Miketz. Edición en preparación: falta el Acto III de la quinta aliyá (Génesis 43:1–15).",
+      "tracks": [
+        {
+          "id": "miketz-narrada-1",
+          "title": "Los sueños del faraón",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": 1,
+          "scripture": "Génesis 41:1–14",
+          "path": "Parashat Miketz Narrada/MP3/1.Miketz.Los suenos del faraon.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-2",
+          "title": "Ante el trono de Egipto",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": 2,
+          "scripture": "Génesis 41:15–38",
+          "path": "Parashat Miketz Narrada/MP3/2.Miketz.Ante el trono de Egipto.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-3",
+          "title": "El gobernador de Egipto",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": 3,
+          "scripture": "Génesis 41:39–52",
+          "path": "Parashat Miketz Narrada/MP3/3.Miketz.El gobernador de Egipto.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-4",
+          "title": "Diez hermanos ante José",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": 4,
+          "scripture": "Génesis 41:53–42:18",
+          "path": "Parashat Miketz Narrada/MP3/4.Miketz.Diez hermanos ante Jose.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-5-1",
+          "title": "Acto I · La promesa de Judá",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": "5.1",
+          "scripture": "Génesis 42:19–28",
+          "path": "Parashat Miketz Narrada/MP3/5.1.Miketz.Acto I.La promesa de Juda.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-5-2",
+          "title": "Acto II · El dolor de Jacob",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": "5.2",
+          "scripture": "Génesis 42:29–38",
+          "path": "Parashat Miketz Narrada/MP3/5.2.Miketz.Acto II.El dolor de Jacob.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-6",
+          "title": "El regreso de Benjamín",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": 6,
+          "scripture": "Génesis 43:16–29",
+          "path": "Parashat Miketz Narrada/MP3/6.Miketz.El regreso de Benjamin.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-7-1",
+          "title": "Acto I · La copa de plata",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": "7.1",
+          "scripture": "Génesis 43:30–44:5",
+          "path": "Parashat Miketz Narrada/MP3/7.1.Miketz.Acto I.La copa de plata.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-7-2",
+          "title": "Acto II · La prueba",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": "7.2",
+          "scripture": "Génesis 44:6–17",
+          "path": "Parashat Miketz Narrada/MP3/7.2.Miketz.Acto II.La prueba.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        }
+      ]
+    },
     {
       "id": "vayera-meditacion",
       "title": "Vayerá · Meditación guiada",
