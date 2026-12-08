@@ -9,7 +9,7 @@
       "kind": "Radioteatro musical",
       "parasha": "Miketz",
       "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
-      "description": "La Torá cobra voz. Radioteatro musical de Miketz. Edición en preparación: falta el Acto III de la quinta aliyá (Génesis 43:1–15).",
+      "description": "La Torá cobra voz. Radioteatro musical de Miketz: siete aliyot en diez pistas, con narración, diálogos y música contemplativa.",
       "tracks": [
         {
           "id": "miketz-narrada-1",
@@ -74,6 +74,17 @@
           "aliyah": "5.2",
           "scripture": "Génesis 42:29–38",
           "path": "Parashat Miketz Narrada/MP3/5.2.Miketz.Acto II.El dolor de Jacob.mp3",
+          "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "miketz-narrada-5-3",
+          "title": "Acto III · La responsabilidad de Judá",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Miketz Narrada",
+          "aliyah": "5.3",
+          "scripture": "Génesis 43:1–15",
+          "path": "Parashat Miketz Narrada/MP3/5.3.Miketz-Acto III. La responsabilidad de Juda.mp3",
           "artwork": "Parashat Miketz Narrada/Caratula/Parashat Miketz Narrada.png",
           "ai_assisted": true
         },
