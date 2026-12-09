@@ -12,6 +12,18 @@
 #chapter-reader footer{padding:0 20px 20px;color:#5e5847}
 #chapter-links{display:flex;flex-wrap:wrap;gap:8px}
 [data-chapter]{min-height:44px;cursor:pointer}
+
+.reading-options{display:grid;gap:.55rem;padding:16px 20px;border-bottom:1px solid #ccc3ad}
+.reading-options select{width:100%;font:inherit;padding:.55em;background:#fffaf0;color:#233b30;border:1px solid #86795c;border-radius:6px}
+.reading-options label,.reading-options summary{font:600 .95rem/1.5 system-ui}
+#phonetic-option{align-content:center;min-height:44px}
+#chapter-text article{border-bottom:1px solid #d3cbb7;padding:14px 0}
+#chapter-text article p{margin:.35em 0}
+#chapter-text .verse-he{font:1.6rem/1.8 Georgia,serif;text-align:right}
+#chapter-text .verse-sound{color:#67512d;font:1.04rem/1.55 system-ui}
+#chapter-text .verse-ref{font:600 .83rem system-ui;color:#655c49}
+#chapter-reader[data-mode=es] :is(.verse-he,.verse-sound,#phonetic-option,#phonetic-help),
+#chapter-reader[data-mode=he] .verse-es,#chapter-reader[data-sound=off] .verse-sound{display:none}
 </style></head><body><header class="hero"><svg class="hero-art" viewBox="0 0 360 360" aria-hidden="true"><g fill="none" stroke="#e6c17c"><circle cx="180" cy="180" r="150" opacity=".35"/><circle cx="180" cy="180" r="120" opacity=".25"/><path d="M180 35 L180 325 M35 180 H325 M77 77 L283 283 M77 283 L283 77" opacity=".18"/><path d="M180 280 C130 248 95 220 96 169 C97 108 159 83 180 37 C201 83 263 108 264 169 C265 220 230 248 180 280Z" stroke-width="2"/><path d="M180 250 C144 223 145 196 180 145 C215 196 216 223 180 250Z" fill="#e6c17c" opacity=".5"/></g><g fill="#e6c17c"><circle cx="180" cy="20" r="4"/><circle cx="60" cy="105" r="3"/><circle cx="300" cy="105" r="3"/><circle cx="50" cy="260" r="3"/><circle cx="310" cy="260" r="3"/></g></svg><div class="wrap"><div class="hero-content"><a href="index.html?estudio=biblioteca" style="display:inline-block;position:relative;z-index:2;margin-bottom:18px;font-size:16px">← Volver a la Biblioteca</a><div class="brand">DÉREJ · הדרך</div><div class="eyebrow" style="margin-top:28px">Beit Midrash · Voces de los sabios · Estudio 01</div><h1>Yosef <span lang="he" dir="rtl">יוסף</span></h1><div class="subtitle">La luz de ser diferente</div><p>Del joven que cuenta sus sueños al hombre que interpreta los sueños de otros. Un recorrido por la Torá, la palabra, el liderazgo y la diversidad humana.</p><div class="metrics"><span><strong>6</strong> etapas</span><span><strong>4</strong> parashot</span><span><strong>30–40 min</strong> de encuentro sugerido</span></div></div></div></header>
 <main class="wrap"><nav class="nav" aria-label="Secciones de estudio"><button class="active" data-tab="camino" aria-pressed="true">01 · Camino</button><button data-tab="palabra">02 · La palabra</button><button data-tab="diversidad">03 · Neurodiversidad</button><button data-tab="sabios">04 · Sabios y sefirot</button><button data-tab="encuentro">05 · Encuentro</button><button data-tab="fuentes">06 · Fuentes</button></nav>
 <section class="pane" id="camino"><div class="eyebrow">01 / El texto</div><h2>Una vida en seis etapas</h2><p>Selecciona cada estación para distinguir el relato bíblico de las enseñanzas que podemos extraer de él.</p><div class="stages" aria-label="Etapas de la vida"></div><div id="stage-list"></div><blockquote class="quote">Su manera de ver el mundo no desaparece: encuentra nuevas formas de servir.</blockquote><div class="notice small">Lectura editorial Dérej. Las fortalezas descritas son interpretaciones de las acciones narradas; no son una evaluación psicológica del personaje.</div></section>
@@ -23,8 +35,13 @@
 <div class="actions" style="margin-bottom:30px"><button id="prev">← Anterior</button><button id="next">Siguiente →</button><button onclick="window.print()">Imprimir / guardar PDF</button></div></main><footer class="foot"><div class="wrap">DÉREJ · El Camino &nbsp; / &nbsp; Beit Midrash · Texto, yo y mundo<br>Una propuesta para estudiar, conversar y llevar a la vida. Shalom.</div></footer>
 <dialog id="chapter-reader" aria-labelledby="chapter-title">
 <header><h2 id="chapter-title"></h2><form method="dialog"><button autofocus>Volver al estudio</button></form></header>
-<div id="chapter-text"></div><footer>Reina-Valera 1909 · Dominio público</footer>
+<div class="reading-options"><label for="reading-language">Cómo quieres leer</label>
+<select id="reading-language"><option value="both">Hebreo y español</option><option value="he">Hebreo</option><option value="es">Español</option></select>
+<label id="phonetic-option"><input id="show-phonetic" type="checkbox" checked> Mostrar fonética</label>
+<details id="phonetic-help"><summary>Cómo leer la fonética</summary>La tilde señala la sílaba fuerte. Lee «j» como en «jardín», «sh» como al pedir silencio y «h» con una aspiración suave. La guía aproxima la pronunciación para estudiar.</details></div>
+<div id="chapter-text"></div><footer>Castellano: Reina-Valera 1909. Hebreo: Westminster Leningrad Codex, Open Scriptures Hebrew Bible (forma de lectura). Fonética orientativa de Dérej, generada con hebrew-transliteration.</footer>
 </dialog>
+<script src="content/yosef-hebreo.js?v=1"></script>
 <script src="content/tora-lecturas.js?v=1"></script>
 <script>
 const genesis = new Map();
@@ -37,6 +54,22 @@ for (const [reference, verses] of Object.entries(toraPorAliya)) {
   }
 }
 const reader = document.querySelector('#chapter-reader');
+const language = document.getElementById('reading-language');
+const phonetic = document.getElementById('show-phonetic');
+try {
+  const preference = JSON.parse(localStorage.getItem('derej.yosef.reader') || '{}');
+  if (['he', 'es', 'both'].includes(preference.mode)) language.value = preference.mode;
+  phonetic.checked = preference.sound !== false;
+} catch {}
+function applyReadingMode() {
+  reader.dataset.mode = language.value;
+  reader.dataset.sound = phonetic.checked ? 'on' : 'off';
+}
+applyReadingMode();
+reader.addEventListener('change', () => {
+  applyReadingMode();
+  try { localStorage.setItem('derej.yosef.reader', JSON.stringify({mode:language.value,sound:phonetic.checked})); } catch {}
+});
 document.addEventListener('click', event => {
   const trigger = event.target.closest('[data-chapter]');
   if (!trigger) return;
@@ -44,11 +77,21 @@ document.addEventListener('click', event => {
   const rows = Array.from(genesis.get(chapter)).sort((a,b) => a[0]-b[0]);
   document.querySelector('#chapter-title').textContent = 'Génesis ' + chapter;
   document.querySelector('#chapter-text').replaceChildren(...rows.map(([verse, words]) => {
-    const line = document.createElement('p');
-    const number = document.createElement('sup');
-    number.textContent = verse;
-    line.append(number, words);
-    return line;
+    const block = document.createElement('article');
+    const reference = document.createElement('span');
+    reference.className = 'verse-ref';
+    reference.textContent = chapter + ':' + verse;
+    block.append(reference);
+    const [he, sound] = hebreoYosef[chapter][verse - 1];
+    for (const [style, lang, value] of [['verse-he', 'he', he], ['verse-sound', 'es', sound], ['verse-es', 'es', words]]) {
+      const line = document.createElement('p');
+      line.className = style;
+      line.lang = lang;
+      line.dir = lang === 'he' ? 'rtl' : 'ltr';
+      line.textContent = value;
+      block.append(line);
+    }
+    return block;
   }));
   reader.showModal();
   reader.scrollTop = 0;
