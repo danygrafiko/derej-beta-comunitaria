@@ -8721,7 +8721,8 @@ function renderDayStrip(p,c){
 function renderRamakWeeklyReading(){
   const p=currentParasha(),host=$('semanaVersiculos');if(!p||!host)return;
   const complete=p.caminos.length===7&&p.caminos.every(c=>Array.isArray(toraPorAliya[c.aliyaRange])&&toraPorAliya[c.aliyaRange].length);
-  host.innerHTML='<div class="ramakReaderTools" aria-label="Tamaño del texto"><span>Letra</span><button type="button" data-reader-size="normal" aria-pressed="true">A</button><button type="button" data-reader-size="large" aria-pressed="false">A+</button><button type="button" data-reader-size="extra" aria-pressed="false">A++</button></div><p class="ramakReadingNotice">'+(complete?'Siete aliyot · Reina-Valera 1909 · numeración hebrea.':'Lectura en preparación: aún no están disponibles las siete aliyot.')+'</p>'+p.caminos.map(c=>'<section><h3>Aliyá '+esc(c.aliya)+' · '+esc(biblicalRefEs(c.aliyaRange))+'</h3>'+textoAliya(c)+'</section>').join('');
+  const bilingue=p.caminos.every(tieneHebreo);
+  host.innerHTML=(bilingue?'<div class="caminoBilingue">'+lecturaControles():'')+'<div class="ramakReaderTools" aria-label="Tamaño del texto"><span>Letra</span><button type="button" data-reader-size="normal" aria-pressed="true">A</button><button type="button" data-reader-size="large" aria-pressed="false">A+</button><button type="button" data-reader-size="extra" aria-pressed="false">A++</button></div><p class="ramakReadingNotice">'+(complete?'Siete aliyot · Reina-Valera 1909 · numeración hebrea.':'Lectura en preparación: aún no están disponibles las siete aliyot.')+'</p>'+p.caminos.map(c=>'<section><h3>Aliyá '+esc(c.aliya)+' · '+esc(biblicalRefEs(c.aliyaRange))+'</h3>'+textoAliya(c,!bilingue)+'</section>').join('')+(bilingue?'</div>':'');
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-reader-size]');if(!b)return;
@@ -9603,16 +9604,33 @@ function renderVoiceCard(raw,label,p,c){
     +(voice.atribucion?'<small>'+esc(voice.atribucion)+'</small>':'')+'</details></article>';
 }
 
-function textoAliya(c){
-  const rows = toraPorAliya[c.aliyaRange];
-  if (!rows) return '<p>Lectura pendiente.</p>';
+function tieneHebreo(c){
+  const filas=toraPorAliya[c.aliyaRange];
+  return /^Bereshit /.test(c.aliyaRange) && typeof hebreoYosef!=='undefined' && filas?.length && filas.every(([ch,v])=>hebreoYosef[ch]?.[v-1]);
+}
+function lecturaControles(){
+  return '<div class="caminoIdiomas"><label>Cómo quieres leer <select data-idioma><option value="both">Hebreo y español</option><option value="he">Hebreo</option><option value="es">Español</option></select></label><label><input type="checkbox" data-fonetica checked> Mostrar fonética</label></div>';
+}
+document.addEventListener('change',e=>{
+  if(!e.target.matches('[data-idioma],[data-fonetica]'))return;
+  const panel=e.target.closest('.caminoBilingue');
+  panel.dataset.idioma=panel.querySelector('[data-idioma]').value;
+  panel.dataset.sonido=panel.querySelector('[data-fonetica]').checked?'on':'off';
+});
+function textoAliya(c, controles=true){
+  const filas=toraPorAliya[c.aliyaRange];
+  if(!filas)return '<p>Lectura pendiente.</p>';
+  const bilingue=tieneHebreo(c);
   let chapter;
-  const paragraphs = rows.map(([ch, verse, text]) => {
-    const heading = chapter === ch ? '' : '<h4>Capítulo ' + ch + '</h4>';
-    chapter = ch;
-    return heading + '<p><sup>' + verse + '</sup> ' + esc(text) + '</p>';
-  });
-  return '<small>Reina-Valera 1909 · Numeración de la Torá</small>' + paragraphs.join('');
+  const contenido=filas.map(([ch,v,es])=>{
+    const titulo=chapter===ch?'':'<h4>Capítulo '+ch+'</h4>';
+    chapter=ch;
+    if(!bilingue)return titulo+'<p><sup>'+v+'</sup> '+esc(es)+'</p>';
+    const [he,voz]=hebreoYosef[ch][v-1];
+    return titulo+'<div class="caminoVerso"><small>'+ch+':'+v+'</small><p class="textoHe" lang="he" dir="rtl">'+esc(he)+'</p><p class="textoVoz">'+esc(voz)+'</p><p class="textoEs">'+esc(es)+'</p></div>';
+  }).join('');
+  const credito='<small>'+ (bilingue?'Hebreo WLC · Fonética orientativa Dérej · ':'')+'Español Reina-Valera 1909</small>';
+  return bilingue && controles?'<div class="caminoBilingue">'+lecturaControles()+credito+contenido+'</div>':credito+contenido;
 }
 
 function lecturaAliya(p,c){
