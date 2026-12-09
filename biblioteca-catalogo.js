@@ -3,10 +3,10 @@
  'use strict';
  const root=document.querySelector('.bibliotecaInner');if(!root)return;
  const intro=root.querySelector('.bibliotecaIntro');
- intro.innerHTML='<span>BIBLIOTECA · BEIT MIDRASH</span><h1 id="bibliotecaTitle" tabindex="-1">Cada lectura,<br>una puerta.</h1><p>Una biblioteca para comprender nuestras raíces, escuchar otras voces y llevar lo aprendido a la vida.</p>';
+ intro.innerHTML='<span>Beit Midrash · Casa de estudio</span><h1 id="bibliotecaTitle" tabindex="-1">Biblioteca</h1><p>Cada lectura, una puerta a nuestras raíces.</p>';
  const categories={todos:'Toda la biblioteca',texto:'Texto y tradición',voces:'Sabios y legado',raices:'Raíces y relatos',interior:'Vida interior'};
  const catalog=document.createElement('div');catalog.className='libCatalog';
- catalog.innerHTML='<div class="libTools"><label class="libSearch"><span>Buscar una lectura</span><input id="libSearch" type="search" placeholder="Salmos, meditación, Abraham…" autocomplete="off"></label><p class="libHint">Elige un tema.<br>Encuentra una pregunta.</p></div><div class="libFilters" role="group" aria-label="Temas de la biblioteca"></div><aside class="libResume" hidden><div><small>TU ÚLTIMA LECTURA ABIERTA</small><strong></strong></div><button type="button">Volver al estudio ↗</button></aside><div class="libResults"><h2>Explorar la colección</h2><span id="libCount" role="status"></span></div><div class="libGrid"></div><div class="libEmpty" hidden><h3>No encontramos esa lectura.</h3><p>Prueba con otro nombre o explora todos los temas.</p><button type="button">Ver toda la biblioteca</button></div>';
+ catalog.innerHTML='<aside class="libResume" hidden><div><small>Tu última lectura</small><strong></strong></div><button type="button">Retomar lectura →</button></aside><div class="libTools"><label class="libSearch"><span>Buscar una lectura</span><input id="libSearch" type="search" placeholder="Salmos, meditación, Abraham…" autocomplete="off"></label></div><div class="libFilters" role="group" aria-label="Temas de la biblioteca"></div><div class="libResults"><h2>Explorar la colección</h2><span id="libCount" role="status"></span></div><div class="libGrid"></div><div class="libEmpty" hidden><h3>No encontramos esa lectura.</h3><p>Prueba con otro nombre o explora todos los temas.</p><button type="button">Ver toda la biblioteca</button></div>';
  const conversation=root.querySelector('.dqLibraryEntry');if(conversation)conversation.after(catalog);else intro.after(catalog);
  const entries=[
  ['.yosefEntry','yosef','voces','Yosef · La luz de ser diferente','ESTUDIO · TORÁ Y NEURODIVERSIDAD','josé jose josef yosef soñador sueños faraón potifar vayeshev miketz vayigash vayejí yesod autismo tea tdah levine palabra fortalezas envidia januca'],
@@ -21,12 +21,12 @@
  ['[aria-labelledby="autoestimaEntryTitle"]','autoestima','interior','Autoestima y dignidad','ESTUDIO · SIETE DÍAS','cuidado valor personal prácticas']
  ];
  const grid=catalog.querySelector('.libGrid');
- const cards=entries.map(([selector,id,category,title,label,tags],i)=>{
+ const cards=entries.map(([selector,id,category,title,label,tags])=>{
   const el=root.querySelector(selector);if(!el)return null;
   el.classList.add('libCard');el.dataset.libId=id;el.dataset.libCategory=category;
   const heading=el.querySelector('h2');if(heading)heading.textContent=title;
   el.querySelectorAll('small,.npEyebrow,.thEntry>small,.prEyebrow,.vocHomeEntry>div>span,.aeEntry>div>span,.mdEntry>div>span').forEach(n=>n.hidden=true);
-  const top=document.createElement('div');top.className='libCardTop';const tag=document.createElement('span');tag.textContent=label;const num=document.createElement('span');num.textContent=String(i+1).padStart(2,'0');top.append(tag,num);el.prepend(top);
+  const top=document.createElement('div');top.className='libCardTop';const tag=document.createElement('span');tag.textContent=label;top.append(tag);el.prepend(top);
   grid.append(el);return {el,id,title,category,search:title+' '+tags+' '+(el.querySelector('p')?.textContent||'')};
  }).filter(Boolean);
  let category='todos';const input=catalog.querySelector('input');const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
