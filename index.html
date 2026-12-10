@@ -77,6 +77,14 @@
 </style>
 <style>
 .caminoIdiomas{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1rem 0}.caminoIdiomas label{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.caminoIdiomas select{font:inherit;min-height:44px}.caminoVerso{padding:1em 0;border-bottom:1px solid #b8ad94}.caminoVerso .textoHe{font-size:1.55em;line-height:1.8;text-align:right}.caminoVerso .textoVoz{font-style:italic}.caminoBilingue[data-idioma="es"] :is(.textoHe,.textoVoz,label:has([data-fonetica])),.caminoBilingue[data-idioma="he"] .textoEs,.caminoBilingue[data-sonido="off"] .textoVoz{display:none}
+</style><style>
+.caminoIdiomas,#chapter-reader .reading-options{box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px 18px;background:#f4efdf;color:#294432;border:1px solid #c6bda6;border-radius:12px;padding:16px;margin:12px 0 18px}
+#chapter-reader .reading-options{margin-inline:12px}
+.caminoIdiomas label:has(select),#chapter-reader .reading-options label:has(select){display:grid;gap:5px;align-content:start;font:600 .94rem/1.4 system-ui}
+.caminoIdiomas select,#chapter-reader .reading-options select{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:8px;border-radius:7px;border:1px solid #928974;background:#fffdf6;color:#263c2d;font:1rem system-ui}
+.caminoIdiomas label:has(input),#phonetic-option{min-height:44px;display:flex;align-items:center;gap:8px}
+#phonetic-help{grid-column:1/-1}
+.caminoBilingue[data-idioma="he"] .edicionES,#chapter-reader[data-mode="he"] .edicionES{display:none}
 </style></head>
 <body>
 <main class="appShell">
@@ -692,7 +700,7 @@
 <h3>Una voz de los sabios</h3><p>Rashi explica en 40:6 que la palabra hebrea que describe a los dos presos expresa tristeza. Ese pequeño detalle prepara la pregunta de Yosef en el versículo siguiente. Su atención empieza por algo que puede ver; para conocer el motivo, tendrá que escucharlos.</p><p><a href="https://www.chabad.org/library/bible_cdo/aid/8235/showrashi/true/" target="_blank" rel="noopener">Bereshit 40 con Rashi · Jabad (hebreo e inglés)</a></p>
 <h3>Que alguien se acuerde</h3><p>Más adelante, el propio Yosef pide al copero que se acuerde de él. Al terminar la semana, esa petición sigue sin respuesta. Podemos quedarnos con ambos momentos: quien supo escuchar también necesitaba que alguien recordara su nombre. A veces lo más valioso que recibe una persona que espera es una llamada en un día cualquiera, cuando se han acabado las novedades y todavía queda mucho por acompañar.</p><h3>Para guardar en el corazón</h3><p><em>Todavía me acuerdo de ti, aunque hoy no haya noticias.</em></p>
 </template>
-<script src="prelaunch-local.js?v=camino-lector-bilingue-1"></script>
+<script src="prelaunch-local.js?v=ediciones-2"></script>
 <script src="patio.js?v=6"></script>
 
 
