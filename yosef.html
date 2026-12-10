@@ -41,6 +41,14 @@ button.active{background:#324e3b;color:#fff9eb;border-color:#324e3b}
 textarea{background:#fffcf5}.pane h2,.stage h3{scroll-margin-top:14px}.card{border-radius:9px}
 }
 @media print{.entry-actions,.study-index{display:none}}
+</style><style>
+.caminoIdiomas,#chapter-reader .reading-options{box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px 18px;background:#f4efdf;color:#294432;border:1px solid #c6bda6;border-radius:12px;padding:16px;margin:12px 0 18px}
+#chapter-reader .reading-options{margin-inline:12px}
+.caminoIdiomas label:has(select),#chapter-reader .reading-options label:has(select){display:grid;gap:5px;align-content:start;font:600 .94rem/1.4 system-ui}
+.caminoIdiomas select,#chapter-reader .reading-options select{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:8px;border-radius:7px;border:1px solid #928974;background:#fffdf6;color:#263c2d;font:1rem system-ui}
+.caminoIdiomas label:has(input),#phonetic-option{min-height:44px;display:flex;align-items:center;gap:8px}
+#phonetic-help{grid-column:1/-1}
+.caminoBilingue[data-idioma="he"] .edicionES,#chapter-reader[data-mode="he"] .edicionES{display:none}
 </style></head><body><header class="hero"><div class="wrap"><div class="hero-content">
 <a class="back" href="index.html?estudio=biblioteca">← Biblioteca</a>
 <h1>Yosef <span lang="he" dir="rtl">יוסף</span></h1>
@@ -58,8 +66,8 @@ textarea{background:#fffcf5}.pane h2,.stage h3{scroll-margin-top:14px}.card{bord
 <div class="actions" style="margin-bottom:30px"><button id="prev">← Anterior</button><button id="next">Siguiente →</button><button onclick="window.print()">Imprimir / guardar PDF</button></div></main><footer class="foot"><div class="wrap">DÉREJ · El Camino &nbsp; / &nbsp; Beit Midrash · Texto, yo y mundo<br>Una propuesta para estudiar, conversar y llevar a la vida. Shalom.</div></footer>
 <dialog id="chapter-reader" aria-labelledby="chapter-title">
 <header><h2 id="chapter-title"></h2><form method="dialog"><button autofocus>Volver al estudio</button></form></header>
-<div class="reading-options"><label for="reading-language">Cómo quieres leer</label>
-<select id="reading-language"><option value="both">Hebreo y español</option><option value="he">Hebreo</option><option value="es">Español</option></select>
+<div class="reading-options"><label for="reading-language">Cómo quieres leer
+<select id="reading-language"><option value="both">Hebreo y español</option><option value="he">Hebreo</option><option value="es">Español</option></select></label><label class="edicionES">Traducción española<select aria-label="Traducción española"><option selected value="rv1909">Reina-Valera 1909</option><option disabled>Torat Emet · pendiente de autorización</option></select></label>
 <label id="phonetic-option"><input id="show-phonetic" type="checkbox" checked> Mostrar fonética</label>
 <details id="phonetic-help"><summary>Cómo leer la fonética</summary>La tilde señala la sílaba fuerte. Lee «j» como en «jardín», «sh» como al pedir silencio y «h» con una aspiración suave. La guía aproxima la pronunciación para estudiar.</details></div>
 <div id="chapter-text"></div><footer>Castellano: Reina-Valera 1909. Hebreo: Westminster Leningrad Codex, Open Scriptures Hebrew Bible (forma de lectura). Fonética orientativa de Dérej, generada con hebrew-transliteration.</footer>
