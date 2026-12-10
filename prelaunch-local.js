@@ -9609,7 +9609,7 @@ function tieneHebreo(c){
   return /^Bereshit /.test(c.aliyaRange) && typeof hebreoYosef!=='undefined' && filas?.length && filas.every(([ch,v])=>hebreoYosef[ch]?.[v-1]);
 }
 function lecturaControles(){
-  return '<div class="caminoIdiomas"><label>Cómo quieres leer <select data-idioma><option value="both">Hebreo y español</option><option value="he">Hebreo</option><option value="es">Español</option></select></label><label><input type="checkbox" data-fonetica checked> Mostrar fonética</label></div>';
+  return '<div class="caminoIdiomas"><label>Cómo quieres leer <select data-idioma><option value="both">Hebreo y español</option><option value="he">Hebreo</option><option value="es">Español</option></select></label><label class="edicionES">Traducción española<select aria-label="Traducción española"><option selected value="rv1909">Reina-Valera 1909</option><option disabled>Torat Emet · pendiente de autorización</option></select></label><label><input type="checkbox" data-fonetica checked> Mostrar fonética</label></div>';
 }
 document.addEventListener('change',e=>{
   if(!e.target.matches('[data-idioma],[data-fonetica]'))return;
