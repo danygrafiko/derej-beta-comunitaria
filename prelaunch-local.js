@@ -4287,6 +4287,7 @@ function prepareCaminoShell(){
         <button type="button" data-camino-go="profundizar"><b>Profundizar</b><span>Raíces, fuentes y voces de los sabios</span></button>
         <button type="button" data-route="personal"><b>Mi Camino</b><span>Mis huellas, prácticas y recuerdos</span></button>
       </nav>
+      <div class="ramakPager" role="navigation" aria-label="Recorrer las parashot"></div>
       <p class="ramakClosing">Cada paso tiene valor. Recorre el Camino a tu ritmo.</p>
     </section>
     <div class="caminoReturn"><button type="button" data-camino-go="inicio">‹ Inicio del Camino</button></div>
@@ -5341,7 +5342,7 @@ function prepareCaminoShell(){
           <p id="ramakSummaryReflection"></p>
         </div>
       </details>
-      <details class="ramakWeeklySummary" id="semanaLectura"><summary>Leer la parashá completa</summary><div class="ramakSummaryBody" id="semanaVersiculos"></div></details>
+      <details class="ramakWeeklySummary" id="semanaLectura"><summary>Leer la parashá completa</summary><div class="ramakSummaryBody" id="semanaVersiculos"></div><div class="ramakPager" role="navigation" aria-label="Recorrer las parashot"></div></details>
 
 
 
@@ -7823,22 +7824,38 @@ function ramakCalendarToday(){
   const p=RAMAK_DATA?.parashot[Math.floor(elapsed/7)];
   return p?{parasha:p.parasha,day:elapsed%7+1}:null;
 }
+const annualNames=RAMAK_ANNUAL_CATALOG.flatMap(([,names])=>names);
+const annualNumber=name=>String(annualNames.indexOf(name)+1).padStart(2,'0');
+function renderParashaPager(available){
+  const index=annualNames.indexOf(selectedParasha);
+  const buttons=[-1,1].map(step=>{
+    const name=annualNames[index+step];
+    if(index<0||!name||!available.has(name))return '';
+    const label=step<0?'← Anterior':'Siguiente →';
+    return '<button type="button" data-ramak-parasha="'+esc(name)+'"><strong>'+label+'</strong>'+annualNumber(name)+' · '+esc(name)+'</button>';
+  }).join('');
+  caminoScreen.querySelectorAll('.ramakPager').forEach(nav=>nav.innerHTML=buttons);
+}
 function renderParashaRail(){
   const host=$('ramakParashaRail');
   if(!host||!RAMAK_DATA)return;
   const available=new Set(RAMAK_DATA.parashot.map(p=>p.parasha));
   const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const today=ramakCalendarToday();
+  renderParashaPager(available);
   const query=normalize($('ramakCatalogSearch')?.value||'');
   host.innerHTML=RAMAK_ANNUAL_CATALOG.map(([book,names])=>{
     const filtered=names.filter(name=>normalize(name).includes(query));
     if(!filtered.length)return '';
     return '<section class="ramakCatalogBook"><h3>'+esc(book)+'</h3><div>'+filtered.map(name=>{
       const ready=available.has(name), active=name===selectedParasha;
-      return '<button type="button" class="ramakCatalogItem'+(active?' on':'')+'" '+(ready?'data-ramak-parasha="'+esc(name)+'" aria-pressed="'+active+'"':'disabled')+'><b>'+esc(name)+'</b><small>'+(ready?'Disponible':'En preparación')+'</small></button>';
+      const weekly=today?.parasha===name;
+      const status=!ready?'Próximamente':weekly?'Esta semana':active?'Seleccionada':'';
+      return '<button type="button" class="ramakCatalogItem'+(active?' on':'')+(weekly?' weekly':'')+'" '+(ready?'data-ramak-parasha="'+esc(name)+'" aria-pressed="'+active+'"':'disabled')+'><span class="annualNumber">'+annualNumber(name)+'</span><b>'+esc(name)+'</b>'+(status?'<small>'+status+'</small>':'')+'</button>';
     }).join('')+'</div></section>';
   }).join('')||'<p>No se encontraron parashot.</p>';
   const count=$('ramakContentCount');if(count)count.textContent=available.size+' de 54 parashot desarrolladas · '+RAMAK_DATA.parashot.reduce((n,p)=>n+p.caminos.length,0)+' caminos diarios';
-  const p=currentParasha(),today=ramakCalendarToday();
+  const p=currentParasha();
   $('ramakParashaHeb').textContent=RAMAK_HEBREW[RAMAK_DATA.parashot.indexOf(p)]||'';
   $('ramakWeekStatus').textContent=today?.parasha===p.parasha?'Parashá de la semana':'Parashá seleccionada';
   $('ramakTodayReturn').hidden=!today||(today.parasha===p.parasha&&today.day===Number(selectedDay));
@@ -7849,7 +7866,10 @@ document.addEventListener('click',e=>{
     const today=ramakCalendarToday();if(!today)return;
     saveRamakDraft();selectedParasha=today.parasha;selectedDay=today.day;selectedRamakStep='encuentro';renderRamak(false);
   }
-  if(e.target.closest('#ramakCatalog [data-ramak-parasha]'))$('ramakCatalog').open=false;
+  if(e.target.closest('#ramakCatalog [data-ramak-parasha]')){
+    $('ramakCatalog').open=false;
+    $('ramakCatalogSearch').value='';
+  }
 });
 const RAMAK_WEEKDAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Shabat"];
 const oracionesDelCiclo = {
@@ -14646,10 +14666,12 @@ document.addEventListener('click',e=>{
   const p=e.target.closest('[data-ramak-parasha]');
   if(p&&RAMAK_DATA){
     saveRamakDraft();
+    const fromReader=!!p.closest('#semanaLectura');
     selectedParasha=p.dataset.ramakParasha;
     selectedDay=currentParasha()?.caminos?.[0]?.dia||1;
     selectedRamakStep='encuentro';
-    renderRamak(true);
+    renderRamak(false);
+    setCaminoView(fromReader?'lectura':'inicio');
     return;
   }
 
