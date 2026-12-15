@@ -1,8 +1,125 @@
 {
   "schema_version": 2,
   "station": "Radio Dérej",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-15",
   "playlists": [
+    {
+      "id": "vayigash-narrada",
+      "title": "Parashat Vayigash Narrada",
+      "kind": "Radioteatro musical",
+      "parasha": "Vayigash",
+      "artwork": "Vayigash 2026/Vayigash.jpg",
+      "description": "Siete aliyot en español de Chile. De la súplica de Judá al reencuentro de la familia de Jacob.",
+      "tracks": [
+        {
+          "id": "vayigash-narrada-1",
+          "title": "Un paso hacia el gobernador",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Vayigash Narrada",
+          "aliyah": 1,
+          "scripture": "Génesis 44:18–30",
+          "path": "Vayigash 2026/01.mp3",
+          "artwork": "Vayigash 2026/Vayigash.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "vayigash-narrada-2",
+          "title": "Yo soy José",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Vayigash Narrada",
+          "aliyah": 2,
+          "scripture": "Génesis 44:31–45:7",
+          "path": "Vayigash 2026/02.mp3",
+          "artwork": "Vayigash 2026/Vayigash.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "vayigash-narrada-3",
+          "title": "Lo que le dirán a mi padre",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Vayigash Narrada",
+          "aliyah": 3,
+          "scripture": "Génesis 45:8–18",
+          "path": "Vayigash 2026/03.mp3",
+          "artwork": "Vayigash 2026/Vayigash.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "vayigash-narrada-4",
+          "title": "Los carros de Egipto",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Vayigash Narrada",
+          "aliyah": 4,
+          "scripture": "Génesis 45:19–27",
+          "path": "Vayigash 2026/04.mp3",
+          "artwork": "Vayigash 2026/Vayigash.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "vayigash-narrada-5",
+          "title": "Aquí estoy",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Vayigash Narrada",
+          "aliyah": 5,
+          "scripture": "Génesis 45:28–46:27",
+          "path": "Vayigash 2026/05.mp3",
+          "artwork": "Vayigash 2026/Vayigash.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "vayigash-narrada-6",
+          "title": "Ahora que he visto tu rostro",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Vayigash Narrada",
+          "aliyah": 6,
+          "scripture": "Génesis 46:28–47:10",
+          "path": "Vayigash 2026/06.mp3",
+          "artwork": "Vayigash 2026/Vayigash.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "vayigash-narrada-7",
+          "title": "Semilla para volver a sembrar",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Vayigash Narrada",
+          "aliyah": 7,
+          "scripture": "Génesis 47:11–27",
+          "path": "Vayigash 2026/07.mp3",
+          "artwork": "Vayigash 2026/Vayigash.jpg",
+          "ai_assisted": true
+        }
+      ]
+    },
+    {
+      "id": "haftara-vayigash",
+      "title": "Haftará de Vayigash · Dos maderos, un solo pueblo",
+      "kind": "Haftará narrada",
+      "parasha": "Vayigash",
+      "artwork": "Vayigash 2026/Haftara.png",
+      "description": "La voz de los profetas. Ezequiel 37:15–28, en dos partes: los dos maderos y el pacto de paz.",
+      "tracks": [
+        {
+          "id": "haftara-vayigash-1",
+          "title": "Dos maderos en una mano",
+          "artist": "Danygrafiko",
+          "collection": "Haftará de Vayigash · Dos maderos, un solo pueblo",
+          "scripture": "Ezequiel 37:15–22",
+          "path": "Vayigash 2026/08.mp3",
+          "artwork": "Vayigash 2026/Haftara.png",
+          "ai_assisted": true
+        },
+        {
+          "id": "haftara-vayigash-2",
+          "title": "Un pacto de paz",
+          "artist": "Danygrafiko",
+          "collection": "Haftará de Vayigash · Dos maderos, un solo pueblo",
+          "scripture": "Ezequiel 37:23–28",
+          "path": "Vayigash 2026/09.mp3",
+          "artwork": "Vayigash 2026/Haftara.png",
+          "ai_assisted": true
+        }
+      ]
+    },
     {
       "id": "haftara-miketz",
       "title": "La voz de los profetas — Haftará",
