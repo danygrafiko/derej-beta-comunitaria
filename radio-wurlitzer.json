@@ -91,6 +91,36 @@
       ]
     },
     {
+      "id": "haftara-vayechi",
+      "title": "Haftará de Vayechi · El último encargo",
+      "kind": "Haftará narrada",
+      "parasha": "Vayechi",
+      "artwork": "Haftara Vayechi 2026/portada.jpg",
+      "description": "David entrega a Salomón su último encargo. 1 Reyes 2:1–12, en dos partes de radioteatro musical en español.",
+      "tracks": [
+        {
+          "id": "haftara-vayechi-1",
+          "title": "Guarda el camino",
+          "artist": "Danygrafiko",
+          "collection": "Haftará de Vayechi · El último encargo",
+          "scripture": "1 Reyes 2:1–4",
+          "path": "Haftara Vayechi 2026/01.mp3",
+          "artwork": "Haftara Vayechi 2026/portada.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "haftara-vayechi-2",
+          "title": "Lo que deja un rey",
+          "artist": "Danygrafiko",
+          "collection": "Haftará de Vayechi · El último encargo",
+          "scripture": "1 Reyes 2:5–12",
+          "path": "Haftara Vayechi 2026/02.mp3",
+          "artwork": "Haftara Vayechi 2026/portada.jpg",
+          "ai_assisted": true
+        }
+      ]
+    },
+    {
       "id": "vayigash-narrada",
       "title": "Parashat Vayigash Narrada",
       "kind": "Radioteatro musical",
