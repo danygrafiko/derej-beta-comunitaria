@@ -62,7 +62,8 @@ function art(value){return pathUrl(value?.embeddedArtwork||value?.artwork)||fall
 // Portadas de álbum: la imagen oficial del catálogo nunca debe reemplazarse por una carátula ID3.
 // Sólo recurrimos a la carátula incrustada si falta la portada de la colección.
 function albumArt(p){const official=p?.artwork&&p.artwork!==fallback?p.artwork:null;return pathUrl(official||p?.embeddedArtwork)||fallback}
-function trackArt(t,owner=playingPlaylist||current){return t?.embeddedArtwork?art(t):(!t?.artwork||t.artwork===fallback)?albumArt(owner):art(t)}
+function hasVeyechiEditorialArt(t,owner){return owner?.id==='veyechi-narrada'&&t?.artwork&&t.artwork!==fallback}
+function trackArt(t,owner=playingPlaylist||current){if(hasVeyechiEditorialArt(t,owner))return pathUrl(t.artwork);return t?.embeddedArtwork?art(t):(!t?.artwork||t.artwork===fallback)?albumArt(owner):art(t)}
 function fmt(s){return Number.isFinite(s)&&s>=0?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00'}
 function cover(img,url){if(!img)return;img.onerror=()=>{img.onerror=null;img.src=fallback};img.src=url||fallback}
 function description(p){
@@ -149,7 +150,7 @@ function selectTrack(i,play=true,owner=current){
    $('rwStatus').textContent='Toca Reproducir para iniciar la canción.';
    setPlayerButtons();
  });
- readEmbeddedCover(track).then(src=>{
+ if(!hasVeyechiEditorialArt(track,owner))readEmbeddedCover(track).then(src=>{
    // Una carátula que llega tarde no puede modificar la pista actual ni el álbum explorado.
    if(!src||version!==requestVersion||playingPlaylist?.id!==owner.id||playingPlaylist.tracks[index]!==track)return;
    track.embeddedArtwork=src;
