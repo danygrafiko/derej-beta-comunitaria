@@ -8,7 +8,7 @@
       "title": "Parashat Veyechi Narrada · La promesa del regreso",
       "kind": "Radioteatro musical",
       "parasha": "Veyechi",
-      "artwork": "Veyechi 2026/Veyechi.jpg",
+      "artwork": "Veyechi 2026/Veyechi-luz.jpg",
       "description": "Siete aliyot en español. Del juramento de Jacob a la promesa de regreso de José, con vientos de cámara, laúd y cuerdas ancestrales.",
       "tracks": [
         {
@@ -19,7 +19,7 @@
           "aliyah": 1,
           "scripture": "Génesis 47:28–48:9",
           "path": "Veyechi 2026/01.mp3",
-          "artwork": "Veyechi 2026/01.jpg",
+          "artwork": "Veyechi 2026/01-luz.jpg",
           "ai_assisted": true
         },
         {
@@ -30,7 +30,7 @@
           "aliyah": 2,
           "scripture": "Génesis 48:10–16",
           "path": "Veyechi 2026/02.mp3",
-          "artwork": "Veyechi 2026/02.jpg",
+          "artwork": "Veyechi 2026/02-luz.jpg",
           "ai_assisted": true
         },
         {
@@ -41,7 +41,7 @@
           "aliyah": 3,
           "scripture": "Génesis 48:17–22",
           "path": "Veyechi 2026/03.mp3",
-          "artwork": "Veyechi 2026/03.jpg",
+          "artwork": "Veyechi 2026/03-luz.jpg",
           "ai_assisted": true
         },
         {
@@ -52,7 +52,7 @@
           "aliyah": 4,
           "scripture": "Génesis 49:1–18",
           "path": "Veyechi 2026/04.mp3",
-          "artwork": "Veyechi 2026/04.jpg",
+          "artwork": "Veyechi 2026/04-luz.jpg",
           "ai_assisted": true
         },
         {
@@ -63,7 +63,7 @@
           "aliyah": 5,
           "scripture": "Génesis 49:19–26",
           "path": "Veyechi 2026/05.mp3",
-          "artwork": "Veyechi 2026/05.jpg",
+          "artwork": "Veyechi 2026/05-luz.jpg",
           "ai_assisted": true
         },
         {
@@ -74,7 +74,7 @@
           "aliyah": 6,
           "scripture": "Génesis 49:27–50:20",
           "path": "Veyechi 2026/06.mp3",
-          "artwork": "Veyechi 2026/06.jpg",
+          "artwork": "Veyechi 2026/06-luz.jpg",
           "ai_assisted": true
         },
         {
@@ -85,7 +85,7 @@
           "aliyah": 7,
           "scripture": "Génesis 50:21–26",
           "path": "Veyechi 2026/07.mp3",
-          "artwork": "Veyechi 2026/07.jpg",
+          "artwork": "Veyechi 2026/07-luz.jpg",
           "ai_assisted": true
         }
       ]
