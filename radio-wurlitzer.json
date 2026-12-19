@@ -1,8 +1,95 @@
 {
   "schema_version": 2,
   "station": "Radio Dérej",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-19",
   "playlists": [
+    {
+      "id": "veyechi-narrada",
+      "title": "Parashat Veyechi Narrada · La promesa del regreso",
+      "kind": "Radioteatro musical",
+      "parasha": "Veyechi",
+      "artwork": "Veyechi 2026/Veyechi.jpg",
+      "description": "Siete aliyot en español. Del juramento de Jacob a la promesa de regreso de José, con vientos de cámara, laúd y cuerdas ancestrales.",
+      "tracks": [
+        {
+          "id": "veyechi-narrada-1",
+          "title": "No me entierres en Egipto",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Veyechi Narrada · La promesa del regreso",
+          "aliyah": 1,
+          "scripture": "Génesis 47:28–48:9",
+          "path": "Veyechi 2026/01.mp3",
+          "artwork": "Veyechi 2026/01.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "veyechi-narrada-2",
+          "title": "Las manos cruzadas",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Veyechi Narrada · La promesa del regreso",
+          "aliyah": 2,
+          "scripture": "Génesis 48:10–16",
+          "path": "Veyechi 2026/02.mp3",
+          "artwork": "Veyechi 2026/02.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "veyechi-narrada-3",
+          "title": "Lo sé, hijo mío",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Veyechi Narrada · La promesa del regreso",
+          "aliyah": 3,
+          "scripture": "Génesis 48:17–22",
+          "path": "Veyechi 2026/03.mp3",
+          "artwork": "Veyechi 2026/03.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "veyechi-narrada-4",
+          "title": "Reúnanse y escuchen",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Veyechi Narrada · La promesa del regreso",
+          "aliyah": 4,
+          "scripture": "Génesis 49:1–18",
+          "path": "Veyechi 2026/04.mp3",
+          "artwork": "Veyechi 2026/04.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "veyechi-narrada-5",
+          "title": "La rama junto al manantial",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Veyechi Narrada · La promesa del regreso",
+          "aliyah": 5,
+          "scripture": "Génesis 49:19–26",
+          "path": "Veyechi 2026/05.mp3",
+          "artwork": "Veyechi 2026/05.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "veyechi-narrada-6",
+          "title": "Volver a Macpelá",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Veyechi Narrada · La promesa del regreso",
+          "aliyah": 6,
+          "scripture": "Génesis 49:27–50:20",
+          "path": "Veyechi 2026/06.mp3",
+          "artwork": "Veyechi 2026/06.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "veyechi-narrada-7",
+          "title": "Cuando vuelvan, llévenme",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Veyechi Narrada · La promesa del regreso",
+          "aliyah": 7,
+          "scripture": "Génesis 50:21–26",
+          "path": "Veyechi 2026/07.mp3",
+          "artwork": "Veyechi 2026/07.jpg",
+          "ai_assisted": true
+        }
+      ]
+    },
     {
       "id": "vayigash-narrada",
       "title": "Parashat Vayigash Narrada",
