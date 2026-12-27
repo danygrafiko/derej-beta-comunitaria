@@ -74,15 +74,38 @@ function description(p){
  if(p.kind==='Parashat')return 'Las siete aliyot llevadas al lenguaje musical, para escuchar, recordar y estudiar.';
  return 'Piezas contemplativas para acompañar el silencio y el camino interior.';
 }
+// La ficha usa la obra original íntegra; el reproductor nativo móvil recibe
+// una presentación centrada con margen de seguridad para recortes verticales.
+let rwMediaArtworkRevision=0;
 function musicMeta(t){
  if(!('mediaSession' in navigator)||!t||!playingPlaylist)return;
- try{
-   const src=trackArt(t,playingPlaylist);
-   navigator.mediaSession.metadata=new MediaMetadata({
-     title:t.title,artist:t.artist||'Danygrafiko',album:playingPlaylist.title,
-     artwork:[{src,sizes:'any',type:src.startsWith('blob:')?(t.embeddedMime||'image/jpeg'):'image/png'}]
-   });
- }catch{}
+ const revision=++rwMediaArtworkRevision;
+ const owner=playingPlaylist;
+ const src=trackArt(t,owner);
+ const type=src.startsWith('blob:')?(t.embeddedMime||'image/jpeg'):(/\.jpe?g(?:$|\?)/i.test(src)?'image/jpeg':/\.webp(?:$|\?)/i.test(src)?'image/webp':'image/png');
+ const publish=(image,size,mime)=>{
+   if(revision!==rwMediaArtworkRevision||playingPlaylist?.id!==owner.id||playingPlaylist?.tracks[index]?.id!==t.id)return;
+   try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist||'Danygrafiko',album:owner.title,artwork:[{src:image,sizes:size,type:mime}]})}catch{}
+ };
+ publish(src,'any',type);
+ if(!window.matchMedia('(max-width: 700px)').matches)return;
+ const img=new Image();
+ img.crossOrigin='anonymous';
+ img.onload=()=>{
+   if(revision!==rwMediaArtworkRevision)return;
+   try{
+     const c=document.createElement('canvas');c.width=c.height=1024;
+     const ctx=c.getContext('2d');if(!ctx)return;
+     const bg=ctx.createLinearGradient(0,0,0,1024);bg.addColorStop(0,'#f1e4c6');bg.addColorStop(.55,'#e3d0a7');bg.addColorStop(1,'#334635');
+     ctx.fillStyle=bg;ctx.fillRect(0,0,1024,1024);
+     const ratio=Math.min(592/img.naturalWidth,592/img.naturalHeight);
+     const w=img.naturalWidth*ratio,h=img.naturalHeight*ratio,x=(1024-w)/2,y=(1024-h)/2;
+     ctx.fillStyle='#fff8e8';ctx.fillRect(x-8,y-8,w+16,h+16);
+     ctx.drawImage(img,x,y,w,h);
+     publish(c.toDataURL('image/jpeg',.91),'1024x1024','image/jpeg');
+   }catch{} // El arte original sigue disponible si un navegador restringe canvas.
+ };
+ img.src=src;
 }
 function renderPreviewArtwork(){
  if(!current)return;
@@ -222,7 +245,20 @@ function setFilter(value){
  });
  renderAlbums();
 }
-document.querySelectorAll('[data-rw-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.rwFilter)));
+function buildFilters(){
+ const group=root.querySelector('.rwFilters');
+ if(!group)return;
+ const chapters=[...new Set(playlists.map(p=>p.parasha).filter(Boolean))];
+ const filters=[['todas','Todas'],...chapters.map(name=>[name,name])];
+ if(playlists.some(p=>p.kind==='Haftará narrada'))filters.push(['haftara','Haftará']);
+ if(playlists.some(p=>!p.parasha))filters.push(['archivo','Música']);
+ group.replaceChildren();
+ filters.forEach(([value,label])=>{
+   const b=document.createElement('button');b.type='button';b.dataset.rwFilter=value;b.textContent=label;
+   b.setAttribute('aria-pressed',String(value===filter));b.classList.toggle('active',value===filter);
+   b.addEventListener('click',()=>setFilter(value));group.append(b);
+ });
+}
 function albumStep(dir){
  const buttons=[...$('rwAlbums').querySelectorAll('button')];if(!buttons.length)return;
  const selected=buttons.findIndex(b=>b.dataset.id===current?.id);
@@ -347,6 +383,7 @@ function loadCatalog(){
    let saved='';try{saved=localStorage.getItem('derej:rw:playlist')||''}catch{}
    const favorite=playlists.find(p=>p.id===saved);
    // Todas las colecciones, incluidas las de Noaj, deben ser visibles al entrar.
+   buildFilters();
    setFilter('todas');
    if(favorite)choose(favorite.id);
    // Si una colección no tiene portada de álbum subida, recuperar la ilustración
