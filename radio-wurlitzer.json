@@ -1,8 +1,95 @@
 {
   "schema_version": 2,
   "station": "Radio Dérej",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-27",
   "playlists": [
+    {
+      "id": "shemot-narrada",
+      "title": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
+      "kind": "Radioteatro musical",
+      "parasha": "Shemot",
+      "artwork": "Shemot 2027/portada.jpg",
+      "description": "Siete aliyot en español. Del valor de las parteras al llamado de Moshé, con violín solista, cuerdas, vientos de cámara y laúd.",
+      "tracks": [
+        {
+          "id": "shemot-narrada-1",
+          "title": "No hicieron lo que ordenó el faraón",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
+          "aliyah": 1,
+          "scripture": "Éxodo 1:1–17",
+          "path": "Shemot 2027/01.mp3",
+          "artwork": "Shemot 2027/01.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "shemot-narrada-2",
+          "title": "Una esperanza entre los juncos",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
+          "aliyah": 2,
+          "scripture": "Éxodo 1:18–2:10",
+          "path": "Shemot 2027/02.mp3",
+          "artwork": "Shemot 2027/02.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "shemot-narrada-3",
+          "title": "Un extraño en tierra ajena",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
+          "aliyah": 3,
+          "scripture": "Éxodo 2:11–25",
+          "path": "Shemot 2027/03.mp3",
+          "artwork": "Shemot 2027/03.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "shemot-narrada-4",
+          "title": "Aquí estoy",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
+          "aliyah": 4,
+          "scripture": "Éxodo 3:1–15",
+          "path": "Shemot 2027/04.mp3",
+          "artwork": "Shemot 2027/04.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "shemot-narrada-5",
+          "title": "¿Quién le dio la voz al hombre?",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
+          "aliyah": 5,
+          "scripture": "Éxodo 3:16–4:17",
+          "path": "Shemot 2027/05.mp3",
+          "artwork": "Shemot 2027/05.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "shemot-narrada-6",
+          "title": "No caminarás solo",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
+          "aliyah": 6,
+          "scripture": "Éxodo 4:18–31",
+          "path": "Shemot 2027/06.mp3",
+          "artwork": "Shemot 2027/06.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "shemot-narrada-7",
+          "title": "Deja ir a mi pueblo",
+          "artist": "Danygrafiko",
+          "collection": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
+          "aliyah": 7,
+          "scripture": "Éxodo 5:1–6:1",
+          "path": "Shemot 2027/07.mp3",
+          "artwork": "Shemot 2027/07.jpg",
+          "ai_assisted": true
+        }
+      ]
+    },
     {
       "id": "veyechi-narrada",
       "title": "Parashat Vayechi Narrada · La promesa del regreso",
