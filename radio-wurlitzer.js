@@ -96,7 +96,9 @@ function renderPreviewArtwork(){
  $('rwVisualLabel').textContent=song
    ? (song.aliyah?'ALIYÁ '+song.aliyah+' · CARÁTULA DE LA CANCIÓN':'CARÁTULA DE LA CANCIÓN')
    : 'PORTADA DE LA COLECCIÓN';
- $('rwVisualTrack').textContent=song?song.title:current.title;
+ // El encabezado de la colección ya aparece en rwTitle; sólo mostramos el pie cuando identifica una pista.
+ $('rwVisualTrack').textContent=song?song.title:'';
+ $('rwVisualTrack').closest('figcaption').style.display=song?'':'none';
  root.classList.toggle('rwHeroSong',Boolean(song));
 }
 function renderPlayingCover(){
