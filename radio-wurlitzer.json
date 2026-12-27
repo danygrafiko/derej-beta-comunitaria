@@ -8,7 +8,7 @@
       "title": "Parashat Shemot Narrada · Cuando el clamor encuentra respuesta",
       "kind": "Radioteatro musical",
       "parasha": "Shemot",
-      "artwork": "Shemot 2027/portada.jpg",
+      "artwork": "Shemot 2027/portada-segura.jpg",
       "description": "Siete aliyot en español. Del valor de las parteras al llamado de Moshé, con violín solista, cuerdas, vientos de cámara y laúd.",
       "tracks": [
         {
@@ -19,7 +19,7 @@
           "aliyah": 1,
           "scripture": "Éxodo 1:1–17",
           "path": "Shemot 2027/01.mp3",
-          "artwork": "Shemot 2027/01.jpg",
+          "artwork": "Shemot 2027/01-segura.jpg",
           "ai_assisted": true
         },
         {
@@ -30,7 +30,7 @@
           "aliyah": 2,
           "scripture": "Éxodo 1:18–2:10",
           "path": "Shemot 2027/02.mp3",
-          "artwork": "Shemot 2027/02.jpg",
+          "artwork": "Shemot 2027/02-segura.jpg",
           "ai_assisted": true
         },
         {
@@ -41,7 +41,7 @@
           "aliyah": 3,
           "scripture": "Éxodo 2:11–25",
           "path": "Shemot 2027/03.mp3",
-          "artwork": "Shemot 2027/03.jpg",
+          "artwork": "Shemot 2027/03-segura.jpg",
           "ai_assisted": true
         },
         {
@@ -52,7 +52,7 @@
           "aliyah": 4,
           "scripture": "Éxodo 3:1–15",
           "path": "Shemot 2027/04.mp3",
-          "artwork": "Shemot 2027/04.jpg",
+          "artwork": "Shemot 2027/04-segura.jpg",
           "ai_assisted": true
         },
         {
@@ -63,7 +63,7 @@
           "aliyah": 5,
           "scripture": "Éxodo 3:16–4:17",
           "path": "Shemot 2027/05.mp3",
-          "artwork": "Shemot 2027/05.jpg",
+          "artwork": "Shemot 2027/05-segura.jpg",
           "ai_assisted": true
         },
         {
@@ -74,7 +74,7 @@
           "aliyah": 6,
           "scripture": "Éxodo 4:18–31",
           "path": "Shemot 2027/06.mp3",
-          "artwork": "Shemot 2027/06.jpg",
+          "artwork": "Shemot 2027/06-segura.jpg",
           "ai_assisted": true
         },
         {
@@ -85,7 +85,37 @@
           "aliyah": 7,
           "scripture": "Éxodo 5:1–6:1",
           "path": "Shemot 2027/07.mp3",
-          "artwork": "Shemot 2027/07.jpg",
+          "artwork": "Shemot 2027/07-segura.jpg",
+          "ai_assisted": true
+        }
+      ]
+    },
+    {
+      "id": "haftara-shemot",
+      "title": "Haftará de Shemot · El llamado y la memoria",
+      "kind": "Haftará narrada",
+      "parasha": "Shemot",
+      "artwork": "Haftara Shemot 2027/portada.jpg",
+      "description": "Jeremías 1:1–2:3, en dos partes de radioteatro musical en español. El llamado de Yirmiyáhu y la memoria del amor en el desierto.",
+      "tracks": [
+        {
+          "id": "haftara-shemot-1",
+          "title": "Antes de formarte",
+          "artist": "Danygrafiko",
+          "collection": "Haftará de Shemot · El llamado y la memoria",
+          "scripture": "Jeremías 1:1–10",
+          "path": "Haftara Shemot 2027/01.mp3",
+          "artwork": "Haftara Shemot 2027/01.jpg",
+          "ai_assisted": true
+        },
+        {
+          "id": "haftara-shemot-2",
+          "title": "La memoria del amor",
+          "artist": "Danygrafiko",
+          "collection": "Haftará de Shemot · El llamado y la memoria",
+          "scripture": "Jeremías 1:11–2:3",
+          "path": "Haftara Shemot 2027/02.mp3",
+          "artwork": "Haftara Shemot 2027/02.jpg",
           "ai_assisted": true
         }
       ]
